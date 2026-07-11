@@ -1,0 +1,30 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local tooling and test artifacts
+node_modules/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local secrets
+.env
+.env.*
+!.env.example
