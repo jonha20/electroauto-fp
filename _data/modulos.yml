@@ -28,7 +28,7 @@
   descripcion: "Generación termoeléctrica, piezoeléctrica, fotoeléctrica, electroquímica y electromagnética."
   disponible: true
   publicar: true
-  plantilla: "legacy"
+  plantilla: "modulo"
   ruta_publica: "/curso/modulo-02/"
   presentacion: true
   presentacion_tipo: "diapositivas"
