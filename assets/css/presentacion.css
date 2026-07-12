@@ -249,8 +249,8 @@ body { font-family: 'Inter', sans-serif; background: var(--darker); color: var(-
 /* Slide-card: caja envolvente de diapositiva densa (alternativa compacta a .detail-content) */
 .slide-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 36px 44px; min-height: 430px; }
 .eyebrow { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); margin-bottom: 10px; }
-h1.slide-h, h2.slide-h { font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 6px; }
-h1.slide-h { font-size: 2.6rem; margin-bottom: 14px; }
+h1.slide-h, h2.slide-h { overflow-wrap: anywhere; font-weight: 700; color: var(--text); line-height: 1.15; margin-bottom: 6px; }
+h1.slide-h { font-size: clamp(1.8rem, 8vw, 2.6rem); margin-bottom: 14px; }
 h2.slide-h { font-size: 1.55rem; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
 .sub { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 22px; }
 .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
@@ -263,6 +263,7 @@ ol.kl { counter-reset: ol; }
 ol.kl li { counter-increment: ol; }
 ol.kl li::before { content: counter(ol) '.'; color: var(--accent); font-weight: 700; flex-shrink: 0; min-width: 18px; }
 .diagram { text-align: center; }
+.diagram svg { max-width: 100%; height: auto; }
 .sum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
 .sum-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
 .sum-card .sc-h { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
