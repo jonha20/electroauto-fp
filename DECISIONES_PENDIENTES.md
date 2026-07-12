@@ -40,4 +40,4 @@ Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScri
 - `prompts/index.md` y `prompts/quizz.md`: vacíos.
 - `templates/modulo.html` y `templates/presentacion.html`: plantillas con marcadores, no páginas finales.
 
-Estado conservador: no se borra ningún archivo en fases 0–3. Todos los borradores se excluyen del sitio generado.
+Estado conservador vigente: duplicados y borradores se conservan excluidos del sitio hasta una decisión expresa y una verificación de que no contienen contenido exclusivo.
