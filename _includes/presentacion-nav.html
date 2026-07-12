@@ -15,7 +15,7 @@ Página principal
 <div class="unit-badge">MÓD. {{ mod.num }}</div>
 <div class="nav-links">
 {% for m in site.data.modulos %}
-{% if m.disponible %}
+{% if m.publicar and m.disponible %}
 <a href="../{{ m.slug }}/index.html"{% if m.slug == include.current %} class="active"{% endif %}>M{{ m.num }}</a>
 {% endif %}
 {% endfor %}

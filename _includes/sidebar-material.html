@@ -2,29 +2,29 @@
 <div class="sidebar-card">
 <div class="sidebar-card-header">Material del módulo</div>
 <div class="sidebar-card-body">
-{% if mod.presentacion_partes and mod.presentacion_partes > 1 %}
-{% for i in (1..mod.presentacion_partes) %}
-<a href="{% if i == 1 %}presentacion.html{% else %}presentacion-{{ i }}.html{% endif %}" class="btn-presentacion"{% if forloop.first == false %} style="margin-top:0.6rem;"{% endif %}>
+{% if mod.presentacion %}
+{% for ruta in mod.presentacion_rutas %}
+{% assign indice = forloop.index0 %}
+{% assign unidades = mod.presentacion_diapositivas[indice] %}
+<a href="{{ ruta }}" class="btn-presentacion"{% unless forloop.first %} style="margin-top:0.6rem;"{% endunless %}>
 <span class="icon">▶</span>
 <span class="text">
-Presentación {{ i }}
-<small>Parte {{ i }} de {{ mod.presentacion_partes }} · Navegable con teclado</small>
+{% if mod.presentacion_partes > 1 %}Presentación {{ forloop.index }}{% else %}Ver presentación{% endif %}
+<small>
+{% if mod.presentacion_tipo == "documento" %}Documento formativo{% else %}{{ unidades }} diapositivas · Navegable con teclado{% endif %}
+</small>
 </span>
 </a>
 {% endfor %}
-{% else %}
-<a href="presentacion.html" class="btn-presentacion">
-<span class="icon">▶</span>
-<span class="text">
-Ver presentación
-<small>{{ mod.diapositivas }} diapositivas · Navegable con teclado</small>
-</span>
-</a>
 {% endif %}
 {% if mod.material_extra %}
-<a href="material-extra.html" class="btn-simulador">
-📚 Material extra
-</a>
+<a href="{{ mod.material_extra_ruta }}" class="btn-simulador">📚 Material extra</a>
 {% endif %}
+{% if mod.cuestionario %}
+<a href="{{ mod.cuestionario_ruta }}" class="btn-simulador">✓ Cuestionario</a>
+{% endif %}
+{% unless mod.presentacion or mod.material_extra or mod.cuestionario or mod.simulador %}
+<p style="color:var(--gris);font-size:0.8rem;line-height:1.5;">Recursos en revisión.</p>
+{% endunless %}
 </div>
 </div>

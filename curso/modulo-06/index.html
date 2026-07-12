@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -110,7 +112,7 @@
   <a class="nav-logo" href="../../index.html"><span>Electro</span>Auto<span> FP</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="../index.html" class="active">Curso</a></li>
-    <li><a href="../../simuladores/index.html">Simuladores</a></li>
+    <li><a href="../../index.html#simuladores">Simuladores</a></li>
     <li><a href="../../index.html#contacto">Contacto</a></li>
   </ul>
   <button class="nav-burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
@@ -125,15 +127,12 @@
   </div>
   <div class="header-badge">
     <span class="badge-num">MÓDULO 06</span>
-    <span class="badge-estado">✓ Disponible</span>
+    <span class="badge-estado">En revisión</span>
   </div>
-  <h1>Baterías de Accumuladores y <em>Tracción</em></h1>
+  <h1>Baterías de Arranque y <em>Tracción</em></h1>
   <p>Tecnologías de plomo-ácido, AGM, gel y sistemas de alta tensión (Li-Ion). Mantenimiento, diagnosis y seguridad en vehículos eléctricos y maquinaria.</p>
   <div class="header-meta">
-    <div class="meta-item">📊 <strong>16 diapositivas</strong></div>
-    <div class="meta-item">⏱️ <strong>~60 minutos</strong></div>
-    <div class="meta-item">🛠️ <strong>Casos de diagnosis real</strong></div>
-    <div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
+    <div class="meta-item">🛠️ <strong>Recursos en preparación</strong></div>
   </div>
 </div>
 
@@ -174,51 +173,25 @@
   </div>
 
   <div class="col-sidebar" style="position:sticky;top:80px;">
-    <div class="sidebar-card">
-      <div class="sidebar-card-header">Material del módulo</div>
-      <div class="sidebar-card-body">
-        <a href="presentacion.html" class="btn-presentacion">
-          <span class="icon">▶</span>
-          <span class="text">Ver presentación<small>16 slides · Casos de diagnóstico</small></span>
-        </a>
-      </div>
-    </div>
+    {% include sidebar-material.html current="modulo-06" %}
     
     <div class="sidebar-card">
       <div class="sidebar-card-header">Todos los módulos</div>
       <div class="sidebar-card-body" style="padding:0">
-        <ul class="modulos-nav">
-          <li><a href="../modulo-01/index.html"><span class="mod-num">01</span>Fundamentos de electricidad</a></li>
-          <li><a href="../modulo-02/index.html"><span class="mod-num">02</span>Generación de electricidad</a></li>
-          <li><a href="../modulo-03/index.html"><span class="mod-num">03</span>Componentes eléctricos</a></li>
-          <li><a href="../modulo-04/index.html"><span class="mod-num">04</span>Electrónica digital</a></li>
-          <li><a href="../modulo-05/index.html"><span class="mod-num">05</span>Circuitos eléctricos</a></li>
-          <li class="current"><span><span class="mod-num">06</span>Baterías y Tracción</span></li>
-          <li><span style="opacity:0.4;cursor:default"><span class="mod-num">07</span>Sistema de arranque<span class="lock">🔒</span></span></li>
-          <li><span style="opacity:0.4;cursor:default"><span class="mod-num">08</span>Sistema de carga<span class="lock">🔒</span></span></li>
-          <li><span style="opacity:0.4;cursor:default"><span class="mod-num">09</span>Esquemas eléctricos<span class="lock">🔒</span></span></li>
-          <li><span style="opacity:0.4;cursor:default"><span class="mod-num">10</span>Sistemas de iluminación<span class="lock">🔒</span></span></li>
-        </ul>
+        {% include modulos-nav.html current="modulo-06" %}
       </div>
     </div>
   </div>
 </div>
 
-<div class="mod-nav">
-  <a class="mod-nav-item" href="../modulo-05/index.html"><span class="dir">← Módulo anterior</span><span class="nombre">Circuitos eléctricos</span></a>
-  <span class="mod-nav-item next" style="opacity:0.5; cursor:not-allowed;"><span class="dir">Módulo siguiente →</span><span class="nombre">Sistema de arranque (Bloqueado)</span></span>
-</div>
-
-<footer>
-  <div><div class="footer-logo">Electro<span>Auto FP</span></div><p style="margin-top:0.4rem">Módulo 06 · Baterías de Acumuladores</p></div>
-  <p style="color:var(--gris);font-size:0.75rem">© 2026 ElectroAuto FP</p>
-</footer>
+{% include mod-nav-prevnext.html current="modulo-06" %}
+{% include footer.html current="modulo-06" %}
 
 <script>
   const burger=document.getElementById('burger');
   const navLinks=document.getElementById('navLinks');
   burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.remove('open')));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
   
   const revealEls=document.querySelectorAll('.reveal');
   const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.05});
