@@ -236,6 +236,15 @@ function validatePublicationConfig(excludePaths) {
     if (!excludePaths.includes(requiredPath)) addIssue(`_config.yml: falta exclusión ${requiredPath.replaceAll('\\', '/')}`);
   });
   if (!existsSync(join(root, '404.html'))) addIssue('Falta 404.html');
+  const notFoundPage = existsSync(join(root, '404.html')) ? readFileSync(join(root, '404.html'), 'utf8') : '';
+  if (!/href=["']\{\{\s*["']\/assets\/favicon\.svg["']\s*\|\s*relative_url\s*\}\}["']/i.test(notFoundPage)) {
+    addIssue('404.html: favicon no usa relative_url');
+  }
+  const moduleLayoutPath = join(root, '_layouts', 'modulo.html');
+  const moduleLayout = existsSync(moduleLayoutPath) ? readFileSync(moduleLayoutPath, 'utf8') : '';
+  if (!/href=["']\{\{\s*["']\/assets\/favicon\.svg["']\s*\|\s*relative_url\s*\}\}["']/i.test(moduleLayout)) {
+    addIssue('_layouts/modulo.html: favicon no usa relative_url');
+  }
 
   listFiles(root)
     .filter((filePath) => extname(filePath) === '.html')
@@ -245,6 +254,10 @@ function validatePublicationConfig(excludePaths) {
     .filter((filePath) => !relative(root, filePath).startsWith(`_layouts${sep}`))
     .forEach((filePath) => {
       const content = readFileSync(filePath, 'utf8');
+      const usesModuleLayout = /^---\r?\n[\s\S]*?^layout:\s*modulo\s*$[\s\S]*?^---/m.test(content);
+      if (!usesModuleLayout && !/<link\b[^>]*\brel=["']icon["'][^>]*>/i.test(content)) {
+        addIssue(`${relative(root, filePath).replaceAll('\\', '/')}: falta favicon`);
+      }
       if ((content.includes('{{') || content.includes('{%')) && !content.startsWith('---')) {
         addIssue(`${relative(root, filePath).replaceAll('\\', '/')}: Liquid publicable sin front matter`);
       }
