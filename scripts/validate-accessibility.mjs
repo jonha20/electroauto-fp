@@ -22,9 +22,9 @@ function validatePage(localPath) {
   if (h1Count !== 1) issues.push(`${localPath}: contiene ${h1Count} encabezados h1; se esperaba 1`);
 
   for (const match of content.matchAll(/<button\b([^>]*)>/gi)) {
-    if (!/\btype\s*=\s*["']button["']/i.test(match[1])) {
+    if (!/\btype\s*=\s*["'](?:button|reset|submit)["']/i.test(match[1])) {
       const line = content.slice(0, match.index).split(/\r?\n/).length;
-      issues.push(`${localPath}:${line}: button sin type="button"`);
+      issues.push(`${localPath}:${line}: button sin type explícito`);
     }
   }
 }
@@ -35,6 +35,7 @@ function validatePage(localPath) {
   '_layouts/modulo.html',
   'curso/modulo-03/presentacion.html',
   'curso/modulo-04/quizz.html',
+  'curso/modulo-05/presentacion.html',
 ].forEach(validatePage);
 
 const nav = read('_includes/nav.html');
@@ -46,6 +47,14 @@ if (/\son[a-z]+\s*=/i.test(quiz)) issues.push(`${quizPath}: conserva manejadores
 requirePattern(quizPath, quiz, /role=["']status["'][^>]*aria-live=["']polite["']/i, 'el resultado no se anuncia a tecnologías de apoyo');
 requirePattern(quizPath, quiz, /data-correct=["']true["']/i, 'no hay respuesta correcta declarada sin JavaScript inline');
 
+requirePattern(quizPath, quiz, /data-quiz-summary[^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'falta un resumen textual anunciado');
+requirePattern(quizPath, quiz, /<button\b[^>]*type=["']reset["'][^>]*data-quiz-reset/i, 'falta un control semántico para reiniciar');
+for (const [questionIndex, fieldset] of [...quiz.matchAll(/<fieldset\b[\s\S]*?<\/fieldset>/gi)].entries()) {
+  const correctAnswers = (fieldset[0].match(/data-correct=["']true["']/gi) ?? []).length;
+  if (correctAnswers !== 1) issues.push(`${quizPath}: pregunta ${questionIndex + 1} declara ${correctAnswers} respuestas correctas; se esperaba 1`);
+  requirePattern(quizPath, fieldset[0], /class=["'][^"']*\bfeedback\b[^"']*["'][^>]*role=["']status["']/i, `pregunta ${questionIndex + 1} sin resultado textual`);
+}
+
 const presentationPath = 'curso/modulo-03/presentacion.html';
 const presentation = read(presentationPath);
 if (/\son[a-z]+\s*=/i.test(presentation)) issues.push(`${presentationPath}: conserva manejadores de eventos inline`);
@@ -55,10 +64,16 @@ requirePattern(presentationPath, presentation, /role=["']progressbar["'][^>]*ari
 requirePattern(presentationPath, presentation, /class=["']quiz-option["'][^>]*data-quiz-correct=["']true["']/i, 'el quiz no usa botones declarativos');
 requirePattern(presentationPath, presentation, /class=["']quiz-feedback["'][^>]*role=["']status["'][^>]*aria-live=["']polite["'][^>]*aria-atomic=["']true["']/i, 'el quiz no anuncia resultados');
 
+const documentPresentationPath = 'curso/modulo-05/presentacion.html';
+const documentPresentation = read(documentPresentationPath);
+if (/\son[a-z]+\s*=/i.test(documentPresentation)) issues.push(`${documentPresentationPath}: conserva manejadores de eventos inline`);
+requirePattern(documentPresentationPath, documentPresentation, /class=["']nav-toggle["'][^>]*aria-controls=["']presentation-menu["'][^>]*aria-expanded=["']false["']/i, 'el menú móvil no declara controles y estado');
+requirePattern(documentPresentationPath, documentPresentation, /id=["']presentation-menu["']/i, 'el menú móvil carece de identificador accesible');
+
 if (issues.length > 0) {
   console.error(`Accesibilidad fuente: ${issues.length} fallo(s)`);
   issues.forEach((issue) => console.error(`- ${issue}`));
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (5 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (6 páginas y navegación compartida)');
