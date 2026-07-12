@@ -26,9 +26,21 @@ const physicalModules = folders.map((slug) => {
   };
 });
 
-const simulators = readdirSync(root)
-  .filter((name) => /^simulador.*\.html$/i.test(name))
-  .map((name) => ({ archivo: name, bytes: statSync(join(root, name)).size }));
+const legacySimulatorPath = join(root, 'legacy', 'simuladores-alumbrado');
+const simulators = [
+  ...readdirSync(root)
+    .filter((name) => /^simulador.*\.html$/i.test(name))
+    .map((name) => join(root, name)),
+  ...(existsSync(legacySimulatorPath)
+    ? readdirSync(legacySimulatorPath)
+      .filter((name) => /^simulador.*\.html$/i.test(name))
+      .map((name) => join(legacySimulatorPath, name))
+    : []),
+].map((filePath) => ({
+  archivo: relative(root, filePath).replaceAll('\\', '/'),
+  bytes: statSync(filePath).size,
+  legado: filePath.startsWith(legacySimulatorPath),
+}));
 
 const output = {
   generado_desde: relative(root, dataPath).replaceAll('\\', '/'),

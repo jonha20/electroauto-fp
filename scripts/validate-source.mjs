@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFlatSequence } from './lib/yaml-lite.mjs';
@@ -13,6 +14,10 @@ const requiredFields = [
   'simulador', 'simulador_ruta',
 ];
 const allowedTemplates = new Set(['legacy', 'modulo', 'no-publicar']);
+const requiredLegacySimulators = new Map([
+  ['legacy/simuladores-alumbrado/simulador-alumbrado-3.html', '0d81912df0d000603de27c729480c6ec278d25f1cb6565fb7d35361e78780838'],
+  ['legacy/simuladores-alumbrado/simulador-alumbrado-3.original.html', '6b4b4b0288a7368945ef8a3ff12f18e8588e291d3399e4ffcfa220b8fe451b9b'],
+]);
 
 function addIssue(message) {
   issues.push(message);
@@ -266,6 +271,18 @@ function validatePublicationConfig(excludePaths) {
     });
 }
 
+function validateLegacySimulators() {
+  requiredLegacySimulators.forEach((expectedHash, localPath) => {
+    const filePath = join(root, ...localPath.split('/'));
+    if (!existsSync(filePath)) {
+      addIssue(`Falta simulador legado preservado: ${localPath}`);
+      return;
+    }
+    const actualHash = createHash('sha256').update(readFileSync(filePath)).digest('hex');
+    if (actualHash !== expectedHash) addIssue(`${localPath}: contenido legado modificado`);
+  });
+}
+
 function extractModuleCards(content, markerPattern) {
   const markers = [...content.matchAll(markerPattern)];
   return markers.map((marker, index) => {
@@ -333,6 +350,7 @@ validateBasicMarkup(excludePaths);
 validateLandingPages(modules);
 validateLinks(excludePaths);
 validatePublicationConfig(excludePaths);
+validateLegacySimulators();
 
 if (issues.length > 0) {
   console.error(`Validación fuente: ${issues.length} fallo(s)`);
