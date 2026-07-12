@@ -97,7 +97,7 @@
   descripcion: "Circuitos serie, paralelo y mixtos; análisis y cálculo aplicado a instalaciones del vehículo."
   disponible: true
   publicar: true
-  plantilla: "legacy"
+  plantilla: "modulo"
   ruta_publica: "/curso/modulo-05/"
   presentacion: true
   presentacion_tipo: "documento"
