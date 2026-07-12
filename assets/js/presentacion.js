@@ -128,6 +128,7 @@
         const isCorrect = option.dataset.quizCorrect === 'true';
 
         question.dataset.answered = 'true';
+        question.dataset.answerCorrect = String(isCorrect);
         options.forEach((candidate) => {
             candidate.disabled = true;
             if (candidate.dataset.quizCorrect === 'true') candidate.classList.add('correct');
@@ -139,6 +140,35 @@
                 ? 'Correcto.'
                 : 'Incorrecto. La respuesta correcta es: ' + (correctOption ? correctOption.textContent.trim() : 'la opción marcada en verde') + '.';
         }
+        updateQuizSummary(question.closest('.quiz-container'));
+    }
+
+    function updateQuizSummary(container) {
+        if (!container) return;
+        const questions = Array.from(container.querySelectorAll('.quiz-question'));
+        const answered = questions.filter((question) => question.dataset.answered === 'true');
+        const correct = answered.filter((question) => question.dataset.answerCorrect === 'true');
+        const summary = container.querySelector('[data-quiz-summary]');
+        if (!summary) return;
+        const completion = answered.length === questions.length ? ' Cuestionario completado.' : '';
+        summary.textContent = 'Respondidas: ' + answered.length + ' de ' + questions.length + '. Aciertos: ' + correct.length + '.' + completion;
+    }
+
+    function resetQuiz(resetButton) {
+        const container = resetButton.closest('.quiz-container');
+        if (!container) return;
+        container.querySelectorAll('.quiz-question').forEach((question) => {
+            delete question.dataset.answered;
+            delete question.dataset.answerCorrect;
+            question.querySelectorAll('[data-quiz-correct]').forEach((option) => {
+                option.disabled = false;
+                option.classList.remove('correct', 'wrong');
+            });
+            const feedback = question.querySelector('.quiz-feedback');
+            if (feedback) feedback.textContent = '';
+        });
+        updateQuizSummary(container);
+        window.requestAnimationFrame(() => container.querySelector('[data-quiz-correct]')?.focus());
     }
 
     function ans(element, correct) {
@@ -166,13 +196,11 @@
 
     function trapSidebarFocus(event) {
         const sidebar = document.getElementById('sidebar');
-        const menuButton = document.querySelector('.menu-btn');
-        if (!sidebar || !menuButton || !sidebar.classList.contains('open') || event.key !== 'Tab') return false;
+        if (!sidebar || !sidebar.classList.contains('open') || event.key !== 'Tab') return false;
         const sidebarItems = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]'));
         if (sidebarItems.length === 0) return false;
-        const focusable = [menuButton, ...sidebarItems];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
+        const first = sidebarItems[0];
+        const last = sidebarItems[sidebarItems.length - 1];
 
         if (event.shiftKey && document.activeElement === first) {
             event.preventDefault();
@@ -205,7 +233,13 @@
         }
 
         const quizOption = target.closest('[data-quiz-correct]');
-        if (quizOption) answerQuiz(quizOption);
+        if (quizOption) {
+            answerQuiz(quizOption);
+            return;
+        }
+
+        const quizReset = target.closest('[data-quiz-reset]');
+        if (quizReset) resetQuiz(quizReset);
     });
 
     document.addEventListener('keydown', function (event) {

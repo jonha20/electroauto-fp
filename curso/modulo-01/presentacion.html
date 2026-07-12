@@ -6,67 +6,69 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Presentación interactiva del módulo 01 sobre fundamentos de electricidad, ley de Ohm y potencia aplicada al automóvil.">
 <title>Módulo 01 · Fundamentos de Electricidad</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/presentacion.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar a la diapositiva</a>
 {% include presentacion-nav.html current="modulo-01" %}
 {% include presentacion-bg.html %}
 
-    <nav class="sidebar" id="sidebar">
+    <nav class="sidebar" id="sidebar" aria-label="Diapositivas del módulo 01" aria-hidden="true" inert>
         <div class="sidebar-header">
             <h2>⚡ Módulo 01</h2>
             <p>Fundamentos de electricidad en el automóvil</p>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Navegación</div>
-            <div class="nav-item active" onclick="goToSlide(0)" data-slide="0"><span class="num">🏠</span><span>Inicio</span></div>
+            <button class="nav-item active" type="button" data-slide="0" data-slide-target="0"><span class="num">🏠</span><span>Inicio</span></button>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Bloque I — ¿Qué es la electricidad?</div>
-            <div class="nav-item" onclick="goToSlide(1)" data-slide="1"><span class="num">2</span><span>¿Qué es la electricidad?</span></div>
-            <div class="nav-item" onclick="goToSlide(2)" data-slide="2"><span class="num">3</span><span>Analogía del agua</span></div>
+            <button class="nav-item" type="button" data-slide="1" data-slide-target="1"><span class="num">2</span><span>¿Qué es la electricidad?</span></button>
+            <button class="nav-item" type="button" data-slide="2" data-slide-target="2"><span class="num">3</span><span>Analogía del agua</span></button>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Bloque II — Magnitudes eléctricas</div>
-            <div class="nav-item" onclick="goToSlide(3)" data-slide="3"><span class="num">4</span><span>Voltaje (V)</span></div>
-            <div class="nav-item" onclick="goToSlide(4)" data-slide="4"><span class="num">5</span><span>Intensidad (I)</span></div>
-            <div class="nav-item" onclick="goToSlide(5)" data-slide="5"><span class="num">6</span><span>Resistencia (R)</span></div>
-            <div class="nav-item" onclick="goToSlide(6)" data-slide="6"><span class="num">7</span><span>Resumen de magnitudes</span></div>
+            <button class="nav-item" type="button" data-slide="3" data-slide-target="3"><span class="num">4</span><span>Voltaje (V)</span></button>
+            <button class="nav-item" type="button" data-slide="4" data-slide-target="4"><span class="num">5</span><span>Intensidad (I)</span></button>
+            <button class="nav-item" type="button" data-slide="5" data-slide-target="5"><span class="num">6</span><span>Resistencia (R)</span></button>
+            <button class="nav-item" type="button" data-slide="6" data-slide-target="6"><span class="num">7</span><span>Resumen de magnitudes</span></button>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Bloque III — Ley de Ohm</div>
-            <div class="nav-item" onclick="goToSlide(7)" data-slide="7"><span class="num">8</span><span>Ley de Ohm</span></div>
-            <div class="nav-item" onclick="goToSlide(8)" data-slide="8"><span class="num">9</span><span>Triángulo VIR</span></div>
-            <div class="nav-item" onclick="goToSlide(9)" data-slide="9"><span class="num">10</span><span>Ejemplo práctico</span></div>
+            <button class="nav-item" type="button" data-slide="7" data-slide-target="7"><span class="num">8</span><span>Ley de Ohm</span></button>
+            <button class="nav-item" type="button" data-slide="8" data-slide-target="8"><span class="num">9</span><span>Triángulo VIR</span></button>
+            <button class="nav-item" type="button" data-slide="9" data-slide-target="9"><span class="num">10</span><span>Ejemplo práctico</span></button>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Bloque IV — Potencia</div>
-            <div class="nav-item" onclick="goToSlide(10)" data-slide="10"><span class="num">11</span><span>Potencia eléctrica (P)</span></div>
-            <div class="nav-item" onclick="goToSlide(11)" data-slide="11"><span class="num">12</span><span>Todas las fórmulas</span></div>
-            <div class="nav-item" onclick="goToSlide(12)" data-slide="12"><span class="num">13</span><span>Ejemplo combinado</span></div>
+            <button class="nav-item" type="button" data-slide="10" data-slide-target="10"><span class="num">11</span><span>Potencia eléctrica (P)</span></button>
+            <button class="nav-item" type="button" data-slide="11" data-slide-target="11"><span class="num">12</span><span>Todas las fórmulas</span></button>
+            <button class="nav-item" type="button" data-slide="12" data-slide-target="12"><span class="num">13</span><span>Ejemplo combinado</span></button>
         </div>
         <div class="nav-section">
             <div class="nav-section-title">Bloque V — Aplicación y cierre</div>
-            <div class="nav-item" onclick="goToSlide(13)" data-slide="13"><span class="num">14</span><span>Electricidad para el diagnóstico</span></div>
-            <div class="nav-item" onclick="goToSlide(14)" data-slide="14"><span class="num">15</span><span>Resumen final</span></div>
-            <div class="nav-item" onclick="goToSlide(15)" data-slide="15"><span class="num">16</span><span>Actividades de consolidación</span></div>
+            <button class="nav-item" type="button" data-slide="13" data-slide-target="13"><span class="num">14</span><span>Electricidad para el diagnóstico</span></button>
+            <button class="nav-item" type="button" data-slide="14" data-slide-target="14"><span class="num">15</span><span>Resumen final</span></button>
+            <button class="nav-item" type="button" data-slide="15" data-slide-target="15"><span class="num">16</span><span>Actividades de consolidación</span></button>
         </div>
     </nav>
     <header class="top-bar">
         <div class="left">
-            <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+            <button class="menu-btn" type="button" data-sidebar-toggle aria-label="Abrir menú de diapositivas" aria-controls="sidebar" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
-            <h1 id="top-title">Módulo 01: Fundamentos de Electricidad</h1>
+            <p id="top-title">Módulo 01: Fundamentos de Electricidad</p>
         </div>
         <div class="right">
             <span class="progress-text" id="progress-text">1 / 16</span>
-            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 6.25%"></div></div>
+            <div class="progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><div class="progress-fill" id="progress-fill" style="width: 6.25%"></div></div>
         </div>
     </header>
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
         <div class="slide active" id="slide-0">
             <div class="hero-slide">
                 <div class="hero-badge"><span>⚡</span> Módulo 01</div>
@@ -77,7 +79,7 @@
                     <div class="stat"><div class="stat-value">16</div><div class="stat-label">Temas</div></div>
                     <div class="stat"><div class="stat-value">4</div><div class="stat-label">Magnitudes clave</div></div>
                 </div>
-                <button class="hero-btn" onclick="goToSlide(1)">Comenzar aprendizaje <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="hero-btn" type="button" data-slide-target="1">Comenzar aprendizaje <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-1">
@@ -127,8 +129,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(2)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="2">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-2">
@@ -170,8 +172,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(3)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="3">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-3">
@@ -221,8 +223,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(4)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="4">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-4">
@@ -271,8 +273,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(5)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="5">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-5">
@@ -320,8 +322,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(4)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(6)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="6">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-6">
@@ -355,8 +357,8 @@
                 <p>Estas tres magnitudes están siempre relacionadas entre sí. Si cambia una, cambian las demás. Esta relación se describe con la <strong>Ley de Ohm</strong>, que veremos a continuación. Es la ley más importante para el diagnóstico eléctrico en el taller.</p>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(7)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="7">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-7">
@@ -396,8 +398,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(6)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(8)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="8">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-8">
@@ -442,8 +444,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(7)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(9)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="9">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-9">
@@ -497,8 +499,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(8)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(10)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="10">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-10">
@@ -547,8 +549,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(9)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(11)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="9"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="11">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-11">
@@ -577,8 +579,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(10)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(12)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="10"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="12">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-12">
@@ -634,8 +636,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(11)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(13)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="11"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="13">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-13">
@@ -683,8 +685,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(12)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(14)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="12"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="14">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-14">
@@ -733,8 +735,8 @@
                 </div>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(13)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(15)">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                <button class="nav-btn" type="button" data-slide-target="13"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="15">Siguiente<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
             </div>
         </div>
         <div class="slide" id="slide-15">
@@ -747,61 +749,69 @@
                 <div class="quiz-question">
                     <h4>❓ Pregunta 1: ¿Cuál es la unidad de medida de la Resistencia eléctrica?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Amperios (A)</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Voltios (V)</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">Ohmios (Ω)</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Vatios (W)</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Amperios (A)</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Voltios (V)</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">Ohmios (Ω)</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Vatios (W)</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
                 <div class="quiz-question">
                     <h4>❓ Pregunta 2: Una bombilla tiene R = 60 Ω y está conectada a 12 V. ¿Qué corriente consume?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">720 A</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">0,2 A (200 mA)</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">5 A</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">0,5 A</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">720 A</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">0,2 A (200 mA)</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">5 A</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">0,5 A</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
                 <div class="quiz-question">
                     <h4>❓ Pregunta 3: Un faro consume 4 A a 12 V. ¿Cuál es su potencia?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">3 W</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">16 W</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">48 W</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">480 W</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">3 W</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">16 W</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">48 W</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">480 W</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
                 <div class="quiz-question">
                     <h4>❓ Pregunta 4: Un conector está caliente al tacto. ¿Qué indica esto?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Resistencia muy baja en el conector</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">Resistencia parásita elevada (efecto Joule)</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Tensión demasiado baja</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Circuito abierto</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Resistencia muy baja en el conector</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">Resistencia parásita elevada (efecto Joule)</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Tensión demasiado baja</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Circuito abierto</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
                 <div class="quiz-question">
                     <h4>❓ Pregunta 5: ¿Qué ocurre cuando la resistencia de un circuito es prácticamente 0 Ω?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">No circula corriente</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">La tensión cae a cero</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">Cortocircuito: intensidad muy alta, fusible fundido</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">El componente funciona al máximo rendimiento</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">No circula corriente</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">La tensión cae a cero</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">Cortocircuito: intensidad muy alta, fusible fundido</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">El componente funciona al máximo rendimiento</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
                 <div class="quiz-question">
                     <h4>❓ Pregunta 6: ¿Qué magnitud representa la "presión" en la analogía del agua?</h4>
                     <div class="quiz-options">
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Intensidad</div>
-                        <div class="quiz-option" onclick="this.classList.add('correct')">Voltaje</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Resistencia</div>
-                        <div class="quiz-option" onclick="this.classList.add('wrong')">Potencia</div>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Intensidad</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="true">Voltaje</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Resistencia</button>
+                        <button class="quiz-option" type="button" data-quiz-correct="false">Potencia</button>
                     </div>
+                    <p class="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
+                <p data-quiz-summary role="status" aria-live="polite" aria-atomic="true">Respondidas: 0 de 6. Aciertos: 0.</p>
+                <button class="nav-btn" type="button" data-quiz-reset>Reiniciar cuestionario</button>
             </div>
             <div class="nav-buttons">
-                <button class="nav-btn" onclick="goToSlide(14)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-                <button class="nav-btn primary" onclick="goToSlide(0)">🏠 Volver al inicio</button>
+                <button class="nav-btn" type="button" data-slide-target="14"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+                <button class="nav-btn primary" type="button" data-slide-target="0">🏠 Volver al inicio</button>
             </div>
         </div>
     </main>

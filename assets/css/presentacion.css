@@ -202,6 +202,7 @@ body { font-family: 'Inter', sans-serif; background: var(--darker); color: var(-
 .quiz-option:disabled { cursor: default; opacity: 0.75; }
 .quiz-option.correct:disabled, .quiz-option.wrong:disabled { opacity: 1; }
 .quiz-feedback { min-height: 1.5rem; margin-top: 12px; font-size: 0.9rem; font-weight: 600; }
+[data-quiz-summary] { min-height: 1.5rem; margin: 20px 0 12px; font-weight: 700; }
 
 .wave-container { background: var(--darker); border-radius: 12px; padding: 30px; margin: 20px 0; text-align: center; }
 .wave-container svg { max-width: 100%; height: auto; }

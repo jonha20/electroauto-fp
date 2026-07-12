@@ -29,10 +29,20 @@ function validatePage(localPath) {
   }
 }
 
+function validateQuizQuestions(localPath, content) {
+  const questions = content.split(/<div\b[^>]*class=["'][^"']*\bquiz-question\b[^"']*["'][^>]*>/i).slice(1);
+  questions.forEach((question, questionIndex) => {
+    const correctAnswers = (question.match(/data-quiz-correct=["']true["']/gi) ?? []).length;
+    if (correctAnswers !== 1) issues.push(`${localPath}: pregunta ${questionIndex + 1} declara ${correctAnswers} respuestas correctas; se esperaba 1`);
+    requirePattern(localPath, question, /class=["'][^"']*\bquiz-feedback\b[^"']*["'][^>]*role=["']status["']/i, `pregunta ${questionIndex + 1} sin resultado textual`);
+  });
+}
+
 [
   'index.html',
   'curso/index.html',
   '_layouts/modulo.html',
+  'curso/modulo-01/presentacion.html',
   'curso/modulo-03/presentacion.html',
   'curso/modulo-04/quizz.html',
   'curso/modulo-05/presentacion.html',
@@ -57,12 +67,27 @@ for (const [questionIndex, fieldset] of [...quiz.matchAll(/<fieldset\b[\s\S]*?<\
 
 const presentationPath = 'curso/modulo-03/presentacion.html';
 const presentation = read(presentationPath);
+validateQuizQuestions(presentationPath, presentation);
 if (/\son[a-z]+\s*=/i.test(presentation)) issues.push(`${presentationPath}: conserva manejadores de eventos inline`);
 requirePattern(presentationPath, presentation, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
 requirePattern(presentationPath, presentation, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
 requirePattern(presentationPath, presentation, /role=["']progressbar["'][^>]*aria-valuemin=["']1["'][^>]*aria-valuemax=["']12["']/i, 'el progreso no tiene semántica accesible');
 requirePattern(presentationPath, presentation, /class=["']quiz-option["'][^>]*data-quiz-correct=["']true["']/i, 'el quiz no usa botones declarativos');
 requirePattern(presentationPath, presentation, /class=["']quiz-feedback["'][^>]*role=["']status["'][^>]*aria-live=["']polite["'][^>]*aria-atomic=["']true["']/i, 'el quiz no anuncia resultados');
+requirePattern(presentationPath, presentation, /data-quiz-summary[^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no ofrece resumen textual');
+requirePattern(presentationPath, presentation, /<button\b[^>]*type=["']button["'][^>]*data-quiz-reset/i, 'el quiz no ofrece reinicio');
+
+const moduleOnePath = 'curso/modulo-01/presentacion.html';
+const moduleOne = read(moduleOnePath);
+validateQuizQuestions(moduleOnePath, moduleOne);
+if (/\son[a-z]+\s*=/i.test(moduleOne)) issues.push(`${moduleOnePath}: conserva manejadores de eventos inline`);
+requirePattern(moduleOnePath, moduleOne, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
+requirePattern(moduleOnePath, moduleOne, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
+requirePattern(moduleOnePath, moduleOne, /role=["']progressbar["'][^>]*aria-valuemin=["']1["'][^>]*aria-valuemax=["']16["']/i, 'el progreso no tiene semántica accesible');
+requirePattern(moduleOnePath, moduleOne, /class=["']quiz-option["'][^>]*data-quiz-correct=["']true["']/i, 'el quiz no usa botones declarativos');
+requirePattern(moduleOnePath, moduleOne, /class=["']quiz-feedback["'][^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no anuncia resultados');
+requirePattern(moduleOnePath, moduleOne, /data-quiz-summary[^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no ofrece resumen textual');
+requirePattern(moduleOnePath, moduleOne, /<button\b[^>]*type=["']button["'][^>]*data-quiz-reset/i, 'el quiz no ofrece reinicio');
 
 const documentPresentationPath = 'curso/modulo-05/presentacion.html';
 const documentPresentation = read(documentPresentationPath);
@@ -76,4 +101,4 @@ if (issues.length > 0) {
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (6 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (7 páginas y navegación compartida)');
