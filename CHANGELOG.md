@@ -21,6 +21,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Estructura HTML rota en la presentación del módulo 02.
 - Metadatos anunciados del módulo 01.
 - Menús principales y quiz del módulo 04 para uso por teclado y tecnologías de apoyo.
+- Favicon compartido en todas las rutas publicadas para evitar errores de consola.
 
 ### Seguridad de publicación
 
