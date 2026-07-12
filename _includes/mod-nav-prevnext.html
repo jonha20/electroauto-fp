@@ -1,37 +1,47 @@
-{% assign modulos = site.data.modulos %}
+{% assign current_mod = site.data.modulos | where: "slug", include.current | first %}
+{% assign modulos = site.data.modulos | where: "disponible", true %}
 {% assign total = modulos | size %}
+{% assign idx = nil %}
 {% for m in modulos %}
   {% if m.slug == include.current %}
     {% assign idx = forloop.index0 %}
   {% endif %}
 {% endfor %}
-{% assign prev_idx = idx | minus: 1 %}
-{% assign next_idx = idx | plus: 1 %}
 
 <div class="mod-nav">
-{% if prev_idx >= 0 %}
-  {% assign prev = modulos[prev_idx] %}
-  <a class="mod-nav-item" href="../{{ prev.slug }}/index.html">
-    <span class="dir">← Módulo anterior</span>
-    <span class="nombre">{{ prev.nombre }}</span>
-  </a>
-{% else %}
-  <div class="mod-nav-item" style="opacity:0.3; cursor:default">
-    <span class="dir">← Módulo anterior</span>
-    <span class="nombre">—</span>
-  </div>
-{% endif %}
+{% if current_mod.disponible and idx != nil %}
+  {% assign prev_idx = idx | minus: 1 %}
+  {% assign next_idx = idx | plus: 1 %}
+  {% if prev_idx >= 0 %}
+    {% assign prev = modulos[prev_idx] %}
+    <a class="mod-nav-item" href="../{{ prev.slug }}/index.html">
+      <span class="dir">← Módulo anterior</span>
+      <span class="nombre">{{ prev.nombre | escape }}</span>
+    </a>
+  {% else %}
+    <div class="mod-nav-item" style="opacity:0.3; cursor:default">
+      <span class="dir">← Módulo anterior</span><span class="nombre">—</span>
+    </div>
+  {% endif %}
 
-{% if next_idx < total %}
-  {% assign next = modulos[next_idx] %}
-  <a class="mod-nav-item next" href="../{{ next.slug }}/index.html">
-    <span class="dir">Módulo siguiente →</span>
-    <span class="nombre">{{ next.nombre }}</span>
-  </a>
+  {% if next_idx < total %}
+    {% assign next = modulos[next_idx] %}
+    <a class="mod-nav-item next" href="../{{ next.slug }}/index.html">
+      <span class="dir">Módulo siguiente →</span>
+      <span class="nombre">{{ next.nombre | escape }}</span>
+    </a>
+  {% else %}
+    <div class="mod-nav-item next" style="opacity:0.3; cursor:default">
+      <span class="dir">Módulo siguiente →</span><span class="nombre">—</span>
+    </div>
+  {% endif %}
 {% else %}
+  <a class="mod-nav-item" href="../index.html">
+    <span class="dir">← Volver al curso</span>
+    <span class="nombre">Contenido en revisión</span>
+  </a>
   <div class="mod-nav-item next" style="opacity:0.3; cursor:default">
-    <span class="dir">Módulo siguiente →</span>
-    <span class="nombre">—</span>
+    <span class="dir">Módulo siguiente →</span><span class="nombre">—</span>
   </div>
 {% endif %}
 </div>

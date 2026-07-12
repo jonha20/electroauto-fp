@@ -1,88 +1,38 @@
 ---
+layout: modulo
+modulo: modulo-04
+duracion: "~50 minutos"
 ---
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Módulo 04 · Electrónica Digital</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/curso.css">
-</head>
-<body>
-{% include nav.html %}
-
-<div class="page-header">
-<div class="header-num">04</div>
-<div class="breadcrumb">
-<a href="../../index.html">Inicio</a><span>›</span>
-<a href="../index.html">Curso</a><span>›</span>
-<span>Módulo 04</span>
-</div>
-<div class="header-badge">
-<span class="badge-num">MÓDULO 04</span>
-<span class="badge-estado">✓ Disponible</span>
-</div>
-<h1>Electrónica <em>Digital</em></h1>
-<p>Código binario, puertas lógicas, redes CAN-Bus y señal PWM. La electrónica que controla el automóvil moderno.</p>
-<div class="header-meta">
-<div class="meta-item">📊 <strong>{% assign mod = site.data.modulos | where: "slug", "modulo-04" | first %}{{ mod.diapositivas }} diapositivas</strong></div>
-<div class="meta-item">⏱️ <strong>~50 minutos</strong></div>
-<div class="meta-item">🎮 <strong>Conversor binario interactivo</strong></div>
-<div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
-</div>
-</div>
-
-<div class="main-content">
-<div class="col-main">
-<div class="section-block reveal">
+<section class="section-block reveal">
 <div class="block-label">Descripción</div>
 <h2 class="block-title">¿Qué vas a aprender?</h2>
 <p class="block-body">En este módulo descubrirás cómo el automóvil moderno toma decisiones electrónicas: desde el código binario que usan las UCEs hasta las puertas lógicas que procesan señales y las redes CAN-Bus que conectan todos los sistemas del vehículo.</p>
-<p class="block-body" style="margin-top:0.75rem">También aprenderás qué es la señal PWM y cómo controla inyectores, ventiladores y motores con gran precisión y eficiencia.</p>
-</div>
-<div class="section-block reveal">
+<p class="block-body block-body--spaced">También aprenderás qué es la señal PWM y cómo controla inyectores, ventiladores y motores con gran precisión y eficiencia.</p>
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Contenidos</div>
 <h2 class="block-title">Temario del módulo</h2>
 <ul class="contenidos-lista">
-<li><span class="ico">📡</span><span class="tema">Sensores y actuadores — El ciclo de control electrónico</span><span class="subtema">INTRO</span></li>
-<li><span class="ico">🧠</span><span class="tema">Unidades de Control Electrónico (UCE/ECU)</span><span class="subtema">SISTEMAS</span></li>
-<li><span class="ico">🔌</span><span class="tema">Redes de comunicación CAN-Bus, LIN, MOST, Ethernet</span><span class="subtema">REDES</span></li>
-<li><span class="ico">🔢</span><span class="tema">El código binario — Bits, bytes y conversión decimal</span><span class="subtema">FUNDAMENTOS</span></li>
-<li><span class="ico">🎮</span><span class="tema">Conversor binario interactivo — Práctica</span><span class="subtema">PRÁCTICA</span></li>
-<li><span class="ico">⚡</span><span class="tema">Puertas lógicas OR y AND</span><span class="subtema">LÓGICA 1</span></li>
-<li><span class="ico">🚫</span><span class="tema">Puertas NOT, NOR y NAND</span><span class="subtema">LÓGICA 2</span></li>
-<li><span class="ico">🔄</span><span class="tema">Puerta XOR y circuitos integrados</span><span class="subtema">LÓGICA 3</span></li>
-<li><span class="ico">📶</span><span class="tema">Señal PWM — Modulación por ancho de pulso</span><span class="subtema">CONTROL</span></li>
+<li><span class="ico" aria-hidden="true">📡</span><span class="tema">Sensores y actuadores — El ciclo de control electrónico</span><span class="subtema">INTRO</span></li>
+<li><span class="ico" aria-hidden="true">🧠</span><span class="tema">Unidades de Control Electrónico (UCE/ECU)</span><span class="subtema">SISTEMAS</span></li>
+<li><span class="ico" aria-hidden="true">🔌</span><span class="tema">Redes de comunicación CAN-Bus, LIN, MOST, Ethernet</span><span class="subtema">REDES</span></li>
+<li><span class="ico" aria-hidden="true">🔢</span><span class="tema">El código binario — Bits, bytes y conversión decimal</span><span class="subtema">FUNDAMENTOS</span></li>
+<li><span class="ico" aria-hidden="true">🎮</span><span class="tema">Conversor binario interactivo — Práctica</span><span class="subtema">PRÁCTICA</span></li>
+<li><span class="ico" aria-hidden="true">⚡</span><span class="tema">Puertas lógicas OR y AND</span><span class="subtema">LÓGICA 1</span></li>
+<li><span class="ico" aria-hidden="true">🚫</span><span class="tema">Puertas NOT, NOR y NAND</span><span class="subtema">LÓGICA 2</span></li>
+<li><span class="ico" aria-hidden="true">🔄</span><span class="tema">Puerta XOR y circuitos integrados</span><span class="subtema">LÓGICA 3</span></li>
+<li><span class="ico" aria-hidden="true">📶</span><span class="tema">Señal PWM — Modulación por ancho de pulso</span><span class="subtema">CONTROL</span></li>
 </ul>
-</div>
-<div class="section-block reveal">
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Conceptos clave</div>
 <h2 class="block-title">Lo esencial del módulo</h2>
 <div class="conceptos-grid">
-<div class="concepto"><span class="concepto-sym">0/1</span><h4>Código binario</h4><p>Solo dos estados eléctricos: 0V (bit 0) y 5V (bit 1). Base de toda la electrónica digital.</p></div>
-<div class="concepto"><span class="concepto-sym">AND</span><h4>Puertas lógicas</h4><p>Circuitos que toman decisiones binarias: OR, AND, NOT, NOR, NAND, XOR.</p></div>
-<div class="concepto"><span class="concepto-sym">CAN</span><h4>CAN-Bus</h4><p>Red de 2 cables que conecta todas las UCEs del vehículo, reduciendo cableado.</p></div>
-<div class="concepto"><span class="concepto-sym">PWM</span><h4>Señal PWM</h4><p>Controla potencia variando el tiempo en alto de una señal cuadrada, sin pérdidas.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">0/1</span><h3>Código binario</h3><p>Solo dos estados eléctricos: 0V (bit 0) y 5V (bit 1). Base de toda la electrónica digital.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">AND</span><h3>Puertas lógicas</h3><p>Circuitos que toman decisiones binarias: OR, AND, NOT, NOR, NAND, XOR.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">CAN</span><h3>CAN-Bus</h3><p>Red de 2 cables que conecta todas las UCEs del vehículo, reduciendo cableado.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">PWM</span><h3>Señal PWM</h3><p>Controla potencia variando el tiempo en alto de una señal cuadrada, sin pérdidas.</p></div>
 </div>
-</div>
-</div>
-
-<div class="col-sidebar" style="position:sticky;top:80px;">
-{% include sidebar-material.html current="modulo-04" %}
-<div class="sidebar-card">
-<div class="sidebar-card-header">Todos los módulos</div>
-<div class="sidebar-card-body" style="padding:0">
-{% include modulos-nav.html current="modulo-04" %}
-</div>
-</div>
-</div>
-</div>
-
-{% include mod-nav-prevnext.html current="modulo-04" %}
-
-{% include footer.html current="modulo-04" %}
-
-<script src="../../assets/js/curso.js"></script>
-</body>
-</html>
+</section>

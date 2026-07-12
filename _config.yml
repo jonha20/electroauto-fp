@@ -1,0 +1,23 @@
+title: "ElectroAuto FP"
+description: "Plataforma educativa de electricidad y electrónica del automóvil para Formación Profesional."
+lang: "es"
+url: "https://jonha20.github.io"
+baseurl: "/electroauto-fp"
+repository: "jonha20/electroauto-fp"
+encoding: "utf-8"
+strict_front_matter: true
+
+exclude:
+  - AGENTS.md
+  - CHANGELOG.md
+  - DECISIONES_PENDIENTES.md
+  - README.md
+  - docs
+  - legacy
+  - scripts
+  - templates
+  - prompts
+  - curso/modulo-01/presentacion1.html
+  - curso/modulo-02/presentacion1.html
+  - curso/modulo-02/material-extra.html
+  - curso/modulo-06/presentacion.html

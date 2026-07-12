@@ -1,27 +1,29 @@
 <ul class="modulos-nav">
 {% for m in site.data.modulos %}
+  {% if m.publicar %}
   {% if m.slug == include.current %}
   <li class="current">
     <span>
       <span class="mod-num">{{ m.num }}</span>
-      {{ m.nombre }}
+      {{ m.nombre | escape }}
     </span>
   </li>
   {% elsif m.disponible %}
   <li>
     <a href="../{{ m.slug }}/index.html">
       <span class="mod-num">{{ m.num }}</span>
-      {{ m.nombre }}
+      {{ m.nombre | escape }}
     </a>
   </li>
   {% else %}
   <li>
     <span style="opacity:0.4; cursor:default">
       <span class="mod-num">{{ m.num }}</span>
-      {{ m.nombre }}
+      {{ m.nombre | escape }}
       <span class="lock">🔒</span>
     </span>
   </li>
+  {% endif %}
   {% endif %}
 {% endfor %}
 </ul>

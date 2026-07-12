@@ -1,86 +1,37 @@
 ---
+layout: modulo
+modulo: modulo-02
+duracion: "~45 minutos"
 ---
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Módulo 02 · Generación de Electricidad</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/curso.css">
-</head>
-<body>
-{% include nav.html %}
-
-<div class="page-header">
-<div class="header-num">02</div>
-<div class="breadcrumb">
-<a href="../../index.html">Inicio</a><span>›</span>
-<a href="../index.html">Curso</a><span>›</span>
-<span>Módulo 02</span>
-</div>
-<div class="header-badge">
-<span class="badge-num">MÓDULO 02</span>
-<span class="badge-estado">✓ Disponible</span>
-</div>
-<h1>Generación de <em>Electricidad</em></h1>
-<p>Cómo se produce la electricidad en el automóvil. Batería, alternador, regulador y nuevas tecnologías de generación.</p>
-<div class="header-meta">
-<div class="meta-item">📊 <strong>{% assign mod = site.data.modulos | where: "slug", "modulo-02" | first %}{{ mod.diapositivas }} diapositivas</strong></div>
-<div class="meta-item">⏱️ <strong>~45 minutos</strong></div>
-<div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
-</div>
-</div>
-
-<div class="main-content">
-<div class="col-main">
-<div class="section-block reveal">
+<section class="section-block reveal">
 <div class="block-label">Descripción</div>
 <h2 class="block-title">¿Qué vas a aprender?</h2>
 <p class="block-body">En este módulo entenderás de dónde viene la electricidad que alimenta todos los sistemas del automóvil. Aprenderás el principio de inducción electromagnética, cómo funciona el alternador y su regulador, y qué papel juega la batería.</p>
-<p class="block-body" style="margin-top:0.75rem">También verás las nuevas formas de generar electricidad en los vehículos híbridos y eléctricos.</p>
-</div>
-<div class="section-block reveal">
+<p class="block-body block-body--spaced">También verás las nuevas formas de generar electricidad en los vehículos híbridos y eléctricos.</p>
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Contenidos</div>
 <h2 class="block-title">Temario del módulo</h2>
 <ul class="contenidos-lista">
-<li><span class="ico">⚡</span><span class="tema">¿Qué es generar electricidad? Conversión de energía</span><span class="subtema">INTRO</span></li>
-<li><span class="ico">🧲</span><span class="tema">Inducción electromagnética — Ley de Faraday</span><span class="subtema">PRINCIPIO</span></li>
-<li><span class="ico">🔋</span><span class="tema">La batería — Energía química, 12V, 6 celdas</span><span class="subtema">FUENTE 1</span></li>
-<li><span class="ico">⚙️</span><span class="tema">El alternador — Rotor, estátor, rectificador</span><span class="subtema">FUENTE 2</span></li>
-<li><span class="ico">⚖️</span><span class="tema">Regulador de tensión — Control 13,5V–14,4V</span><span class="subtema">CONTROL</span></li>
-<li><span class="ico">🔄</span><span class="tema">Corriente continua vs corriente alterna</span><span class="subtema">TIPOS</span></li>
-<li><span class="ico">🌿</span><span class="tema">Frenada regenerativa y nuevas tecnologías</span><span class="subtema">FUTURO</span></li>
-<li><span class="ico">🔧</span><span class="tema">Averías frecuentes y diagnóstico del sistema de carga</span><span class="subtema">TALLER</span></li>
+<li><span class="ico" aria-hidden="true">⚡</span><span class="tema">¿Qué es generar electricidad? Conversión de energía</span><span class="subtema">INTRO</span></li>
+<li><span class="ico" aria-hidden="true">🧲</span><span class="tema">Inducción electromagnética — Ley de Faraday</span><span class="subtema">PRINCIPIO</span></li>
+<li><span class="ico" aria-hidden="true">🔋</span><span class="tema">La batería — Energía química, 12V, 6 celdas</span><span class="subtema">FUENTE 1</span></li>
+<li><span class="ico" aria-hidden="true">⚙️</span><span class="tema">El alternador — Rotor, estátor, rectificador</span><span class="subtema">FUENTE 2</span></li>
+<li><span class="ico" aria-hidden="true">⚖️</span><span class="tema">Regulador de tensión — Control 13,5V–14,4V</span><span class="subtema">CONTROL</span></li>
+<li><span class="ico" aria-hidden="true">🔄</span><span class="tema">Corriente continua vs corriente alterna</span><span class="subtema">TIPOS</span></li>
+<li><span class="ico" aria-hidden="true">🌿</span><span class="tema">Frenada regenerativa y nuevas tecnologías</span><span class="subtema">FUTURO</span></li>
+<li><span class="ico" aria-hidden="true">🔧</span><span class="tema">Averías frecuentes y diagnóstico del sistema de carga</span><span class="subtema">TALLER</span></li>
 </ul>
-</div>
-<div class="section-block reveal">
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Conceptos clave</div>
 <h2 class="block-title">Lo esencial del módulo</h2>
 <div class="conceptos-grid">
-<div class="concepto"><span class="concepto-sym">🧲</span><h4>Inducción electromagnética</h4><p>Movimiento de conductor en campo magnético → genera corriente.</p></div>
-<div class="concepto"><span class="concepto-sym">14V</span><h4>Tensión de carga</h4><p>El alternador genera entre 13,5V y 14,4V con el motor en marcha.</p></div>
-<div class="concepto"><span class="concepto-sym">AC→DC</span><h4>Rectificación</h4><p>El alternador genera AC. El rectificador la convierte en DC para el vehículo.</p></div>
-<div class="concepto"><span class="concepto-sym">🔄</span><h4>Frenada regenerativa</h4><p>En híbridos, el motor eléctrico recupera energía cinética al frenar.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">🧲</span><h3>Inducción electromagnética</h3><p>Movimiento de conductor en campo magnético → genera corriente.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">14V</span><h3>Tensión de carga</h3><p>El alternador genera entre 13,5V y 14,4V con el motor en marcha.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">AC→DC</span><h3>Rectificación</h3><p>El alternador genera AC. El rectificador la convierte en DC para el vehículo.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">🔄</span><h3>Frenada regenerativa</h3><p>En híbridos, el motor eléctrico recupera energía cinética al frenar.</p></div>
 </div>
-</div>
-</div>
-
-<div class="col-sidebar" style="position:sticky;top:80px;">
-{% include sidebar-material.html current="modulo-02" %}
-<div class="sidebar-card">
-<div class="sidebar-card-header">Todos los módulos</div>
-<div class="sidebar-card-body" style="padding:0">
-{% include modulos-nav.html current="modulo-02" %}
-</div>
-</div>
-</div>
-</div>
-
-{% include mod-nav-prevnext.html current="modulo-02" %}
-
-{% include footer.html current="modulo-02" %}
-
-<script src="../../assets/js/curso.js"></script>
-</body>
-</html>
+</section>
