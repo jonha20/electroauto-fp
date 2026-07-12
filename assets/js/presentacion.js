@@ -1,81 +1,270 @@
-function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('overlay').classList.toggle('active');
-}
+(function () {
+    let fallbackSlide = 0;
+    let touchStartX = null;
 
-function goToSlide(n) {
-    document.getElementById('slide-' + currentSlide).classList.remove('active');
-    const activeNav = document.querySelector('.nav-item.active');
-    if (activeNav) activeNav.classList.remove('active');
-    currentSlide = n;
-    document.getElementById('slide-' + currentSlide).classList.add('active');
-    const newNav = (typeof CURRENT_PART !== 'undefined')
-        ? document.querySelector('.nav-item[data-part="' + CURRENT_PART + '"][data-slide="' + currentSlide + '"]')
-        : document.querySelector('.nav-item[data-slide="' + currentSlide + '"]');
-    if (newNav) newNav.classList.add('active');
-    const pct = ((currentSlide + 1) / totalSlides) * 100;
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-text').textContent = (currentSlide + 1) + ' / ' + totalSlides;
-    document.getElementById('top-title').textContent = slideTitles[currentSlide] || defaultTitle;
-    if (window.innerWidth < 900) {
-        document.getElementById('sidebar').classList.remove('open');
-        document.getElementById('overlay').classList.remove('active');
+    function getCurrentSlide() {
+        return typeof currentSlide === 'number' ? currentSlide : fallbackSlide;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-        if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-        if (currentSlide > 0) goToSlide(currentSlide - 1);
-    } else if (e.key === 'Escape') {
-        document.getElementById('sidebar').classList.remove('open');
-        document.getElementById('overlay').classList.remove('active');
+    function setCurrentSlide(value) {
+        if (typeof currentSlide === 'number') currentSlide = value;
+        fallbackSlide = value;
     }
-});
 
-// Respuesta de quiz: marca la opción elegida como correcta/incorrecta y bloquea el resto
-function ans(el, correct) {
-    const opts = el.parentElement.querySelectorAll('.quiz-option');
-    opts.forEach(o => o.style.pointerEvents = 'none');
-    el.classList.add(correct ? 'correct' : 'wrong');
-    if (!correct) {
-        opts.forEach(o => { if (o !== el) o.style.opacity = '0.4'; });
+    function getTotalSlides() {
+        return typeof totalSlides === 'number' ? totalSlides : document.querySelectorAll('.slide').length;
     }
-}
 
-// Navegación por gesto táctil (swipe izquierda/derecha) en móvil
-let touchStartX = 0;
-document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
-document.addEventListener('touchend', e => {
-    const delta = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(delta) > 60) {
-        if (delta > 0 && currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
-        else if (delta < 0 && currentSlide > 0) goToSlide(currentSlide - 1);
+    function prefersReducedMotion() {
+        return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
-});
 
-// ── NAVEGACIÓN ENTRE PARTES (para módulos divididos en varios archivos) ──
-// Cada página que use este mecanismo debe definir antes de cargar este script:
-//   const CURRENT_PART = 1;                      // número de esta parte
-//   const PART_FILES = { 1: "presentacion.html", 2: "presentacion-2.html" };
-// Los ítems del sidebar de un módulo dividido llaman a:
-//   onclick="navItemClick(2, 5)"   → parte 2, diapositiva local nº5 de esa parte
-function navItemClick(part, localSlideIndex) {
-    if (typeof CURRENT_PART === 'undefined' || part === CURRENT_PART) {
-        goToSlide(localSlideIndex);
-    } else {
-        const target = (typeof PART_FILES !== 'undefined' && PART_FILES[part]) ? PART_FILES[part] : null;
+    function setSidebarOpen(isOpen, options) {
+        const settings = options || {};
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuButton = document.querySelector('.menu-btn');
+        if (!sidebar) return;
+
+        sidebar.classList.toggle('open', isOpen);
+        sidebar.setAttribute('aria-hidden', String(!isOpen));
+        if (isOpen) sidebar.removeAttribute('inert');
+        else sidebar.setAttribute('inert', '');
+        if (overlay) overlay.classList.toggle('active', isOpen);
+        if (menuButton) {
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? 'Cerrar menú de diapositivas' : 'Abrir menú de diapositivas');
+        }
+
+        if (isOpen && settings.focusMenu) {
+            const activeItem = sidebar.querySelector('.nav-item.active');
+            if (activeItem && typeof activeItem.focus === 'function') activeItem.focus();
+        } else if (!isOpen && settings.restoreFocus && menuButton) {
+            menuButton.focus();
+        }
+    }
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar) return;
+        const willOpen = !sidebar.classList.contains('open');
+        setSidebarOpen(willOpen, { focusMenu: willOpen, restoreFocus: !willOpen });
+    }
+
+    function updateNavigation(slideIndex) {
+        document.querySelectorAll('.nav-item').forEach((item) => {
+            const samePart = typeof CURRENT_PART === 'undefined' || !item.dataset.part || Number(item.dataset.part) === CURRENT_PART;
+            const isActive = samePart && Number(item.dataset.slide) === slideIndex;
+            item.classList.toggle('active', isActive);
+            if (isActive) item.setAttribute('aria-current', 'step');
+            else item.removeAttribute('aria-current');
+        });
+    }
+
+    function updateProgress(slideIndex, total) {
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = progressFill ? progressFill.parentElement : null;
+        const current = slideIndex + 1;
+        const percentage = total > 0 ? (current / total) * 100 : 0;
+
+        if (progressFill) progressFill.style.width = percentage + '%';
+        if (progressText) progressText.textContent = current + ' / ' + total;
+        if (progressBar) {
+            progressBar.setAttribute('aria-valuenow', String(current));
+            progressBar.setAttribute('aria-valuemax', String(total));
+            progressBar.setAttribute('aria-valuetext', 'Diapositiva ' + current + ' de ' + total);
+        }
+    }
+
+    function updateTitle(slideIndex) {
+        const topTitle = document.getElementById('top-title');
+        if (!topTitle) return;
+        const title = typeof slideTitles !== 'undefined' ? slideTitles[slideIndex] : '';
+        const fallback = typeof defaultTitle !== 'undefined' ? defaultTitle : document.title;
+        topTitle.textContent = title || fallback;
+    }
+
+    function focusSlide(slide) {
+        const heading = slide.querySelector('h1, h2');
+        const target = heading || slide;
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+    }
+
+    function goToSlide(value, options) {
+        const settings = Object.assign({ moveFocus: true, scroll: true }, options);
+        const nextSlide = Number(value);
+        const total = getTotalSlides();
+        if (!Number.isInteger(nextSlide) || nextSlide < 0 || nextSlide >= total) return;
+
+        const activeSlide = document.getElementById('slide-' + nextSlide);
+        if (!activeSlide) return;
+
+        document.querySelectorAll('.slide').forEach((slide, index) => {
+            const isActive = index === nextSlide;
+            slide.classList.toggle('active', isActive);
+            slide.setAttribute('aria-hidden', String(!isActive));
+        });
+
+        setCurrentSlide(nextSlide);
+        updateNavigation(nextSlide);
+        updateProgress(nextSlide, total);
+        updateTitle(nextSlide);
+
+        if (window.innerWidth < 900) setSidebarOpen(false);
+        if (settings.scroll) {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+        if (settings.moveFocus) focusSlide(activeSlide);
+    }
+
+    function answerQuiz(option) {
+        const question = option.closest('.quiz-question');
+        if (!question || question.dataset.answered === 'true') return;
+        const options = Array.from(question.querySelectorAll('[data-quiz-correct]'));
+        const correctOption = options.find((candidate) => candidate.dataset.quizCorrect === 'true');
+        const feedback = question.querySelector('.quiz-feedback');
+        const isCorrect = option.dataset.quizCorrect === 'true';
+
+        question.dataset.answered = 'true';
+        options.forEach((candidate) => {
+            candidate.disabled = true;
+            if (candidate.dataset.quizCorrect === 'true') candidate.classList.add('correct');
+        });
+        if (!isCorrect) option.classList.add('wrong');
+
+        if (feedback) {
+            feedback.textContent = isCorrect
+                ? 'Correcto.'
+                : 'Incorrecto. La respuesta correcta es: ' + (correctOption ? correctOption.textContent.trim() : 'la opción marcada en verde') + '.';
+        }
+    }
+
+    function ans(element, correct) {
+        const options = Array.from(element.parentElement.querySelectorAll('.quiz-option'));
+        options.forEach((option) => {
+            option.style.pointerEvents = 'none';
+            if ('disabled' in option) option.disabled = true;
+        });
+        element.classList.add(correct ? 'correct' : 'wrong');
+        if (!correct) options.forEach((option) => { if (option !== element) option.style.opacity = '0.4'; });
+    }
+
+    function navItemClick(part, localSlideIndex) {
+        if (typeof CURRENT_PART === 'undefined' || part === CURRENT_PART) {
+            goToSlide(localSlideIndex);
+            return;
+        }
+        const target = typeof PART_FILES !== 'undefined' ? PART_FILES[part] : null;
         if (target) window.location.href = target + '#slide-' + localSlideIndex;
     }
-}
 
-// Al cargar una parte, si la URL trae #slide-N (venimos de otra parte), saltar directo a esa diapositiva
-window.addEventListener('DOMContentLoaded', () => {
-    const match = window.location.hash.match(/^#slide-(\d+)$/);
-    if (match) {
-        const n = parseInt(match[1], 10);
-        if (n >= 0 && n < totalSlides) goToSlide(n);
+    function isInteractiveTarget(target) {
+        return target instanceof Element && Boolean(target.closest('button, a, input, select, textarea, [contenteditable="true"], [role="button"]'));
     }
-});
+
+    function trapSidebarFocus(event) {
+        const sidebar = document.getElementById('sidebar');
+        const menuButton = document.querySelector('.menu-btn');
+        if (!sidebar || !menuButton || !sidebar.classList.contains('open') || event.key !== 'Tab') return false;
+        const sidebarItems = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]'));
+        if (sidebarItems.length === 0) return false;
+        const focusable = [menuButton, ...sidebarItems];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+        return true;
+    }
+
+    document.addEventListener('click', function (event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+
+        const sidebarToggle = target.closest('[data-sidebar-toggle]');
+        if (sidebarToggle) {
+            toggleSidebar();
+            return;
+        }
+        if (target.closest('[data-sidebar-close]')) {
+            setSidebarOpen(false, { restoreFocus: true });
+            return;
+        }
+
+        const slideTarget = target.closest('[data-slide-target]');
+        if (slideTarget) {
+            goToSlide(Number(slideTarget.dataset.slideTarget));
+            return;
+        }
+
+        const quizOption = target.closest('[data-quiz-correct]');
+        if (quizOption) answerQuiz(quizOption);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (trapSidebarFocus(event)) return;
+        if (event.key === 'Escape') {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('open')) setSidebarOpen(false, { restoreFocus: true });
+            return;
+        }
+        if (isInteractiveTarget(event.target)) return;
+
+        const current = getCurrentSlide();
+        const total = getTotalSlides();
+        if ((event.key === 'ArrowRight' || event.key === 'ArrowDown') && current < total - 1) {
+            event.preventDefault();
+            goToSlide(current + 1);
+        } else if ((event.key === 'ArrowLeft' || event.key === 'ArrowUp') && current > 0) {
+            event.preventDefault();
+            goToSlide(current - 1);
+        }
+    });
+
+    document.addEventListener('touchstart', function (event) {
+        touchStartX = isInteractiveTarget(event.target) ? null : event.touches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (event) {
+        if (touchStartX === null) return;
+        const delta = touchStartX - event.changedTouches[0].clientX;
+        touchStartX = null;
+        const current = getCurrentSlide();
+        const total = getTotalSlides();
+        if (Math.abs(delta) <= 60) return;
+        if (delta > 0 && current < total - 1) goToSlide(current + 1);
+        else if (delta < 0 && current > 0) goToSlide(current - 1);
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', function () {
+        const total = getTotalSlides();
+        document.querySelectorAll('.slide').forEach((slide, index) => {
+            slide.setAttribute('role', 'region');
+            const title = typeof slideTitles !== 'undefined' ? slideTitles[index] : 'Diapositiva ' + (index + 1);
+            slide.setAttribute('aria-label', title);
+        });
+        setSidebarOpen(false);
+
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        const requestedSlide = match ? Number.parseInt(match[1], 10) : getCurrentSlide();
+        goToSlide(requestedSlide, { moveFocus: false, scroll: false });
+        updateProgress(getCurrentSlide(), total);
+    });
+
+    window.addEventListener('hashchange', function () {
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        if (match) goToSlide(Number.parseInt(match[1], 10));
+    });
+
+    window.toggleSidebar = toggleSidebar;
+    window.goToSlide = goToSlide;
+    window.ans = ans;
+    window.navItemClick = navItemClick;
+}());

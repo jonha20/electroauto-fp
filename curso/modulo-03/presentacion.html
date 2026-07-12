@@ -6,61 +6,63 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Presentación interactiva del módulo 03 sobre componentes eléctricos y electrónicos del automóvil.">
 <title>Módulo 03 · Componentes Eléctricos</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/presentacion.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar a la diapositiva</a>
 {% include presentacion-nav.html current="modulo-03" %}
 {% include presentacion-bg.html %}
 
 <header class="top-bar">
 <div class="left">
-<button class="menu-btn" onclick="toggleSidebar()" aria-label="Menú">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+<button class="menu-btn" type="button" data-sidebar-toggle aria-label="Abrir menú de diapositivas" aria-controls="sidebar" aria-expanded="false">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
 </button>
-<h1 id="top-title">Módulo 03: Componentes Eléctricos</h1>
+<p id="top-title">Módulo 03: Componentes Eléctricos</p>
 </div>
 <div class="right">
 <span class="progress-text" id="progress-text">1 / 12</span>
-<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 8.3%"></div></div>
+<div class="progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><div class="progress-fill" id="progress-fill" style="width: 8.3%"></div></div>
 </div>
 </header>
 
-<nav class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Diapositivas del módulo 03" aria-hidden="true" inert>
 <div class="sidebar-header">
 <h2>📗 Módulo 03</h2>
 <p>Componentes Eléctricos y Electrónicos</p>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Navegación</div>
-<div class="nav-item active" onclick="goToSlide(0)" data-slide="0"><span class="num">🏠</span><span>Inicio</span></div>
+<button class="nav-item active" type="button" data-slide="0" data-slide-target="0" aria-current="step"><span class="num">🏠</span><span>Inicio</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque I — Conductores</div>
-<div class="nav-item" onclick="goToSlide(1)" data-slide="1"><span class="num">2</span><span>Cables y conductores</span></div>
-<div class="nav-item" onclick="goToSlide(2)" data-slide="2"><span class="num">3</span><span>Conectores y terminales</span></div>
+<button class="nav-item" type="button" data-slide="1" data-slide-target="1"><span class="num">2</span><span>Cables y conductores</span></button>
+<button class="nav-item" type="button" data-slide="2" data-slide-target="2"><span class="num">3</span><span>Conectores y terminales</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque II — Control y Protección</div>
-<div class="nav-item" onclick="goToSlide(3)" data-slide="3"><span class="num">4</span><span>Elementos de control</span></div>
-<div class="nav-item" onclick="goToSlide(4)" data-slide="4"><span class="num">5</span><span>Fusibles y protecciones</span></div>
+<button class="nav-item" type="button" data-slide="3" data-slide-target="3"><span class="num">4</span><span>Elementos de control</span></button>
+<button class="nav-item" type="button" data-slide="4" data-slide-target="4"><span class="num">5</span><span>Fusibles y protecciones</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque III — Componentes Electrónicos</div>
-<div class="nav-item" onclick="goToSlide(5)" data-slide="5"><span class="num">6</span><span>Resistencias fijas</span></div>
-<div class="nav-item" onclick="goToSlide(6)" data-slide="6"><span class="num">7</span><span>Resistencias variables</span></div>
-<div class="nav-item" onclick="goToSlide(7)" data-slide="7"><span class="num">8</span><span>Relé electromagnético</span></div>
+<button class="nav-item" type="button" data-slide="5" data-slide-target="5"><span class="num">6</span><span>Resistencias fijas</span></button>
+<button class="nav-item" type="button" data-slide="6" data-slide-target="6"><span class="num">7</span><span>Resistencias variables</span></button>
+<button class="nav-item" type="button" data-slide="7" data-slide-target="7"><span class="num">8</span><span>Relé electromagnético</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque IV — Semiconductores</div>
-<div class="nav-item" onclick="goToSlide(8)" data-slide="8"><span class="num">9</span><span>Diodos</span></div>
-<div class="nav-item" onclick="goToSlide(9)" data-slide="9"><span class="num">10</span><span>Transistores</span></div>
-<div class="nav-item" onclick="goToSlide(10)" data-slide="10"><span class="num">11</span><span>Tiristores</span></div>
+<button class="nav-item" type="button" data-slide="8" data-slide-target="8"><span class="num">9</span><span>Diodos</span></button>
+<button class="nav-item" type="button" data-slide="9" data-slide-target="9"><span class="num">10</span><span>Transistores</span></button>
+<button class="nav-item" type="button" data-slide="10" data-slide-target="10"><span class="num">11</span><span>Tiristores</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Cierre</div>
-<div class="nav-item" onclick="goToSlide(11)" data-slide="11"><span class="num">12</span><span>Repaso y autoevaluación</span></div>
+<button class="nav-item" type="button" data-slide="11" data-slide-target="11"><span class="num">12</span><span>Repaso y autoevaluación</span></button>
 </div>
 </nav>
 
@@ -76,7 +78,7 @@
 <div class="stat"><div class="stat-value">12</div><div class="stat-label">Temas</div></div>
 <div class="stat"><div class="stat-value">15+</div><div class="stat-label">Componentes</div></div>
 </div>
-<button class="hero-btn" onclick="goToSlide(1)">Comenzar ▶</button>
+<button class="hero-btn" type="button" data-slide-target="1">Comenzar ▶</button>
 </div>
 </div>
 
@@ -130,8 +132,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(0)">← Inicio</button>
-<button class="nav-btn primary" onclick="goToSlide(2)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="0">← Inicio</button>
+<button class="nav-btn primary" type="button" data-slide-target="2">Siguiente →</button>
 </div>
 </div>
 
@@ -172,8 +174,8 @@
 <p>Con el polímetro en modo voltaje, mide la <strong>caída de tensión</strong> a través del conector con el circuito en carga. Más de 0,2V en un conector indica problema. Con el ohmímetro (sin tensión), un buen contacto debe medir menos de 0,5 Ω.</p>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(1)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(3)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="1">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="3">Siguiente →</button>
 </div>
 </div>
 
@@ -222,8 +224,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(2)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(4)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="2">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="4">Siguiente →</button>
 </div>
 </div>
 
@@ -278,8 +280,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(3)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(5)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="3">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="5">Siguiente →</button>
 </div>
 </div>
 
@@ -348,8 +350,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(4)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(6)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="4">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="6">Siguiente →</button>
 </div>
 </div>
 
@@ -396,8 +398,8 @@
 <p>Muchos sensores del automóvil son simplemente <strong>resistencias variables</strong>. Con un polímetro mides su resistencia en frío/caliente, con luz/sin luz, y la comparas con los valores del fabricante. Si no coincide → sensor defectuoso.</p>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(5)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(7)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="5">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="7">Siguiente →</button>
 </div>
 </div>
 
@@ -447,8 +449,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(6)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(8)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="6">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="8">Siguiente →</button>
 </div>
 </div>
 
@@ -508,8 +510,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(7)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(9)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="7">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="9">Siguiente →</button>
 </div>
 </div>
 
@@ -564,8 +566,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(8)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(10)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="8">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="10">Siguiente →</button>
 </div>
 </div>
 
@@ -624,8 +626,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(9)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(11)">Siguiente →</button>
+<button class="nav-btn" type="button" data-slide-target="9">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="11">Siguiente →</button>
 </div>
 </div>
 
@@ -636,50 +638,55 @@
 <p class="block-desc">Comprueba lo que has aprendido. Pulsa la opción que creas correcta.</p>
 </div>
 <div class="quiz-container">
-<div class="quiz-question">
-<h4>❓ 1. ¿Por qué un fusible de mayor amperaje del especificado es peligroso?</h4>
+<div class="quiz-question" role="group" aria-labelledby="quiz-question-1">
+<h3 id="quiz-question-1">❓ 1. ¿Por qué un fusible de mayor amperaje del especificado es peligroso?</h3>
 <div class="quiz-options">
-<div class="quiz-option" onclick="ans(this,false)">Porque no protege al fusible</div>
-<div class="quiz-option" onclick="ans(this,true)">Porque el cable puede calentarse y causar un incendio antes de que el fusible se funda</div>
-<div class="quiz-option" onclick="ans(this,false)">Porque consume más corriente</div>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-1">Porque no protege al fusible</button>
+<button class="quiz-option" type="button" data-quiz-correct="true" aria-describedby="quiz-feedback-1">Porque el cable puede calentarse y causar un incendio antes de que el fusible se funda</button>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-1">Porque consume más corriente</button>
 </div>
+<p class="quiz-feedback" id="quiz-feedback-1" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
-<div class="quiz-question">
-<h4>❓ 2. Un termistor NTC en un sensor de temperatura de agua marca 2.000 Ω en frío. ¿Qué marcará en caliente?</h4>
+<div class="quiz-question" role="group" aria-labelledby="quiz-question-2">
+<h3 id="quiz-question-2">❓ 2. Un termistor NTC en un sensor de temperatura de agua marca 2.000 Ω en frío. ¿Qué marcará en caliente?</h3>
 <div class="quiz-options">
-<div class="quiz-option" onclick="ans(this,false)">Más de 2.000 Ω</div>
-<div class="quiz-option" onclick="ans(this,true)">Menos de 2.000 Ω (a más temperatura, menos resistencia)</div>
-<div class="quiz-option" onclick="ans(this,false)">Exactamente 2.000 Ω</div>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-2">Más de 2.000 Ω</button>
+<button class="quiz-option" type="button" data-quiz-correct="true" aria-describedby="quiz-feedback-2">Menos de 2.000 Ω (a más temperatura, menos resistencia)</button>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-2">Exactamente 2.000 Ω</button>
 </div>
+<p class="quiz-feedback" id="quiz-feedback-2" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
-<div class="quiz-question">
-<h4>❓ 3. ¿Cuál es la función de la base en un transistor NPN?</h4>
+<div class="quiz-question" role="group" aria-labelledby="quiz-question-3">
+<h3 id="quiz-question-3">❓ 3. ¿Cuál es la función de la base en un transistor NPN?</h3>
 <div class="quiz-options">
-<div class="quiz-option" onclick="ans(this,false)">Conectar el consumidor a masa</div>
-<div class="quiz-option" onclick="ans(this,true)">Recibir la señal de mando que activa o desactiva el paso de corriente entre colector y emisor</div>
-<div class="quiz-option" onclick="ans(this,false)">Rectificar la corriente alterna</div>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-3">Conectar el consumidor a masa</button>
+<button class="quiz-option" type="button" data-quiz-correct="true" aria-describedby="quiz-feedback-3">Recibir la señal de mando que activa o desactiva el paso de corriente entre colector y emisor</button>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-3">Rectificar la corriente alterna</button>
 </div>
+<p class="quiz-feedback" id="quiz-feedback-3" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
-<div class="quiz-question">
-<h4>❓ 4. Mides un diodo con el polímetro en modo diodo. En ambos sentidos marca OL. ¿Qué significa?</h4>
+<div class="quiz-question" role="group" aria-labelledby="quiz-question-4">
+<h3 id="quiz-question-4">❓ 4. Mides un diodo con el polímetro en modo diodo. En ambos sentidos marca OL. ¿Qué significa?</h3>
 <div class="quiz-options">
-<div class="quiz-option" onclick="ans(this,false)">El diodo funciona correctamente</div>
-<div class="quiz-option" onclick="ans(this,false)">El diodo tiene un cortocircuito interno</div>
-<div class="quiz-option" onclick="ans(this,true)">El diodo está abierto (circuito abierto), no conduce en ningún sentido → averiado</div>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-4">El diodo funciona correctamente</button>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-4">El diodo tiene un cortocircuito interno</button>
+<button class="quiz-option" type="button" data-quiz-correct="true" aria-describedby="quiz-feedback-4">El diodo está abierto (circuito abierto), no conduce en ningún sentido → averiado</button>
 </div>
+<p class="quiz-feedback" id="quiz-feedback-4" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
-<div class="quiz-question">
-<h4>❓ 5. ¿Qué diferencia principal hay entre un tiristor y un transistor como interruptor?</h4>
+<div class="quiz-question" role="group" aria-labelledby="quiz-question-5">
+<h3 id="quiz-question-5">❓ 5. ¿Qué diferencia principal hay entre un tiristor y un transistor como interruptor?</h3>
 <div class="quiz-options">
-<div class="quiz-option" onclick="ans(this,false)">El transistor tiene más terminales</div>
-<div class="quiz-option" onclick="ans(this,true)">El tiristor permanece activo aunque se retire la señal de mando; el transistor se desactiva al quitar la señal de base</div>
-<div class="quiz-option" onclick="ans(this,false)">El tiristor es más barato</div>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-5">El transistor tiene más terminales</button>
+<button class="quiz-option" type="button" data-quiz-correct="true" aria-describedby="quiz-feedback-5">El tiristor permanece activo aunque se retire la señal de mando; el transistor se desactiva al quitar la señal de base</button>
+<button class="quiz-option" type="button" data-quiz-correct="false" aria-describedby="quiz-feedback-5">El tiristor es más barato</button>
 </div>
+<p class="quiz-feedback" id="quiz-feedback-5" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(10)">← Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(0)">🏠 Volver al inicio</button>
+<button class="nav-btn" type="button" data-slide-target="10">← Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="0">🏠 Volver al inicio</button>
 </div>
 </div>
 
