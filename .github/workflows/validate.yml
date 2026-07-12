@@ -50,3 +50,9 @@ jobs:
 
       - name: Validar sitio generado
         run: node scripts/validate-build.mjs _site
+
+      - name: Conservar sitio para revisión
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+          retention-days: 1

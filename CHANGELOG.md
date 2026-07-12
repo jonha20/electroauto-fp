@@ -11,6 +11,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Inventario y validaciones reproducibles en JavaScript nativo.
 - Flujo de GitHub Actions para validar HTML, YAML y JavaScript sin dependencias del proyecto.
 - Build de validación con el entorno oficial de GitHub Pages, sin despliegue ni Ruby en el repositorio.
+- Artefacto temporal de `_site` para revisión visual antes de migrar más módulos.
 - Layout piloto para páginas de módulo.
 - Registro de decisiones curriculares y técnicas pendientes.
 
