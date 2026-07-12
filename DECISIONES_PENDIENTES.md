@@ -26,9 +26,9 @@ Decisión requerida: sustituirlo por material propio de Generación de electrici
 
 ## Simulador de alumbrado
 
-`simulador-alumbrado-3.html` y `simulador-alumbrado-3.original.html` son dos versiones del mismo simulador autónomo. Ambas incluyen React y ReactDOM embebidos; la versión compacta añade mejoras accesibles y reduce tamaño.
+`legacy/simuladores-alumbrado/simulador-alumbrado-3.html` y `legacy/simuladores-alumbrado/simulador-alumbrado-3.original.html` son dos versiones del mismo simulador autónomo. Ambas incluyen React y ReactDOM embebidos; la versión compacta añade mejoras accesibles y reduce tamaño.
 
-Estado conservador: archivos preservados, excluidos de publicación y sin enlace público. Publicarlos incumpliría el stack JavaScript nativo mientras no se apruebe una excepción o conversión.
+Estado conservador: archivos versionados en la carpeta `legacy/simuladores-alumbrado/`, excluida íntegramente del build de Jekyll y sin enlaces públicos. Su contenido interno no se modifica en esta fase. Publicarlos incumpliría el stack JavaScript nativo mientras no se apruebe una excepción o conversión.
 
 Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScript nativo o mantenerlos archivados.
 

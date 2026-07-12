@@ -21,6 +21,7 @@ _layouts/    estructuras Jekyll reutilizables
 assets/      CSS y JavaScript compartidos
 curso/       páginas y recursos de los módulos
 docs/        documentación operativa
+legacy/      recursos heredados preservados y excluidos de publicación
 scripts/     inventario y validaciones en JavaScript nativo
 templates/   borradores excluidos de publicación
 ```
@@ -72,6 +73,7 @@ No se deben inventar nombres, orden curricular ni disponibilidad. Las contradicc
 - Un material extra o cuestionario solo se anuncia cuando su archivo existe y corresponde al módulo.
 - Un simulador debe funcionar con HTML, CSS y JavaScript nativo, tener una ruta pública estable y haber sido validado antes de marcar `simulador: true`.
 - Las copias antiguas no se borran hasta demostrar que no contienen contenido exclusivo.
+- Los simuladores de alumbrado heredados se conservan en `legacy/simuladores-alumbrado/`, fuera del build y sin enlaces públicos.
 
 ## Publicación
 

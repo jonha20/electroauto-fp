@@ -228,12 +228,11 @@ function validateLinks(excludePaths) {
 
 function validatePublicationConfig(excludePaths) {
   const requiredExcludes = [
-    'templates', 'prompts', 'scripts', 'CHANGELOG.md', 'docs',
+    'templates', 'prompts', 'scripts', 'CHANGELOG.md', 'docs', 'legacy',
     `curso${sep}modulo-01${sep}presentacion1.html`,
     `curso${sep}modulo-02${sep}presentacion1.html`,
     `curso${sep}modulo-02${sep}material-extra.html`,
     `curso${sep}modulo-06${sep}presentacion.html`,
-    'simulador-alumbrado-3.html', 'simulador-alumbrado-3.original.html',
   ];
   requiredExcludes.forEach((requiredPath) => {
     if (!excludePaths.includes(requiredPath)) addIssue(`_config.yml: falta exclusión ${requiredPath.replaceAll('\\', '/')}`);

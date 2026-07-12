@@ -13,6 +13,7 @@ exclude:
   - DECISIONES_PENDIENTES.md
   - README.md
   - docs
+  - legacy
   - scripts
   - templates
   - prompts
@@ -20,5 +21,3 @@ exclude:
   - curso/modulo-02/presentacion1.html
   - curso/modulo-02/material-extra.html
   - curso/modulo-06/presentacion.html
-  - simulador-alumbrado-3.html
-  - simulador-alumbrado-3.original.html

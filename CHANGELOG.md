@@ -14,6 +14,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Artefacto temporal de `_site` para revisión visual antes de migrar más módulos.
 - Layout piloto para páginas de módulo.
 - Registro de decisiones curriculares y técnicas pendientes.
+- Instrucciones maestras de Codex versionadas en `AGENTS.md`.
 
 ### Corregido
 
@@ -30,3 +31,4 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 
 - Borradores, plantillas, duplicados y simuladores no validados quedan excluidos del sitio.
 - Los simuladores React heredados se conservan sin publicar hasta decidir su conversión a JavaScript nativo.
+- Las dos versiones del simulador de alumbrado se archivan en `legacy/simuladores-alumbrado/`, excluida íntegramente del build.

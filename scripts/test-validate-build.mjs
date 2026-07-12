@@ -71,10 +71,14 @@ runCase('URL JavaScript', (siteRoot) => {
   write(siteRoot, 'index.html', '<a href="javascript:alert(1)">Insegura</a>');
 }, 1, 'URL insegura');
 
+runCase('legado publicado', (siteRoot) => {
+  write(siteRoot, 'legacy/simuladores-alumbrado/simulador-alumbrado-3.html', 'No publicable');
+}, 1, 'archivo excluido publicado: legacy');
+
 if (failures.length > 0) {
   console.error(`Pruebas validate-build: ${failures.length} fallo(s)`);
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exit(1);
 }
 
-console.log('Pruebas validate-build: OK (7 casos)');
+console.log('Pruebas validate-build: OK (8 casos)');
