@@ -75,7 +75,7 @@ No se deben inventar nombres, orden curricular ni disponibilidad. Las contradicc
 
 ## Publicación
 
-El destino es GitHub Pages bajo la base URL `/electroauto-fp`. La configuración está en `_config.yml`. Antes de desplegar debe completarse `docs/CHECKLIST_PUBLICACION.md`, revisar el resultado generado y obtener autorización expresa para push, merge y publicación.
+El sitio público está disponible en [jonha20.github.io/electroauto-fp](https://jonha20.github.io/electroauto-fp/) bajo la base URL `/electroauto-fp`. La configuración está en `_config.yml`. Antes de desplegar una nueva versión debe completarse `docs/CHECKLIST_PUBLICACION.md`, revisar el resultado generado y obtener autorización expresa para merge y publicación.
 
 ## Convenciones Git
 

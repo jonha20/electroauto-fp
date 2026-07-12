@@ -41,11 +41,3 @@ Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScri
 - `templates/modulo.html` y `templates/presentacion.html`: plantillas con marcadores, no páginas finales.
 
 Estado conservador: no se borra ningún archivo en fases 0–3. Todos los borradores se excluyen del sitio generado.
-
-## Activación de GitHub Pages
-
-La API de GitHub confirma que Pages todavía no está habilitado en `jonha20/electroauto-fp`. El workflow puede construir y validar `_site` con `actions/jekyll-build-pages` sin desplegar ni modificar esa configuración externa.
-
-Estado conservador: la validación CI no intenta habilitar Pages y conserva permisos de solo lectura.
-
-Decisión requerida: habilitar GitHub Pages con origen GitHub Actions cuando se autorice la fase de despliegue final.
