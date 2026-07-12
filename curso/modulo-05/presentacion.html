@@ -449,6 +449,11 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
+
         /* Smooth scroll */
         html {
             scroll-behavior: smooth;
@@ -1182,7 +1187,13 @@
         });
 
         navLinks.forEach((link) => {
-            link.addEventListener('click', () => setMenuOpen(false));
+            link.addEventListener('click', () => {
+                const target = document.querySelector(link.getAttribute('href'));
+                setMenuOpen(false);
+                if (!target) return;
+                target.setAttribute('tabindex', '-1');
+                window.requestAnimationFrame(() => target.focus({ preventScroll: true }));
+            });
         });
 
         window.addEventListener('scroll', () => {
