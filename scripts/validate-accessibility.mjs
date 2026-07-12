@@ -43,6 +43,7 @@ function validateQuizQuestions(localPath, content) {
   'curso/index.html',
   '_layouts/modulo.html',
   'curso/modulo-01/presentacion.html',
+  'curso/modulo-02/presentacion.html',
   'curso/modulo-03/presentacion.html',
   'curso/modulo-04/quizz.html',
   'curso/modulo-05/presentacion.html',
@@ -89,6 +90,15 @@ requirePattern(moduleOnePath, moduleOne, /class=["']quiz-feedback["'][^>]*role=[
 requirePattern(moduleOnePath, moduleOne, /data-quiz-summary[^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no ofrece resumen textual');
 requirePattern(moduleOnePath, moduleOne, /<button\b[^>]*type=["']button["'][^>]*data-quiz-reset/i, 'el quiz no ofrece reinicio');
 
+const moduleTwoPartOnePath = 'curso/modulo-02/presentacion.html';
+const moduleTwoPartOne = read(moduleTwoPartOnePath);
+if (/\son[a-z]+\s*=/i.test(moduleTwoPartOne)) issues.push(`${moduleTwoPartOnePath}: conserva manejadores de eventos inline`);
+requirePattern(moduleTwoPartOnePath, moduleTwoPartOne, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
+requirePattern(moduleTwoPartOnePath, moduleTwoPartOne, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
+requirePattern(moduleTwoPartOnePath, moduleTwoPartOne, /role=["']progressbar["'][^>]*aria-valuemin=["']1["'][^>]*aria-valuemax=["']22["']/i, 'el progreso no tiene semántica accesible');
+requirePattern(moduleTwoPartOnePath, moduleTwoPartOne, /<a\b[^>]*href=["']presentacion-2\.html#slide-0["'][^>]*>[\s\S]*?Siguiente[\s\S]*?<\/a>/i, 'falta transición accesible a la segunda parte');
+if (/\$\d+/.test(moduleTwoPartOne)) issues.push(`${moduleTwoPartOnePath}: conserva marcadores de sustitución`);
+
 const documentPresentationPath = 'curso/modulo-05/presentacion.html';
 const documentPresentation = read(documentPresentationPath);
 if (/\son[a-z]+\s*=/i.test(documentPresentation)) issues.push(`${documentPresentationPath}: conserva manejadores de eventos inline`);
@@ -101,4 +111,4 @@ if (issues.length > 0) {
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (7 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (8 páginas y navegación compartida)');

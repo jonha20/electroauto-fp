@@ -226,6 +226,12 @@
             return;
         }
 
+        const partTarget = target.closest('.nav-item[data-part][data-slide]');
+        if (partTarget) {
+            navItemClick(Number(partTarget.dataset.part), Number(partTarget.dataset.slide));
+            return;
+        }
+
         const slideTarget = target.closest('[data-slide-target]');
         if (slideTarget) {
             goToSlide(Number(slideTarget.dataset.slideTarget));
