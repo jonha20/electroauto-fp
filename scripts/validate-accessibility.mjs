@@ -164,6 +164,13 @@ const presentationCssPath = 'assets/css/presentacion.css';
 const presentationCss = read(presentationCssPath);
 requirePattern(presentationCssPath, presentationCss, /\.diagram\s+svg\s*\{[^}]*max-width:\s*100%/i, 'los diagramas SVG no se adaptan al ancho móvil');
 
+const sharedPresentationScriptPath = 'assets/js/presentacion.js';
+const sharedPresentationScript = read(sharedPresentationScriptPath);
+if (/window\.(?:toggleSidebar|goToSlide|ans|navItemClick)\s*=/.test(sharedPresentationScript)) {
+  issues.push(`${sharedPresentationScriptPath}: exporta funciones globales heredadas`);
+}
+if (/function\s+ans\s*\(/.test(sharedPresentationScript)) issues.push(`${sharedPresentationScriptPath}: conserva manejador de quiz heredado`);
+
 const documentPresentationPath = 'curso/modulo-05/presentacion.html';
 const documentPresentation = read(documentPresentationPath);
 if (/\son[a-z]+\s*=/i.test(documentPresentation)) issues.push(`${documentPresentationPath}: conserva manejadores de eventos inline`);

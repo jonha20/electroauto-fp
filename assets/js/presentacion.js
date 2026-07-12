@@ -183,16 +183,6 @@
         window.requestAnimationFrame(() => container.querySelector('[data-quiz-correct]')?.focus());
     }
 
-    function ans(element, correct) {
-        const options = Array.from(element.parentElement.querySelectorAll('.quiz-option'));
-        options.forEach((option) => {
-            option.style.pointerEvents = 'none';
-            if ('disabled' in option) option.disabled = true;
-        });
-        element.classList.add(correct ? 'correct' : 'wrong');
-        if (!correct) options.forEach((option) => { if (option !== element) option.style.opacity = '0.4'; });
-    }
-
     function navItemClick(part, localSlideIndex) {
         if (typeof CURRENT_PART === 'undefined' || part === CURRENT_PART) {
             goToSlide(localSlideIndex);
@@ -350,8 +340,4 @@
         if (match) goToSlide(Number.parseInt(match[1], 10));
     });
 
-    window.toggleSidebar = toggleSidebar;
-    window.goToSlide = goToSlide;
-    window.ans = ans;
-    window.navItemClick = navItemClick;
 }());
