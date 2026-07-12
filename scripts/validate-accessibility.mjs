@@ -46,7 +46,7 @@ function validateQuizRelationships(localPath, content) {
       issues.push(`${localPath}: pregunta ${questionIndex + 1} sin agrupación accesible`);
     }
   });
-  for (const option of content.matchAll(/<button\b([^>]*)class=["'][^"']*\bquiz-option\b[^"']*["']([^>]*)>/gi)) {
+  for (const option of content.matchAll(/<button\b([^>]*)class=["'][^"']*\b(?:quiz-option|qopt)\b[^"']*["']([^>]*)>/gi)) {
     if (!/aria-describedby=["'][^"']+["']/i.test(`${option[1]} ${option[2]}`)) {
       issues.push(`${localPath}: opción de cuestionario sin descripción asociada`);
     }
@@ -62,6 +62,7 @@ function validateQuizRelationships(localPath, content) {
   'curso/modulo-02/presentacion-2.html',
   'curso/modulo-03/presentacion.html',
   'curso/modulo-04/quizz.html',
+  'curso/modulo-04/presentacion.html',
   'curso/modulo-05/presentacion.html',
   'curso/modulo-07/presentacion.html',
   'curso/modulo-07/presentacion-2.html',
@@ -168,10 +169,30 @@ if (/\son[a-z]+\s*=/i.test(documentPresentation)) issues.push(`${documentPresent
 requirePattern(documentPresentationPath, documentPresentation, /class=["']nav-toggle["'][^>]*aria-controls=["']presentation-menu["'][^>]*aria-expanded=["']false["']/i, 'el menú móvil no declara controles y estado');
 requirePattern(documentPresentationPath, documentPresentation, /id=["']presentation-menu["']/i, 'el menú móvil carece de identificador accesible');
 
+const moduleFourPresentationPath = 'curso/modulo-04/presentacion.html';
+const moduleFourPresentation = read(moduleFourPresentationPath);
+validateQuizQuestions(moduleFourPresentationPath, moduleFourPresentation);
+validateQuizRelationships(moduleFourPresentationPath, moduleFourPresentation);
+if (/\son[a-z]+\s*=/i.test(moduleFourPresentation)) issues.push(`${moduleFourPresentationPath}: conserva manejadores de eventos inline`);
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /role=["']progressbar["'][^>]*aria-valuemin=["']1["'][^>]*aria-valuemax=["']11["']/i, 'el progreso no tiene semántica accesible');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /class=["'][^"']*\bqopt\b[^"']*["'][^>]*data-quiz-correct=["']true["']/i, 'el quiz no usa botones declarativos');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /class=["'][^"']*\bquiz-feedback\b[^"']*["'][^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no anuncia resultados');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /data-quiz-summary[^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el quiz no ofrece resumen textual');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /<button\b[^>]*type=["']button["'][^>]*data-quiz-reset/i, 'el quiz no ofrece reinicio');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /<script\b[^>]*src=["']\.\.\/\.\.\/assets\/js\/presentacion-modulo04\.js["']/i, 'falta JavaScript externo del módulo');
+const moduleFourScriptPath = 'assets/js/presentacion-modulo04.js';
+const moduleFourScript = read(moduleFourScriptPath);
+requirePattern(moduleFourScriptPath, moduleFourScript, /createElement\(["']button["']\)/i, 'el conversor binario no crea botones semánticos');
+requirePattern(moduleFourScriptPath, moduleFourScript, /aria-pressed/i, 'el conversor binario no expone su estado');
+requirePattern(moduleFourScriptPath, moduleFourScript, /isInteractiveTarget\(event\.target\)/i, 'el teclado global no protege controles interactivos');
+requirePattern(moduleFourPresentationPath, moduleFourPresentation, /id=["']binResult["'][^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el resultado binario no se anuncia');
+
 if (issues.length > 0) {
   console.error(`Accesibilidad fuente: ${issues.length} fallo(s)`);
   issues.forEach((issue) => console.error(`- ${issue}`));
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (11 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (12 páginas y navegación compartida)');

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presentación interactiva del módulo 04 sobre electrónica digital, CAN-Bus, código binario, puertas lógicas y PWM.">
   <title>Módulo 04 · Electrónica Digital</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -19,6 +20,9 @@
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
     html,body{height:100%;overflow:hidden;font-family:'Inter',sans-serif;background:var(--darker);color:var(--text);}
+    .skip-link{position:fixed;top:4px;left:8px;z-index:300;padding:10px 14px;background:var(--accent);color:var(--darker);font-weight:700;text-decoration:none;transform:translateY(-150%);}
+    .skip-link:focus{transform:translateY(0);}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
 
     .topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:200;background:rgba(15,23,42,0.97);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
     .topbar-left{display:flex;align-items:center;gap:14px;}
@@ -41,7 +45,7 @@
     .sb-header p{font-size:.72rem;color:var(--text-muted);margin-top:3px;}
     .sb-section{padding:6px 0;}
     .sb-section-title{padding:10px 20px 6px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);}
-    .sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-size:.82rem;color:var(--text-muted);}
+    .sb-item{display:flex;align-items:center;width:100%;gap:10px;padding:9px 20px;background:transparent;cursor:pointer;transition:all .2s;border:0;border-left:3px solid transparent;font:inherit;text-align:left;font-size:.82rem;color:var(--text-muted);}
     .sb-item:hover{background:rgba(255,255,255,.03);color:var(--text);}
     .sb-item.active{background:rgba(14,165,233,.1);border-left-color:var(--primary);color:var(--primary);}
     .sb-num{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:rgba(255,255,255,.05);}
@@ -77,6 +81,7 @@
 
     /* LAYOUT */
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+    .two-col>*{min-width:0;}
     .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px;}
     .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .3s;}
     .card:hover{transform:translateY(-3px);border-color:rgba(14,165,233,.3);box-shadow:0 16px 36px rgba(0,0,0,.3);}
@@ -122,7 +127,7 @@
     .tc{color:#7ee787;}.tk{color:#79c0ff;}.to{color:#a5d6ff;}.tw{color:#f59e0b;}
 
     /* TABLA */
-    .dtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:.85rem;}
+    .dtable{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:14px 0;font-size:.85rem;}
     .dtable th{text-align:left;padding:11px 13px;background:rgba(255,255,255,.03);font-weight:600;color:var(--text);border-bottom:2px solid var(--border);}
     .dtable td{padding:10px 13px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.82rem;}
     .dtable tr:hover td{background:rgba(255,255,255,.02);}
@@ -151,10 +156,14 @@
     .quiz-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:12px;}
     .quiz-q h4{font-size:.92rem;margin-bottom:12px;line-height:1.5;}
     .quiz-opts{display:flex;flex-direction:column;gap:7px;}
-    .qopt{padding:11px 15px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:.85rem;}
+    .qopt{width:100%;padding:11px 15px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;transition:all .2s;font:inherit;text-align:left;font-size:.85rem;}
     .qopt:hover{background:rgba(14,165,233,.08);border-color:var(--primary);}
     .qopt.correct{background:rgba(34,197,94,.15);border-color:var(--success);color:var(--success);cursor:default;}
     .qopt.wrong{background:rgba(239,68,68,.15);border-color:var(--danger);color:var(--danger);cursor:default;}
+    .qopt:disabled{opacity:.75;cursor:default;}
+    .qopt.correct:disabled,.qopt.wrong:disabled{opacity:1;}
+    .quiz-feedback{min-height:1.4rem;margin-top:9px;font-size:.85rem;font-weight:600;}
+    [data-quiz-summary]{min-height:1.4rem;margin:18px 0 10px;font-weight:700;}
 
     /* NAV */
     .nav-btns{display:flex;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);}
@@ -189,27 +198,31 @@
       .topbar-title{display:none;}
       .prog-bar{width:100px;}
     }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+    }
     ::-webkit-scrollbar{width:5px;}
     ::-webkit-scrollbar-track{background:transparent;}
     ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Saltar a la diapositiva</a>
 
 <div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="overlay" id="overlay" data-sidebar-close aria-hidden="true"></div>
 
 <!-- TOPBAR -->
 <header class="topbar">
   <div class="topbar-left">
-    <button class="menu-btn" onclick="toggleSidebar()">
+    <button class="menu-btn" type="button" data-sidebar-toggle aria-label="Abrir menú de diapositivas" aria-controls="sidebar" aria-expanded="false">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
     <span class="topbar-title" id="topTitle">Módulo 04 · Electrónica Digital</span>
   </div>
   <div class="topbar-right">
     <span class="prog-text" id="progText">1 / 11</span>
-    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:9%"></div></div>
+    <div class="prog-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1"><div class="prog-fill" id="progFill" style="width:9%"></div></div>
     <a href="../index.html" class="home-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Módulo</span>
@@ -218,44 +231,44 @@
 </header>
 
 <!-- SIDEBAR -->
-<nav class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Diapositivas del módulo 04" aria-hidden="true" inert>
   <div class="sb-header">
     <h2>💻 Módulo 04</h2>
     <p>Electrónica Digital del Automóvil</p>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Navegación</div>
-    <div class="sb-item active" onclick="go(0)" data-i="0"><span class="sb-num">🏠</span>Inicio</div>
+    <button class="sb-item active" type="button" data-slide="0" data-slide-target="0"><span class="sb-num">🏠</span>Inicio</button>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Bloque I — Sistemas de Control</div>
-    <div class="sb-item" onclick="go(1)" data-i="1"><span class="sb-num">2</span>Sensores y actuadores</div>
-    <div class="sb-item" onclick="go(2)" data-i="2"><span class="sb-num">3</span>Unidades de control (UCE/ECU)</div>
-    <div class="sb-item" onclick="go(3)" data-i="3"><span class="sb-num">4</span>Redes de comunicación CAN-Bus</div>
+    <button class="sb-item" type="button" data-slide="1" data-slide-target="1"><span class="sb-num">2</span>Sensores y actuadores</button>
+    <button class="sb-item" type="button" data-slide="2" data-slide-target="2"><span class="sb-num">3</span>Unidades de control (UCE/ECU)</button>
+    <button class="sb-item" type="button" data-slide="3" data-slide-target="3"><span class="sb-num">4</span>Redes de comunicación CAN-Bus</button>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Bloque II — Código Binario</div>
-    <div class="sb-item" onclick="go(4)" data-i="4"><span class="sb-num">5</span>El código binario</div>
-    <div class="sb-item" onclick="go(5)" data-i="5"><span class="sb-num">6</span>Conversor binario interactivo</div>
+    <button class="sb-item" type="button" data-slide="4" data-slide-target="4"><span class="sb-num">5</span>El código binario</button>
+    <button class="sb-item" type="button" data-slide="5" data-slide-target="5"><span class="sb-num">6</span>Conversor binario interactivo</button>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Bloque III — Puertas Lógicas</div>
-    <div class="sb-item" onclick="go(6)" data-i="6"><span class="sb-num">7</span>Puertas OR y AND</div>
-    <div class="sb-item" onclick="go(7)" data-i="7"><span class="sb-num">8</span>Puertas NOT, NOR y NAND</div>
-    <div class="sb-item" onclick="go(8)" data-i="8"><span class="sb-num">9</span>Puerta XOR y circuitos integrados</div>
+    <button class="sb-item" type="button" data-slide="6" data-slide-target="6"><span class="sb-num">7</span>Puertas OR y AND</button>
+    <button class="sb-item" type="button" data-slide="7" data-slide-target="7"><span class="sb-num">8</span>Puertas NOT, NOR y NAND</button>
+    <button class="sb-item" type="button" data-slide="8" data-slide-target="8"><span class="sb-num">9</span>Puerta XOR y circuitos integrados</button>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Bloque IV — Señal PWM</div>
-    <div class="sb-item" onclick="go(9)" data-i="9"><span class="sb-num">10</span>Señal PWM</div>
+    <button class="sb-item" type="button" data-slide="9" data-slide-target="9"><span class="sb-num">10</span>Señal PWM</button>
   </div>
   <div class="sb-section">
     <div class="sb-section-title">Cierre</div>
-    <div class="sb-item" onclick="go(10)" data-i="10"><span class="sb-num">11</span>Autoevaluación</div>
+    <button class="sb-item" type="button" data-slide="10" data-slide-target="10"><span class="sb-num">11</span>Autoevaluación</button>
   </div>
 </nav>
 
 <!-- MAIN -->
-<main class="main" id="main">
+<main class="main" id="main" tabindex="-1">
 
   <!-- SLIDE 0: PORTADA -->
   <div class="slide active" id="s0">
@@ -268,7 +281,7 @@
         <div><div class="stat-val">11</div><div class="stat-lbl">Temas</div></div>
         <div><div class="stat-val">6</div><div class="stat-lbl">Puertas lógicas</div></div>
       </div>
-      <button class="hero-btn" onclick="go(1)">Comenzar ▶</button>
+      <button class="hero-btn" type="button" data-slide-target="1">Comenzar ▶</button>
     </div>
   </div>
 
@@ -330,8 +343,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(0)">← Inicio</button>
-      <button class="nbtn primary" onclick="go(2)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="0">← Inicio</button>
+      <button class="nbtn primary" type="button" data-slide-target="2">Siguiente →</button>
     </div>
   </div>
 
@@ -373,8 +386,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(1)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(3)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="1">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="3">Siguiente →</button>
     </div>
   </div>
 
@@ -426,8 +439,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(2)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(4)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="2">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="4">Siguiente →</button>
     </div>
   </div>
 
@@ -491,8 +504,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(3)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(5)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="3">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="5">Siguiente →</button>
     </div>
   </div>
 
@@ -506,8 +519,8 @@
     <div class="bin-converter">
       <h4>🎮 Conversor binario interactivo — 8 bits (1 byte)</h4>
       <div class="bin-labels" id="binLabels"></div>
-      <div class="bin-input" id="binBits"></div>
-      <div class="bin-result" id="binResult">Decimal: 0 &nbsp;|&nbsp; Binario: 00000000</div>
+      <div class="bin-input" id="binBits" role="group" aria-label="Bits del número binario"></div>
+      <div class="bin-result" id="binResult" role="status" aria-live="polite" aria-atomic="true">Decimal: 0 &nbsp;|&nbsp; Binario: 00000000</div>
     </div>
     <div class="info-box ib-purple" style="margin-top:20px">
       <h5>🚗 ¿Dónde se usa esto en el coche?</h5>
@@ -537,8 +550,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(4)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(6)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="4">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="6">Siguiente →</button>
     </div>
   </div>
 
@@ -598,8 +611,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(5)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(7)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="5">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="7">Siguiente →</button>
     </div>
   </div>
 
@@ -657,8 +670,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(6)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(8)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="6">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="8">Siguiente →</button>
     </div>
   </div>
 
@@ -716,8 +729,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(7)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(9)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="7">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="9">Siguiente →</button>
     </div>
   </div>
 
@@ -826,8 +839,8 @@
       </div>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(8)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(10)">Siguiente →</button>
+      <button class="nbtn" type="button" data-slide-target="8">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="10">Siguiente →</button>
     </div>
   </div>
 
@@ -839,152 +852,71 @@
       <div class="bdesc">Pon a prueba lo que has aprendido. Solo hay una respuesta correcta en cada pregunta.</div>
     </div>
     <div style="max-width:720px;margin:0 auto;">
-      <div class="quiz-q">
-        <h4>❓ 1. ¿Cuál es el sistema numérico que usa la electrónica digital?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,false)">Decimal (base 10)</div>
-          <div class="qopt" onclick="ans(this,true)">Binario (base 2, solo 0 y 1)</div>
-          <div class="qopt" onclick="ans(this,false)">Hexadecimal (base 16)</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-1">
+<h4 id="module-04-question-1">❓ 1. ¿Cuál es el sistema numérico que usa la electrónica digital?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-1" type="button" data-quiz-correct="false">Decimal (base 10)</button>
+          <button class="qopt" aria-describedby="module-04-feedback-1" type="button" data-quiz-correct="true">Binario (base 2, solo 0 y 1)</button>
+          <button class="qopt" aria-describedby="module-04-feedback-1" type="button" data-quiz-correct="false">Hexadecimal (base 16)</button>
         </div>
-      </div>
-      <div class="quiz-q">
-        <h4>❓ 2. ¿Qué ventaja principal tiene el CAN-Bus respecto al cableado tradicional?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,false)">Mayor velocidad de transmisión siempre</div>
-          <div class="qopt" onclick="ans(this,true)">Reduce drásticamente el número de cables, el peso y el coste del vehículo</div>
-          <div class="qopt" onclick="ans(this,false)">Solo sirve para el sistema de audio</div>
+<p class="quiz-feedback" id="module-04-feedback-1" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-2">
+<h4 id="module-04-question-2">❓ 2. ¿Qué ventaja principal tiene el CAN-Bus respecto al cableado tradicional?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-2" type="button" data-quiz-correct="false">Mayor velocidad de transmisión siempre</button>
+          <button class="qopt" aria-describedby="module-04-feedback-2" type="button" data-quiz-correct="true">Reduce drásticamente el número de cables, el peso y el coste del vehículo</button>
+          <button class="qopt" aria-describedby="module-04-feedback-2" type="button" data-quiz-correct="false">Solo sirve para el sistema de audio</button>
         </div>
-      </div>
-      <div class="quiz-q">
-        <h4>❓ 3. ¿Qué resultado da una puerta AND con entradas A=1 y B=0?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,true)">0 — AND necesita que TODAS las entradas sean 1</div>
-          <div class="qopt" onclick="ans(this,false)">1 — porque al menos una entrada es 1</div>
-          <div class="qopt" onclick="ans(this,false)">Depende de la temperatura del circuito</div>
+<p class="quiz-feedback" id="module-04-feedback-2" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-3">
+<h4 id="module-04-question-3">❓ 3. ¿Qué resultado da una puerta AND con entradas A=1 y B=0?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-3" type="button" data-quiz-correct="true">0 — AND necesita que TODAS las entradas sean 1</button>
+          <button class="qopt" aria-describedby="module-04-feedback-3" type="button" data-quiz-correct="false">1 — porque al menos una entrada es 1</button>
+          <button class="qopt" aria-describedby="module-04-feedback-3" type="button" data-quiz-correct="false">Depende de la temperatura del circuito</button>
         </div>
-      </div>
-      <div class="quiz-q">
-        <h4>❓ 4. Un inyector recibe una señal PWM del 80% de ciclo de trabajo. ¿Qué significa?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,false)">El inyector trabaja al 80% de su tensión máxima</div>
-          <div class="qopt" onclick="ans(this,true)">El inyector está abierto el 80% del tiempo por período → inyecta mucho combustible</div>
-          <div class="qopt" onclick="ans(this,false)">La frecuencia de la señal es de 80 Hz</div>
+<p class="quiz-feedback" id="module-04-feedback-3" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-4">
+<h4 id="module-04-question-4">❓ 4. Un inyector recibe una señal PWM del 80% de ciclo de trabajo. ¿Qué significa?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-4" type="button" data-quiz-correct="false">El inyector trabaja al 80% de su tensión máxima</button>
+          <button class="qopt" aria-describedby="module-04-feedback-4" type="button" data-quiz-correct="true">El inyector está abierto el 80% del tiempo por período → inyecta mucho combustible</button>
+          <button class="qopt" aria-describedby="module-04-feedback-4" type="button" data-quiz-correct="false">La frecuencia de la señal es de 80 Hz</button>
         </div>
-      </div>
-      <div class="quiz-q">
-        <h4>❓ 5. ¿Qué hace una puerta NOT?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,false)">Suma dos entradas binarias</div>
-          <div class="qopt" onclick="ans(this,false)">Solo actúa si ninguna entrada es 1</div>
-          <div class="qopt" onclick="ans(this,true)">Invierte la entrada: si entra 0 sale 1, y si entra 1 sale 0</div>
+<p class="quiz-feedback" id="module-04-feedback-4" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-5">
+<h4 id="module-04-question-5">❓ 5. ¿Qué hace una puerta NOT?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-5" type="button" data-quiz-correct="false">Suma dos entradas binarias</button>
+          <button class="qopt" aria-describedby="module-04-feedback-5" type="button" data-quiz-correct="false">Solo actúa si ninguna entrada es 1</button>
+          <button class="qopt" aria-describedby="module-04-feedback-5" type="button" data-quiz-correct="true">Invierte la entrada: si entra 0 sale 1, y si entra 1 sale 0</button>
         </div>
-      </div>
-      <div class="quiz-q">
-        <h4>❓ 6. ¿Cuánto vale el binario 1010 en decimal?</h4>
-        <div class="quiz-opts">
-          <div class="qopt" onclick="ans(this,false)">5</div>
-          <div class="qopt" onclick="ans(this,true)">10 (1×8 + 0×4 + 1×2 + 0×1)</div>
-          <div class="qopt" onclick="ans(this,false)">12</div>
+<p class="quiz-feedback" id="module-04-feedback-5" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <div class="quiz-q quiz-question" role="group" aria-labelledby="module-04-question-6">
+<h4 id="module-04-question-6">❓ 6. ¿Cuánto vale el binario 1010 en decimal?</h4>
+<div class="quiz-opts">
+          <button class="qopt" aria-describedby="module-04-feedback-6" type="button" data-quiz-correct="false">5</button>
+          <button class="qopt" aria-describedby="module-04-feedback-6" type="button" data-quiz-correct="true">10 (1×8 + 0×4 + 1×2 + 0×1)</button>
+          <button class="qopt" aria-describedby="module-04-feedback-6" type="button" data-quiz-correct="false">12</button>
         </div>
-      </div>
+<p class="quiz-feedback" id="module-04-feedback-6" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
+      <p data-quiz-summary role="status" aria-live="polite" aria-atomic="true">Respondidas: 0 de 6. Aciertos: 0.</p>
+      <button class="nbtn" type="button" data-quiz-reset>Reiniciar cuestionario</button>
     </div>
     <div class="nav-btns">
-      <button class="nbtn" onclick="go(9)">← Anterior</button>
-      <button class="nbtn primary" onclick="go(0)">🏠 Volver al inicio</button>
+      <button class="nbtn" type="button" data-slide-target="9">← Anterior</button>
+      <button class="nbtn primary" type="button" data-slide-target="0">🏠 Volver al inicio</button>
     </div>
   </div>
 
 </main>
 
-<script>
-  let cur = 0;
-  const total = 11;
-  const titles = [
-    'Módulo 04 · Electrónica Digital',
-    '1. Sensores y actuadores',
-    '2. Unidades de control UCE/ECU',
-    '3. Redes CAN-Bus',
-    '4. Código binario',
-    '5. Conversor binario interactivo',
-    '6. Puertas OR y AND',
-    '7. Puertas NOT, NOR y NAND',
-    '8. Puerta XOR y circuitos integrados',
-    '9. Señal PWM',
-    '10. Autoevaluación'
-  ];
-
-  function go(n) {
-    document.getElementById('s'+cur).classList.remove('active');
-    document.querySelector('[data-i="'+cur+'"]').classList.remove('active');
-    cur = n;
-    document.getElementById('s'+cur).classList.add('active');
-    document.querySelector('[data-i="'+cur+'"]').classList.add('active');
-    document.getElementById('topTitle').textContent = titles[cur];
-    document.getElementById('progText').textContent = (cur+1)+' / '+total;
-    document.getElementById('progFill').style.width = ((cur+1)/total*100)+'%';
-    document.getElementById('main').scrollTop = 0;
-    if (window.innerWidth < 900) closeSidebar();
-  }
-
-  function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('overlay').classList.toggle('active');
-  }
-  function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('overlay').classList.remove('active');
-  }
-
-  function ans(el, correct) {
-    const opts = el.parentElement.querySelectorAll('.qopt');
-    opts.forEach(o => o.style.pointerEvents = 'none');
-    el.classList.add(correct ? 'correct' : 'wrong');
-    if (!correct) opts.forEach(o => { if(o !== el) o.style.opacity = '.4'; });
-  }
-
-  // Conversor binario interactivo
-  const bits = 8;
-  const labelsEl = document.getElementById('binLabels');
-  const bitsEl = document.getElementById('binBits');
-  const resultEl = document.getElementById('binResult');
-  const state = new Array(bits).fill(0);
-  const weights = [128,64,32,16,8,4,2,1];
-
-  weights.forEach((w,i) => {
-    const lbl = document.createElement('div');
-    lbl.className = 'bin-lbl';
-    lbl.textContent = '2^'+(7-i);
-    labelsEl.appendChild(lbl);
-  });
-
-  state.forEach((_,i) => {
-    const bit = document.createElement('div');
-    bit.className = 'bin-bit off';
-    bit.textContent = '0';
-    bit.addEventListener('click', () => {
-      state[i] = state[i] ? 0 : 1;
-      bit.textContent = state[i];
-      bit.className = 'bin-bit ' + (state[i] ? 'on' : 'off');
-      const dec = state.reduce((acc,b,idx) => acc + b * weights[idx], 0);
-      const bin = state.join('');
-      resultEl.textContent = 'Decimal: ' + dec + '   |   Binario: ' + bin;
-    });
-    bitsEl.appendChild(bit);
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key==='ArrowRight'||e.key==='ArrowDown') { if(cur<total-1) go(cur+1); }
-    if (e.key==='ArrowLeft'||e.key==='ArrowUp') { if(cur>0) go(cur-1); }
-    if (e.key==='Escape') closeSidebar();
-  });
-
-  let tx = 0;
-  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
-  document.addEventListener('touchend', e => {
-    const d = tx - e.changedTouches[0].clientX;
-    if (Math.abs(d) > 60) { if(d>0 && cur<total-1) go(cur+1); else if(d<0 && cur>0) go(cur-1); }
-  });
-</script>
+<script src="../../assets/js/presentacion-modulo04.js"></script>
 </body>
 </html>
-
