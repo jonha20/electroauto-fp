@@ -6,12 +6,13 @@ import { loadFlatSequence } from './lib/yaml-lite.mjs';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const issues = [];
 const requiredFields = [
-  'num', 'orden', 'slug', 'nombre', 'descripcion', 'disponible', 'publicar', 'ruta_publica',
+  'num', 'orden', 'slug', 'nombre', 'descripcion', 'disponible', 'publicar', 'plantilla', 'ruta_publica',
   'presentacion', 'presentacion_tipo', 'diapositivas', 'presentacion_secciones',
   'presentacion_partes', 'presentacion_rutas', 'presentacion_diapositivas',
   'material_extra', 'material_extra_ruta', 'cuestionario', 'cuestionario_ruta',
   'simulador', 'simulador_ruta',
 ];
+const allowedTemplates = new Set(['legacy', 'modulo', 'no-publicar']);
 
 function addIssue(message) {
   issues.push(message);
@@ -74,6 +75,9 @@ function validateModule(module, indexes) {
     if (!Object.hasOwn(module, field)) addIssue(`${module.slug ?? module.num ?? 'Módulo desconocido'}: falta campo ${field}`);
   });
   if (!module.slug) return;
+  if (!allowedTemplates.has(module.plantilla)) addIssue(`${module.slug}: plantilla desconocida "${module.plantilla}"`);
+  if (module.publicar && module.plantilla === 'no-publicar') addIssue(`${module.slug}: plantilla no-publicar contradice publicar=true`);
+  if (!module.publicar && module.plantilla !== 'no-publicar') addIssue(`${module.slug}: publicar=false requiere plantilla no-publicar`);
 
   const num = String(module.num ?? '');
   if (indexes.nums.has(num)) addIssue(`${module.slug}: número duplicado ${num}`);
@@ -94,10 +98,28 @@ function validateModule(module, indexes) {
 
   if (existsSync(indexPath)) {
     const content = readFileSync(indexPath, 'utf8');
-    const title = content.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
-    if (!normalizeText(title).includes(`modulo ${num}`)) addIssue(`${module.slug}/index.html: título no contiene Módulo ${num}`);
-    if (module.nombre && !normalizeText(title).includes(normalizeText(module.nombre))) {
-      addIssue(`${module.slug}/index.html: título no coincide con nombre canónico "${module.nombre}"`);
+    if (module.plantilla === 'modulo') {
+      if (!existsSync(join(root, '_layouts', 'modulo.html'))) addIssue('Falta _layouts/modulo.html');
+      const frontMatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+      if (!/^layout:\s*modulo\s*$/m.test(frontMatter) || !new RegExp(`^modulo:\\s*["']?${module.slug}["']?\\s*$`, 'm').test(frontMatter)) {
+        addIssue(`${module.slug}/index.html: front matter no usa layout modulo y slug canónico`);
+      }
+      if (/<(?:!DOCTYPE|html|head|body)\b/i.test(content.replace(/^---[\s\S]*?---/, ''))) {
+        addIssue(`${module.slug}/index.html: conserva envoltorio HTML pese a usar layout modulo`);
+      }
+    } else {
+      const title = content.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
+      if (!normalizeText(title).includes(`modulo ${num}`)) addIssue(`${module.slug}/index.html: título no contiene Módulo ${num}`);
+      if (module.nombre && !normalizeText(title).includes(normalizeText(module.nombre))) {
+        addIssue(`${module.slug}/index.html: título no coincide con nombre canónico "${module.nombre}"`);
+      }
+    }
+    const literalSlides = content.match(/<strong>(\d+)\s+diapositivas(?:\s*·[^<]*)?<\/strong>/i)?.[1];
+    if (literalSlides && module.presentacion_tipo === 'diapositivas' && Number(literalSlides) !== module.diapositivas) {
+      addIssue(`${module.slug}/index.html: anuncia ${literalSlides} diapositivas; YAML ${module.diapositivas}`);
+    }
+    if (!module.simulador && /Simulador incluido/i.test(content)) {
+      addIssue(`${module.slug}/index.html: anuncia simulador no publicado`);
     }
   }
 
@@ -162,6 +184,21 @@ function validateLabels(excludePaths) {
     });
 }
 
+function validateBasicMarkup(excludePaths) {
+  listFiles(root)
+    .filter((filePath) => extname(filePath) === '.html')
+    .filter((filePath) => !relative(root, filePath).startsWith(`.git${sep}`))
+    .filter((filePath) => !isExcluded(filePath, excludePaths))
+    .forEach((filePath) => {
+      const content = readFileSync(filePath, 'utf8');
+      const malformedAttribute = content.match(/<[^>\r\n]+\b[\w:-]+\s*=\s*["'][^"']*["']\s*<[a-z!/]/i);
+      if (malformedAttribute) {
+        const line = content.slice(0, malformedAttribute.index).split(/\r?\n/).length;
+        addIssue(`${relative(root, filePath).replaceAll('\\', '/')}:${line}: etiqueta sin cerrar antes de otra etiqueta`);
+      }
+    });
+}
+
 function validateLinks(excludePaths) {
   listFiles(root)
     .filter((filePath) => extname(filePath) === '.html')
@@ -188,7 +225,7 @@ function validateLinks(excludePaths) {
 
 function validatePublicationConfig(excludePaths) {
   const requiredExcludes = [
-    'templates', 'prompts', 'scripts',
+    'templates', 'prompts', 'scripts', 'CHANGELOG.md', 'docs',
     `curso${sep}modulo-01${sep}presentacion1.html`,
     `curso${sep}modulo-02${sep}presentacion1.html`,
     `curso${sep}modulo-02${sep}material-extra.html`,
@@ -277,6 +314,7 @@ physicalSlugs.forEach((slug) => {
 
 const excludePaths = parseExcludePaths();
 validateLabels(excludePaths);
+validateBasicMarkup(excludePaths);
 validateLandingPages(modules);
 validateLinks(excludePaths);
 validatePublicationConfig(excludePaths);

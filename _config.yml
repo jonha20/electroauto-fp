@@ -9,8 +9,10 @@ strict_front_matter: true
 
 exclude:
   - AGENTS.md
+  - CHANGELOG.md
   - DECISIONES_PENDIENTES.md
   - README.md
+  - docs
   - scripts
   - templates
   - prompts

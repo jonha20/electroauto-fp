@@ -8,7 +8,7 @@ const issues = [];
 const config = readFileSync(join(root, '_config.yml'), 'utf8');
 const baseurl = config.match(/^baseurl:\s*["']?([^"'\s]+)["']?\s*$/m)?.[1].replace(/\/$/, '') ?? '';
 const forbidden = [
-  'templates', 'prompts', 'scripts', 'AGENTS.md', 'DECISIONES_PENDIENTES.md',
+  'templates', 'prompts', 'scripts', 'docs', 'AGENTS.md', 'CHANGELOG.md', 'DECISIONES_PENDIENTES.md',
   'curso/modulo-01/presentacion1.html', 'curso/modulo-02/presentacion1.html',
   'curso/modulo-02/material-extra.html', 'curso/modulo-06/presentacion.html',
   'simulador-alumbrado-3.html', 'simulador-alumbrado-3.original.html',

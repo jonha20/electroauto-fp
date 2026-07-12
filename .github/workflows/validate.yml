@@ -1,0 +1,40 @@
+name: Validación
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "codex/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fuente:
+    name: HTML, YAML y JavaScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+
+      - name: Comprobar inventario
+        run: node scripts/inventory.mjs > /dev/null
+
+      - name: Validar fuente de verdad, recursos y enlaces
+        run: node scripts/validate-source.mjs
+
+      - name: Validar accesibilidad estructural
+        run: node scripts/validate-accessibility.mjs
+
+      - name: Comprobar sintaxis JavaScript
+        run: node scripts/check-javascript.mjs
