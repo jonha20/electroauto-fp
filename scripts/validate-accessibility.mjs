@@ -100,6 +100,7 @@ requirePattern(presentationPath, presentation, /<button\b[^>]*type=["']button["'
 const moduleOnePath = 'curso/modulo-01/presentacion.html';
 const moduleOne = read(moduleOnePath);
 validateQuizQuestions(moduleOnePath, moduleOne);
+validateQuizRelationships(moduleOnePath, moduleOne);
 if (/\son[a-z]+\s*=/i.test(moduleOne)) issues.push(`${moduleOnePath}: conserva manejadores de eventos inline`);
 requirePattern(moduleOnePath, moduleOne, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
 requirePattern(moduleOnePath, moduleOne, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
