@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curso — Circuitos Eléctricos, Electrónicos y de Confortabilidad</title>
+  <meta name="description" content="Catálogo de módulos formativos de electricidad y electrónica del automóvil para Formación Profesional.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -21,6 +22,14 @@
     }
 
     html { scroll-behavior: smooth; }
+
+    .skip-link {
+      position: fixed; top: 0.5rem; left: 0.5rem; z-index: 1000;
+      padding: 0.65rem 0.9rem; background: var(--voltaje); color: var(--negro);
+      font-weight: 700; text-decoration: none; transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--voltaje); outline-offset: 3px; }
 
     body {
       background: var(--negro);
@@ -306,20 +315,23 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
 <!-- ── NAV ── -->
-<nav>
+<nav aria-label="Navegación principal">
   <a class="nav-logo" href="../index.html"><span>Electro</span>Auto<span> FP</span></a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="index.html" class="active">Curso</a></li>
+    <li><a href="index.html" class="active" aria-current="page">Curso</a></li>
     <li><a href="../index.html#simuladores">Simuladores</a></li>
     <li><a href="../index.html#como-funciona">¿Cómo funciona?</a></li>
     <li><a href="../index.html#contacto">Contacto</a></li>
   </ul>
-  <button class="nav-burger" id="burger" aria-label="Menú">
+  <button class="nav-burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<main id="contenido-principal" tabindex="-1">
 
 <!-- ── HEADER ── -->
 <div class="page-header">
@@ -477,6 +489,8 @@
   </div>
 </div>
 
+</main>
+
 <!-- ── FOOTER ── -->
 <footer id="contacto">
   <div>
@@ -491,22 +505,7 @@
   <p style="color:var(--gris); font-size:0.75rem">© 2025 ElectroAuto FP</p>
 </footer>
 
-<script>
-  // Burger
-  const burger = document.getElementById('burger');
-  const navLinks = document.getElementById('navLinks');
-  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => navLinks.classList.remove('open'))
-  );
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.05 });
-  revealEls.forEach(el => observer.observe(el));
-</script>
+<script src="../assets/js/curso.js"></script>
 
 </body>
 </html>

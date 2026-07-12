@@ -5,67 +5,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cuestionario de autoevaluación del módulo 04 sobre electrónica digital aplicada al automóvil.">
 <title>Quiz Módulo 04 · Electrónica Digital</title>
-
 <style>
+:root {
+  --fondo: #0d0d0d;
+  --panel: #1c1c3a;
+  --texto: #f5f5f5;
+  --voltaje: #ffd600;
+  --correcto: #176b3a;
+  --incorrecto: #8b1e2d;
+}
+* { box-sizing: border-box; }
 body {
-  font-family: Arial;
-  background: #0d0d0d;
-  color: #fff;
+  margin: 0;
   padding: 2rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
-
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--voltaje);
+  color: #0d0d0d;
+  font-weight: 700;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+main { width: min(46rem, 100%); margin: 0 auto; }
 .card {
-  background: #1c1c3a;
+  margin: 0 0 1rem;
   padding: 1rem;
-  margin-bottom: 1rem;
+  border: 0;
+  background: var(--panel);
 }
-
+.card legend { padding: 0 0.25rem; font-weight: 700; }
+.options { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
 button {
-  display: block;
-  margin: 0.3rem 0;
-  padding: 0.5rem;
   width: 100%;
+  padding: 0.75rem;
+  border: 2px solid transparent;
+  background: #30305c;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
 }
-.correct { background: green; }
-.wrong { background: red; }
+button:hover:not(:disabled) { border-color: var(--voltaje); }
+button:focus-visible, .skip-link:focus-visible { outline: 3px solid var(--voltaje); outline-offset: 3px; }
+button:disabled { cursor: default; opacity: 0.8; }
+button.correct { background: var(--correcto); opacity: 1; }
+button.wrong { background: var(--incorrecto); opacity: 1; }
+.feedback { min-height: 1.5rem; margin: 0.75rem 0 0; font-weight: 700; }
+@media (max-width: 36rem) { body { padding: 1rem; } }
 </style>
 </head>
-
 <body>
-
+<a class="skip-link" href="#contenido-principal">Saltar al cuestionario</a>
+<main id="contenido-principal" tabindex="-1">
 <h1>Quiz · Electrónica Digital</h1>
+<form data-quiz>
+  <fieldset class="card">
+    <legend>1. ¿Qué es una UCE?</legend>
+    <div class="options">
+      <button type="button" data-correct="true">Unidad de control del vehículo</button>
+      <button type="button" data-correct="false">Un sensor mecánico</button>
+      <button type="button" data-correct="false">Un actuador hidráulico</button>
+    </div>
+    <p class="feedback" role="status" aria-live="polite"></p>
+  </fieldset>
 
-<div class="card">
-  <p>1. ¿Qué es una UCE?</p>
-  <button onclick="check(this,true)">Unidad de control del vehículo</button>
-  <button onclick="check(this,false)">Un sensor mecánico</button>
-  <button onclick="check(this,false)">Un actuador hidráulico</button>
-</div>
+  <fieldset class="card">
+    <legend>2. El sistema binario utiliza:</legend>
+    <div class="options">
+      <button type="button" data-correct="false">0-2-4-8</button>
+      <button type="button" data-correct="true">0 y 1</button>
+      <button type="button" data-correct="false">A-B-C-D</button>
+    </div>
+    <p class="feedback" role="status" aria-live="polite"></p>
+  </fieldset>
 
-<div class="card">
-  <p>2. El sistema binario utiliza:</p>
-  <button onclick="check(this,false)">0-2-4-8</button>
-  <button onclick="check(this,true)">0 y 1</button>
-  <button onclick="check(this,false)">A-B-C-D</button>
-</div>
-
-<div class="card">
-  <p>3. PWM sirve para:</p>
-  <button onclick="check(this,true)">Controlar potencia mediante pulsos</button>
-  <button onclick="check(this,false)">Medir presión de aceite</button>
-  <button onclick="check(this,false)">Refrigerar el motor</button>
-</div>
+  <fieldset class="card">
+    <legend>3. PWM sirve para:</legend>
+    <div class="options">
+      <button type="button" data-correct="true">Controlar potencia mediante pulsos</button>
+      <button type="button" data-correct="false">Medir presión de aceite</button>
+      <button type="button" data-correct="false">Refrigerar el motor</button>
+    </div>
+    <p class="feedback" role="status" aria-live="polite"></p>
+  </fieldset>
+</form>
+</main>
 
 <script>
-function check(btn, correct){
-  if(correct){
-    btn.classList.add("correct");
-  } else {
-    btn.classList.add("wrong");
-  }
-}
-</script>
+document.querySelectorAll('[data-quiz] fieldset').forEach((question) => {
+  const options = [...question.querySelectorAll('button[data-correct]')];
+  const feedback = question.querySelector('.feedback');
 
+  options.forEach((option) => {
+    option.addEventListener('click', () => {
+      const isCorrect = option.dataset.correct === 'true';
+      const correctOption = options.find((candidate) => candidate.dataset.correct === 'true');
+
+      options.forEach((candidate) => {
+        candidate.disabled = true;
+        if (candidate.dataset.correct === 'true') candidate.classList.add('correct');
+      });
+      if (!isCorrect) option.classList.add('wrong');
+
+      feedback.textContent = isCorrect
+        ? 'Correcto.'
+        : `Incorrecto. La respuesta correcta es: ${correctOption.textContent}.`;
+    });
+  });
+});
+</script>
 </body>
 </html>
