@@ -1,0 +1,290 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadFlatSequence } from './lib/yaml-lite.mjs';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const issues = [];
+const requiredFields = [
+  'num', 'orden', 'slug', 'nombre', 'descripcion', 'disponible', 'publicar', 'ruta_publica',
+  'presentacion', 'presentacion_tipo', 'diapositivas', 'presentacion_secciones',
+  'presentacion_partes', 'presentacion_rutas', 'presentacion_diapositivas',
+  'material_extra', 'material_extra_ruta', 'cuestionario', 'cuestionario_ruta',
+  'simulador', 'simulador_ruta',
+];
+
+function addIssue(message) {
+  issues.push(message);
+}
+
+function normalizeText(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function listFiles(directory) {
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = join(directory, entry.name);
+    return entry.isDirectory() ? listFiles(fullPath) : [fullPath];
+  });
+}
+
+function parseExcludePaths() {
+  const configPath = join(root, '_config.yml');
+  if (!existsSync(configPath)) {
+    addIssue('Falta _config.yml; publicación Jekyll no definida');
+    return [];
+  }
+
+  const excludes = [];
+  let inExclude = false;
+  readFileSync(configPath, 'utf8').split(/\r?\n/).forEach((line) => {
+    if (/^exclude:\s*$/.test(line)) {
+      inExclude = true;
+      return;
+    }
+    if (inExclude && /^\s+-\s+/.test(line)) {
+      excludes.push(line.replace(/^\s+-\s+/, '').replace(/^['"]|['"]$/g, '').replaceAll('/', sep));
+      return;
+    }
+    if (inExclude && /^\S/.test(line)) inExclude = false;
+  });
+  return excludes;
+}
+
+function isExcluded(filePath, excludePaths) {
+  const localPath = relative(root, filePath);
+  return excludePaths.some((excluded) => localPath === excluded || localPath.startsWith(`${excluded}${sep}`));
+}
+
+function countPresentationUnits(content, type) {
+  if (type === 'documento') return (content.match(/<section\b[^>]*class=["'][^"']*\bsection-card\b/gi) ?? []).length;
+  const slideIds = content.match(/id=["']slide-\d+["']/g)?.length ?? 0;
+  if (slideIds > 0) return slideIds;
+  return content.match(/class=["'][^"']*\bslide\b[^"']*["']/g)?.length ?? 0;
+}
+
+function validateModule(module, indexes) {
+  requiredFields.forEach((field) => {
+    if (!Object.hasOwn(module, field)) addIssue(`${module.slug ?? module.num ?? 'Módulo desconocido'}: falta campo ${field}`);
+  });
+  if (!module.slug) return;
+
+  const num = String(module.num ?? '');
+  if (indexes.nums.has(num)) addIssue(`${module.slug}: número duplicado ${num}`);
+  indexes.nums.add(num);
+  if (indexes.slugs.has(module.slug)) addIssue(`${module.slug}: slug duplicado`);
+  indexes.slugs.add(module.slug);
+  if (indexes.orders.has(module.orden)) addIssue(`${module.slug}: orden duplicado ${module.orden}`);
+  indexes.orders.add(module.orden);
+  if (module.disponible && !module.publicar) addIssue(`${module.slug}: disponible no puede tener publicar=false`);
+
+  const modulePath = join(root, 'curso', module.slug);
+  const indexPath = join(modulePath, 'index.html');
+  if (!existsSync(modulePath)) {
+    if (module.publicar) addIssue(`${module.slug}: carpeta publicable no existe`);
+    return;
+  }
+  if (!existsSync(indexPath)) addIssue(`${module.slug}: falta index.html`);
+
+  if (existsSync(indexPath)) {
+    const content = readFileSync(indexPath, 'utf8');
+    const title = content.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
+    if (!normalizeText(title).includes(`modulo ${num}`)) addIssue(`${module.slug}/index.html: título no contiene Módulo ${num}`);
+    if (module.nombre && !normalizeText(title).includes(normalizeText(module.nombre))) {
+      addIssue(`${module.slug}/index.html: título no coincide con nombre canónico "${module.nombre}"`);
+    }
+  }
+
+  if (module.presentacion) {
+    if (!Array.isArray(module.presentacion_rutas) || module.presentacion_rutas.length === 0) {
+      addIssue(`${module.slug}: presentación disponible sin rutas`);
+    } else {
+      const counts = Array.isArray(module.presentacion_diapositivas) ? module.presentacion_diapositivas : [];
+      module.presentacion_rutas.forEach((resourcePath, index) => {
+        const fullPath = join(modulePath, resourcePath);
+        if (!existsSync(fullPath)) {
+          addIssue(`${module.slug}: presentación declarada no existe: ${resourcePath}`);
+          return;
+        }
+        const actual = countPresentationUnits(readFileSync(fullPath, 'utf8'), module.presentacion_tipo);
+        const expected = module.presentacion_tipo === 'documento' ? module.presentacion_secciones : counts[index];
+        if (actual !== expected) addIssue(`${module.slug}/${resourcePath}: unidades ${actual}, YAML ${expected}`);
+      });
+      if (module.presentacion_rutas.length !== module.presentacion_partes) {
+        addIssue(`${module.slug}: presentacion_partes no coincide con número de rutas`);
+      }
+      const total = counts.reduce((sum, count) => sum + Number(count), 0);
+      if (module.presentacion_tipo === 'diapositivas' && total !== module.diapositivas) {
+        addIssue(`${module.slug}: total de diapositivas ${total}, YAML ${module.diapositivas}`);
+      }
+    }
+  } else if (module.disponible && !module.presentacion) {
+    addIssue(`${module.slug}: módulo disponible sin presentación publicada`);
+  }
+
+  [
+    ['material_extra', 'material_extra_ruta'],
+    ['cuestionario', 'cuestionario_ruta'],
+    ['simulador', 'simulador_ruta'],
+  ].forEach(([flag, pathField]) => {
+    if (!module[flag]) return;
+    if (!module[pathField]) {
+      addIssue(`${module.slug}: ${flag} disponible sin ruta`);
+      return;
+    }
+    if (!existsSync(join(modulePath, module[pathField]))) {
+      addIssue(`${module.slug}: ${flag} declarado no existe: ${module[pathField]}`);
+    }
+  });
+}
+
+function validateLabels(excludePaths) {
+  listFiles(join(root, 'curso'))
+    .filter((filePath) => extname(filePath) === '.html')
+    .filter((filePath) => !isExcluded(filePath, excludePaths))
+    .forEach((filePath) => {
+      const localPath = relative(root, filePath).replaceAll('\\', '/');
+      const folderNum = localPath.match(/curso\/modulo-(\d+)\//)?.[1];
+      if (!folderNum) return;
+      const content = readFileSync(filePath, 'utf8');
+      const title = content.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '';
+      const titleNum = title.match(/(?:Módulo|Modulo|Tema)\s+0?(\d+)/i)?.[1]?.padStart(2, '0');
+      if (titleNum && titleNum !== folderNum) addIssue(`${localPath}: título usa módulo ${titleNum}, carpeta ${folderNum}`);
+      for (const match of content.matchAll(/{%\s*include\s+footer\.html\s+current=["']modulo-(\d+)["']\s*%}/g)) {
+        if (match[1] !== folderNum) addIssue(`${localPath}: footer usa modulo-${match[1]}, carpeta modulo-${folderNum}`);
+      }
+    });
+}
+
+function validateLinks(excludePaths) {
+  listFiles(root)
+    .filter((filePath) => extname(filePath) === '.html')
+    .filter((filePath) => !relative(root, filePath).startsWith(`.git${sep}`))
+    .filter((filePath) => !isExcluded(filePath, excludePaths))
+    .filter((filePath) => !relative(root, filePath).startsWith(`_includes${sep}`))
+    .filter((filePath) => !relative(root, filePath).startsWith(`_layouts${sep}`))
+    .forEach((filePath) => {
+      const content = readFileSync(filePath, 'utf8');
+      for (const match of content.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
+        const value = match[1].trim();
+        if (!value || value.startsWith('#') || value.includes('{{') || value.includes('{%')) continue;
+        if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(value)) continue;
+        const cleanPath = decodeURIComponent(value.split('#')[0].split('?')[0]);
+        if (!cleanPath) continue;
+        const target = resolve(dirname(filePath), cleanPath);
+        const validTarget = existsSync(target) && (!statSync(target).isDirectory() || existsSync(join(target, 'index.html')));
+        if (!validTarget) {
+          addIssue(`${relative(root, filePath).replaceAll('\\', '/')}: enlace roto ${value}`);
+        }
+      }
+    });
+}
+
+function validatePublicationConfig(excludePaths) {
+  const requiredExcludes = [
+    'templates', 'prompts', 'scripts',
+    `curso${sep}modulo-01${sep}presentacion1.html`,
+    `curso${sep}modulo-02${sep}presentacion1.html`,
+    `curso${sep}modulo-02${sep}material-extra.html`,
+    `curso${sep}modulo-06${sep}presentacion.html`,
+    'simulador-alumbrado-3.html', 'simulador-alumbrado-3.original.html',
+  ];
+  requiredExcludes.forEach((requiredPath) => {
+    if (!excludePaths.includes(requiredPath)) addIssue(`_config.yml: falta exclusión ${requiredPath.replaceAll('\\', '/')}`);
+  });
+  if (!existsSync(join(root, '404.html'))) addIssue('Falta 404.html');
+
+  listFiles(root)
+    .filter((filePath) => extname(filePath) === '.html')
+    .filter((filePath) => !relative(root, filePath).startsWith(`.git${sep}`))
+    .filter((filePath) => !isExcluded(filePath, excludePaths))
+    .filter((filePath) => !relative(root, filePath).startsWith(`_includes${sep}`))
+    .filter((filePath) => !relative(root, filePath).startsWith(`_layouts${sep}`))
+    .forEach((filePath) => {
+      const content = readFileSync(filePath, 'utf8');
+      if ((content.includes('{{') || content.includes('{%')) && !content.startsWith('---')) {
+        addIssue(`${relative(root, filePath).replaceAll('\\', '/')}: Liquid publicable sin front matter`);
+      }
+    });
+}
+
+function extractModuleCards(content, markerPattern) {
+  const markers = [...content.matchAll(markerPattern)];
+  return markers.map((marker, index) => {
+    const start = marker.index ?? 0;
+    const end = markers[index + 1]?.index ?? content.length;
+    const block = content.slice(start, end);
+    const heading = block.match(/<h3>([\s\S]*?)<\/h3>/i)?.[1].replace(/<[^>]+>/g, ' ').trim() ?? '';
+    return { num: marker[1].padStart(2, '0'), heading, block };
+  });
+}
+
+function validateLandingPages(modules) {
+  const publicModules = modules.filter((module) => module.publicar);
+  const configurations = [
+    ['index.html', /<span class="modulo-num">MÓDULO\s+(\d+)<\/span>/g],
+    ['curso/index.html', /<div class="modulo-num-col">(\d+)<\/div>/g],
+  ];
+
+  configurations.forEach(([localPath, markerPattern]) => {
+    const content = readFileSync(join(root, localPath), 'utf8');
+    const cards = extractModuleCards(content, markerPattern);
+    const cardNumbers = new Set(cards.map((card) => card.num));
+
+    publicModules.forEach((module) => {
+      const card = cards.find((candidate) => candidate.num === module.num);
+      if (!card) {
+        addIssue(`${localPath}: falta tarjeta de ${module.slug}`);
+        return;
+      }
+      if (normalizeText(card.heading) !== normalizeText(module.nombre)) {
+        addIssue(`${localPath}: ${module.slug} muestra "${card.heading}"; YAML "${module.nombre}"`);
+      }
+      const linksModule = content.includes(`href="${localPath === 'index.html' ? 'curso/' : ''}${module.slug}/index.html"`);
+      if (module.disponible && !linksModule) addIssue(`${localPath}: ${module.slug} disponible sin enlace`);
+      if (!module.disponible && linksModule) addIssue(`${localPath}: ${module.slug} no disponible tiene enlace`);
+    });
+
+    cards.forEach((card) => {
+      if (!publicModules.some((module) => module.num === card.num)) addIssue(`${localPath}: tarjeta no publicable Módulo ${card.num}`);
+    });
+    if (cardNumbers.size !== cards.length) addIssue(`${localPath}: números de tarjeta duplicados`);
+  });
+}
+
+let modules = [];
+try {
+  modules = loadFlatSequence(join(root, '_data', 'modulos.yml'));
+} catch (error) {
+  addIssue(`_data/modulos.yml: ${error.message}`);
+}
+
+const indexes = { nums: new Set(), slugs: new Set(), orders: new Set() };
+modules.forEach((module) => validateModule(module, indexes));
+
+const physicalSlugs = readdirSync(join(root, 'curso'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && /^modulo-\d+$/.test(entry.name))
+  .map((entry) => entry.name);
+physicalSlugs.forEach((slug) => {
+  if (!indexes.slugs.has(slug)) addIssue(`${slug}: carpeta física no declarada en YAML`);
+});
+
+const excludePaths = parseExcludePaths();
+validateLabels(excludePaths);
+validateLandingPages(modules);
+validateLinks(excludePaths);
+validatePublicationConfig(excludePaths);
+
+if (issues.length > 0) {
+  console.error(`Validación fuente: ${issues.length} fallo(s)`);
+  issues.forEach((issue) => console.error(`- ${issue}`));
+  process.exit(1);
+}
+
+console.log(`Validación fuente: OK (${modules.length} módulos)`);
