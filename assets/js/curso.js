@@ -1,10 +1,21 @@
 const burger = document.getElementById('burger');
 const navLinks = document.getElementById('navLinks');
 if (burger && navLinks) {
-    burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    const setMenuOpen = (isOpen) => {
+        navLinks.classList.toggle('open', isOpen);
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    };
+    burger.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
     navLinks.querySelectorAll('a').forEach(a =>
-        a.addEventListener('click', () => navLinks.classList.remove('open'))
+        a.addEventListener('click', () => setMenuOpen(false))
     );
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+            setMenuOpen(false);
+            burger.focus();
+        }
+    });
 }
 const revealEls = document.querySelectorAll('.reveal');
 if (typeof IntersectionObserver === 'function') {

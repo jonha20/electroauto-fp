@@ -5,6 +5,7 @@
   descripcion: "Magnitudes eléctricas, ley de Ohm, potencia y energía eléctrica aplicada al vehículo."
   disponible: true
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-01/"
   presentacion: true
   presentacion_tipo: "diapositivas"
@@ -27,6 +28,7 @@
   descripcion: "Generación termoeléctrica, piezoeléctrica, fotoeléctrica, electroquímica y electromagnética."
   disponible: true
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-02/"
   presentacion: true
   presentacion_tipo: "diapositivas"
@@ -49,6 +51,7 @@
   descripcion: "Resistencias, condensadores, bobinas, diodos y transistores aplicados al automóvil."
   disponible: true
   publicar: true
+  plantilla: "modulo"
   ruta_publica: "/curso/modulo-03/"
   presentacion: true
   presentacion_tipo: "diapositivas"
@@ -71,6 +74,7 @@
   descripcion: "Sistemas digitales, puertas lógicas, señales PWM y electrónica de control del automóvil."
   disponible: true
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-04/"
   presentacion: true
   presentacion_tipo: "diapositivas"
@@ -93,6 +97,7 @@
   descripcion: "Circuitos serie, paralelo y mixtos; análisis y cálculo aplicado a instalaciones del vehículo."
   disponible: true
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-05/"
   presentacion: true
   presentacion_tipo: "documento"
@@ -115,6 +120,7 @@
   descripcion: "Tecnologías de plomo-ácido, AGM, gel y alta tensión; mantenimiento, diagnosis y seguridad."
   disponible: false
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-06/"
   presentacion: false
   presentacion_tipo: null
@@ -137,6 +143,7 @@
   descripcion: "Motor de arranque, circuito de mando y comprobaciones prácticas de sus componentes."
   disponible: true
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-07/"
   presentacion: true
   presentacion_tipo: "diapositivas"
@@ -159,6 +166,7 @@
   descripcion: "Lectura e interpretación de esquemas, simbología, trazado de señales y localización de averías."
   disponible: false
   publicar: true
+  plantilla: "legacy"
   ruta_publica: "/curso/modulo-08/"
   presentacion: false
   presentacion_tipo: null
@@ -181,6 +189,7 @@
   descripcion: "Pendiente de validación curricular."
   disponible: false
   publicar: false
+  plantilla: "no-publicar"
   ruta_publica: null
   presentacion: false
   presentacion_tipo: null
@@ -203,6 +212,7 @@
   descripcion: "Pendiente de validación curricular."
   disponible: false
   publicar: false
+  plantilla: "no-publicar"
   ruta_publica: null
   presentacion: false
   presentacion_tipo: null
@@ -225,6 +235,7 @@
   descripcion: "Pendiente de validación curricular."
   disponible: false
   publicar: false
+  plantilla: "no-publicar"
   ruta_publica: null
   presentacion: false
   presentacion_tipo: null

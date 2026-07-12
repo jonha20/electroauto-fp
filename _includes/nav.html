@@ -1,12 +1,12 @@
-<nav>
-<a class="nav-logo" href="../../index.html"><span>Electro</span>Auto<span> FP</span></a>
+<nav class="site-nav" aria-label="Navegación principal">
+<a class="nav-logo" href="{{ '/' | relative_url }}"><span>Electro</span>Auto<span> FP</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../index.html" class="active">Curso</a></li>
-<li><a href="../../index.html#simuladores">Simuladores</a></li>
-<li><a href="../../index.html#como-funciona">¿Cómo funciona?</a></li>
-<li><a href="../../index.html#contacto">Contacto</a></li>
+<li><a href="{{ '/curso/' | relative_url }}" class="active" aria-current="location">Curso</a></li>
+<li><a href="{{ '/#simuladores' | relative_url }}">Simuladores</a></li>
+<li><a href="{{ '/#como-funciona' | relative_url }}">¿Cómo funciona?</a></li>
+<li><a href="{{ '/#contacto' | relative_url }}">Contacto</a></li>
 </ul>
-<button class="nav-burger" id="burger" aria-label="Menú">
+<button class="nav-burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false">
 <span></span><span></span><span></span>
 </button>
 </nav>

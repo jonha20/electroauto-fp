@@ -1,81 +1,37 @@
 ---
+layout: modulo
+modulo: modulo-03
+duracion: "~45 minutos"
 ---
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Módulo 03 · Componentes Eléctricos</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/curso.css">
-
-</head>
-<body>
-{% include nav.html %}
-<div class="page-header">
-<div class="header-num">03</div>
-<div class="breadcrumb">
-<a href="../../index.html">Inicio</a><span>›</span>
-<a href="../index.html">Curso</a><span>›</span>
-<span>Módulo 03</span>
-</div>
-<div class="header-badge">
-<span class="badge-num">MÓDULO 03</span>
-<span class="badge-estado">✓ Disponible</span>
-</div>
-<h1>Componentes <em>Eléctricos</em></h1>
-<p>Identificación y funcionamiento de los componentes eléctricos fundamentales del automóvil.</p>
-<div class="header-meta">
-<div class="meta-item">📊 <strong>12 diapositivas</strong></div>
-<div class="meta-item">⏱️ <strong>~45 minutos</strong></div>
-<div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
-</div>
-</div>
-<div class="main-content">
-<div class="col-main">
-<div class="section-block reveal">
+<section class="section-block reveal">
 <div class="block-label">Descripción</div>
 <h2 class="block-title">¿Qué vas a aprender?</h2>
 <p class="block-body">En este módulo conocerás los componentes eléctricos que forman parte de todos los circuitos del automóvil. Aprenderás a identificarlos, entender su funcionamiento y reconocerlos en los esquemas eléctricos reales del vehículo.</p>
-<p class="block-body" style="margin-top:0.75rem">Dominar estos componentes es imprescindible para interpretar cualquier circuito y realizar un diagnóstico eléctrico con garantías.</p>
-</div>
-<div class="section-block reveal">
+<p class="block-body block-body--spaced">Dominar estos componentes es imprescindible para interpretar cualquier circuito y realizar un diagnóstico eléctrico con garantías.</p>
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Contenidos</div>
 <h2 class="block-title">Temario del módulo</h2>
 <ul class="contenidos-lista">
-<li><span class="ico">🔴</span><span class="tema">Resistencias — Tipos, código de colores y aplicaciones</span><span class="subtema">COMPONENTE 1</span></li>
-<li><span class="ico">⚡</span><span class="tema">Condensadores — Carga, descarga y filtrado</span><span class="subtema">COMPONENTE 2</span></li>
-<li><span class="ico">🌀</span><span class="tema">Bobinas e inductancias — Campo magnético y autoinducción</span><span class="subtema">COMPONENTE 3</span></li>
-<li><span class="ico">💡</span><span class="tema">Diodos — Rectificación y protección de circuitos</span><span class="subtema">COMPONENTE 4</span></li>
-<li><span class="ico">🔀</span><span class="tema">Transistores — Conmutación y amplificación</span><span class="subtema">COMPONENTE 5</span></li>
-<li><span class="ico">🔌</span><span class="tema">Relés — Mando y potencia separados</span><span class="subtema">COMPONENTE 6</span></li>
-<li><span class="ico">🛡️</span><span class="tema">Fusibles y protecciones — Tipos y calibres</span><span class="subtema">PROTECCIÓN</span></li>
-<li><span class="ico">🔧</span><span class="tema">Identificación en esquemas eléctricos reales</span><span class="subtema">TALLER</span></li>
+<li><span class="ico" aria-hidden="true">🔴</span><span class="tema">Resistencias — Tipos, código de colores y aplicaciones</span><span class="subtema">COMPONENTE 1</span></li>
+<li><span class="ico" aria-hidden="true">⚡</span><span class="tema">Condensadores — Carga, descarga y filtrado</span><span class="subtema">COMPONENTE 2</span></li>
+<li><span class="ico" aria-hidden="true">🌀</span><span class="tema">Bobinas e inductancias — Campo magnético y autoinducción</span><span class="subtema">COMPONENTE 3</span></li>
+<li><span class="ico" aria-hidden="true">💡</span><span class="tema">Diodos — Rectificación y protección de circuitos</span><span class="subtema">COMPONENTE 4</span></li>
+<li><span class="ico" aria-hidden="true">🔀</span><span class="tema">Transistores — Conmutación y amplificación</span><span class="subtema">COMPONENTE 5</span></li>
+<li><span class="ico" aria-hidden="true">🔌</span><span class="tema">Relés — Mando y potencia separados</span><span class="subtema">COMPONENTE 6</span></li>
+<li><span class="ico" aria-hidden="true">🛡️</span><span class="tema">Fusibles y protecciones — Tipos y calibres</span><span class="subtema">PROTECCIÓN</span></li>
+<li><span class="ico" aria-hidden="true">🔧</span><span class="tema">Identificación en esquemas eléctricos reales</span><span class="subtema">TALLER</span></li>
 </ul>
-</div>
-<div class="section-block reveal">
+</section>
+
+<section class="section-block reveal">
 <div class="block-label">Conceptos clave</div>
 <h2 class="block-title">Lo esencial del módulo</h2>
 <div class="conceptos-grid">
-<div class="concepto"><span class="concepto-sym">Ω</span><h4>Resistencia</h4><p>Limita la corriente. Se mide en ohmios. Puede ser fija o variable (potenciómetro).</p></div>
-<div class="concepto"><span class="concepto-sym">⚡</span><h4>Condensador</h4><p>Almacena carga eléctrica. Filtra interferencias y estabiliza tensiones.</p></div>
-<div class="concepto"><span class="concepto-sym">↕</span><h4>Diodo</h4><p>Permite el paso de corriente en un solo sentido. Protege circuitos.</p></div>
-<div class="concepto"><span class="concepto-sym">🔌</span><h4>Relé</h4><p>Interruptor electromagnético. Controla grandes corrientes con señales pequeñas.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">Ω</span><h3>Resistencia</h3><p>Limita la corriente. Se mide en ohmios. Puede ser fija o variable (potenciómetro).</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">⚡</span><h3>Condensador</h3><p>Almacena carga eléctrica. Filtra interferencias y estabiliza tensiones.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">↕</span><h3>Diodo</h3><p>Permite el paso de corriente en un solo sentido. Protege circuitos.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">🔌</span><h3>Relé</h3><p>Interruptor electromagnético. Controla grandes corrientes con señales pequeñas.</p></div>
 </div>
-</div>
-</div>
-<div class="col-sidebar" style="position:sticky;top:80px;">
-{% include sidebar-material.html current="modulo-03" %}
-<div class="sidebar-card">
-<div class="sidebar-card-header">Todos los módulos</div>
-<div class="sidebar-card-body" style="padding:0">
-{% include modulos-nav.html current="modulo-03" %}
-</div>
-</div>
-</div>
-</div>
-{% include mod-nav-prevnext.html current="modulo-03" %}
-{% include footer.html current="modulo-03" %}
-<script src="../../assets/js/curso.js"></script>
-</body>
-</html>
+</section>

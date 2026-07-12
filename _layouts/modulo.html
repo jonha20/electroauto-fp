@@ -1,0 +1,65 @@
+{% assign mod = site.data.modulos | where: "slug", page.modulo | first %}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'es' }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ mod.descripcion | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Módulo {{ mod.num }} · {{ mod.nombre | escape }}">
+<meta property="og:description" content="{{ mod.descripcion | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<title>Módulo {{ mod.num }} · {{ mod.nombre }} · {{ site.title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/curso.css' | relative_url }}">
+</head>
+<body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+{% include nav.html %}
+
+<header class="page-header">
+<div class="header-num" aria-hidden="true">{{ mod.num }}</div>
+<nav class="breadcrumb" aria-label="Migas de pan">
+<a href="{{ '/' | relative_url }}">Inicio</a><span aria-hidden="true">›</span>
+<a href="{{ '/curso/' | relative_url }}">Curso</a><span aria-hidden="true">›</span>
+<span aria-current="page">Módulo {{ mod.num }}</span>
+</nav>
+<div class="header-badge">
+<span class="badge-num">MÓDULO {{ mod.num }}</span>
+<span class="badge-estado">{% if mod.disponible %}✓ Disponible{% else %}En revisión{% endif %}</span>
+</div>
+{% assign titulo_destacado = mod.nombre | split: ' ' | last %}
+{% assign titulo_base = mod.nombre | remove: titulo_destacado | strip %}
+<h1>{{ titulo_base }} <em>{{ titulo_destacado }}</em></h1>
+<p>{{ mod.descripcion }}</p>
+<div class="header-meta">
+{% if mod.presentacion %}
+<div class="meta-item">📊 <strong>{% if mod.presentacion_tipo == 'documento' %}Documento formativo{% else %}{{ mod.diapositivas }} diapositivas{% if mod.presentacion_partes > 1 %} · {{ mod.presentacion_partes }} partes{% endif %}{% endif %}</strong></div>
+{% endif %}
+{% if page.duracion %}<div class="meta-item">⏱️ <strong>{{ page.duracion }}</strong></div>{% endif %}
+<div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
+</div>
+</header>
+
+<main class="main-content" id="contenido-principal" tabindex="-1">
+<div class="col-main">
+{{ content }}
+</div>
+<aside class="col-sidebar" aria-label="Recursos y módulos">
+{% include sidebar-material.html current=page.modulo %}
+<div class="sidebar-card">
+<div class="sidebar-card-header">Todos los módulos</div>
+<div class="sidebar-card-body sidebar-card-body--flush">
+{% include modulos-nav.html current=page.modulo %}
+</div>
+</div>
+</aside>
+</main>
+
+{% include mod-nav-prevnext.html current=page.modulo %}
+{% include footer.html current=page.modulo %}
+<script src="{{ '/assets/js/curso.js' | relative_url }}"></script>
+</body>
+</html>
