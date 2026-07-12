@@ -40,6 +40,7 @@
 <div class="meta-item">📊 <strong>{% if mod.presentacion_tipo == 'documento' %}Documento formativo{% else %}{{ mod.diapositivas }} diapositivas{% if mod.presentacion_partes > 1 %} · {{ mod.presentacion_partes }} partes{% endif %}{% endif %}</strong></div>
 {% endif %}
 {% if page.duracion %}<div class="meta-item">⏱️ <strong>{{ page.duracion }}</strong></div>{% endif %}
+{% unless mod.disponible %}<div class="meta-item">🛠️ <strong>Recursos en preparación</strong></div>{% endunless %}
 <div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
 </div>
 </header>

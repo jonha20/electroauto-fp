@@ -166,7 +166,7 @@
   descripcion: "Lectura e interpretación de esquemas, simbología, trazado de señales y localización de averías."
   disponible: false
   publicar: true
-  plantilla: "legacy"
+  plantilla: "modulo"
   ruta_publica: "/curso/modulo-08/"
   presentacion: false
   presentacion_tipo: null
