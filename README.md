@@ -1,2 +1,85 @@
-# electroauto-fp
-AMH
+# ElectroAuto FP
+
+Plataforma web educativa de electricidad y electrónica del automóvil para alumnado de Formación Profesional. Reúne módulos formativos, presentaciones HTML, materiales complementarios, cuestionarios y simuladores ejecutados en el navegador.
+
+El proyecto se mantiene como sitio estático compatible con GitHub Pages. El runtime público usa HTML5, CSS3 y JavaScript nativo; Jekyll/Liquid reutiliza layouts, includes y datos YAML durante la publicación.
+
+## Estado del proyecto
+
+La base está en estabilización. `_data/modulos.yml` es la fuente canónica para decidir qué módulos y recursos se publican. Los recursos incompletos, duplicados o con contradicciones curriculares permanecen ocultos y se explican en `DECISIONES_PENDIENTES.md`.
+
+No se usan React, Vue, Angular, Vite, Tailwind, Bootstrap, API, base de datos ni CMS. Los dos simuladores React heredados están preservados pero excluidos del sitio.
+
+Las páginas públicas cargan las tipografías Rajdhani, Inter y JetBrains Mono desde Google Fonts. Esto realiza una petición a un servicio externo; el proyecto no incorpora analítica, cookies ni almacenamiento de seguimiento.
+
+## Estructura
+
+```text
+_data/       metadatos canónicos de módulos y presentaciones
+_includes/   navegación, footer, sidebars y componentes Liquid
+_layouts/    estructuras Jekyll reutilizables
+assets/      CSS y JavaScript compartidos
+curso/       páginas y recursos de los módulos
+docs/        documentación operativa
+scripts/     inventario y validaciones en JavaScript nativo
+templates/   borradores excluidos de publicación
+```
+
+## Trabajo local
+
+Se recomienda Codex App para la asistencia, VS Code para revisión manual y Git para el historial. No hace falta ejecutar `npm install`: las validaciones solo requieren una versión actual de Node.js y usan módulos estándar.
+
+Las páginas HTML autónomas pueden abrirse directamente en el navegador. Las páginas con Liquid deben revisarse sobre el resultado generado por GitHub Pages; abrir la fuente directamente no procesa includes, layouts ni `relative_url`.
+
+Por decisión del propietario no se instala Ruby, Bundler ni Jekyll localmente. El repositorio no contiene `Gemfile` ni código Ruby.
+
+## Validaciones
+
+Ejecutar desde la raíz:
+
+```powershell
+node scripts/inventory.mjs
+node scripts/validate-source.mjs
+node scripts/validate-accessibility.mjs
+node scripts/check-javascript.mjs
+git diff --check
+```
+
+Cuando exista un `_site` generado por un flujo autorizado de GitHub Pages:
+
+```powershell
+node scripts/validate-build.mjs _site
+```
+
+`validate-source.mjs` comprueba recursos declarados, rutas internas, títulos, módulos físicos, exclusiones y coherencia entre YAML y filesystem. `validate-accessibility.mjs` protege las páginas estabilizadas contra regresiones estructurales. `check-javascript.mjs` valida scripts externos e inline y prueba el JavaScript compartido con un DOM parcial.
+
+GitHub Actions ejecuta las validaciones de fuente en cada pull request y en las ramas configuradas, sin dependencias permanentes ni pasos Ruby.
+
+## Añadir o modificar un módulo
+
+1. Definir primero el módulo en `_data/modulos.yml`.
+2. Usar un `slug` y una carpeta `curso/modulo-NN` coherentes.
+3. Declarar como `true` únicamente los recursos que existen y funcionan.
+4. Usar `plantilla: modulo` cuando la página se haya migrado al layout compartido; mantener `legacy` durante la transición.
+5. Usar `relative_url` en layouts e includes para respetar la base URL de GitHub Pages.
+6. Ejecutar todas las validaciones antes del commit.
+
+No se deben inventar nombres, orden curricular ni disponibilidad. Las contradicciones se documentan en `DECISIONES_PENDIENTES.md` y el recurso se mantiene oculto.
+
+## Presentaciones, materiales y simuladores
+
+- Una presentación debe declarar su tipo, rutas, partes y número de diapositivas o secciones en YAML.
+- Un material extra o cuestionario solo se anuncia cuando su archivo existe y corresponde al módulo.
+- Un simulador debe funcionar con HTML, CSS y JavaScript nativo, tener una ruta pública estable y haber sido validado antes de marcar `simulador: true`.
+- Las copias antiguas no se borran hasta demostrar que no contienen contenido exclusivo.
+
+## Publicación
+
+El destino es GitHub Pages bajo la base URL `/electroauto-fp`. La configuración está en `_config.yml`. Antes de desplegar debe completarse `docs/CHECKLIST_PUBLICACION.md`, revisar el resultado generado y obtener autorización expresa para push, merge y publicación.
+
+## Convenciones Git
+
+- Rama principal: `main`, sin cambios directos.
+- Ramas de trabajo: `codex/<objetivo>` o `fix/<objetivo>`.
+- Commits pequeños: `chore:`, `fix:`, `refactor:`, `test:`, `docs:` o `ci:`.
+- No hacer force push, rebase destructivo ni limpiar archivos no versionados sin autorización.
