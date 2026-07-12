@@ -38,3 +38,18 @@ jobs:
 
       - name: Comprobar sintaxis JavaScript
         run: node scripts/check-javascript.mjs
+
+      - name: Probar validador del sitio generado
+        run: node scripts/test-validate-build.mjs
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Construir sitio con GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Validar sitio generado
+        run: node scripts/validate-build.mjs _site
