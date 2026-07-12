@@ -31,7 +31,7 @@ Se recomienda Codex App para la asistencia, VS Code para revisión manual y Git 
 
 Las páginas HTML autónomas pueden abrirse directamente en el navegador. Las páginas con Liquid deben revisarse sobre el resultado generado por GitHub Pages; abrir la fuente directamente no procesa includes, layouts ni `relative_url`.
 
-Por decisión del propietario no se instala Ruby, Bundler ni Jekyll localmente. El repositorio no contiene `Gemfile` ni código Ruby.
+Por decisión del propietario no se instala Ruby, Bundler ni Jekyll localmente. El repositorio no contiene `Gemfile` ni código Ruby. El build de CI usa la acción oficial y aislada de GitHub Pages, sin convertir Ruby en parte del stack del proyecto.
 
 ## Validaciones
 
@@ -53,7 +53,7 @@ node scripts/validate-build.mjs _site
 
 `validate-source.mjs` comprueba recursos declarados, rutas internas, títulos, módulos físicos, exclusiones y coherencia entre YAML y filesystem. `validate-accessibility.mjs` protege las páginas estabilizadas contra regresiones estructurales. `check-javascript.mjs` valida scripts externos e inline y prueba el JavaScript compartido con un DOM parcial.
 
-GitHub Actions ejecuta las validaciones de fuente en cada pull request y en las ramas configuradas, sin dependencias permanentes ni pasos Ruby.
+GitHub Actions ejecuta las validaciones de fuente, construye `_site` con el entorno oficial de GitHub Pages y valida enlaces, `baseurl`, exclusiones y Liquid procesado. No despliega el resultado ni requiere dependencias permanentes en el repositorio.
 
 ## Añadir o modificar un módulo
 

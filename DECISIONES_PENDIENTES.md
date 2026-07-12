@@ -41,11 +41,3 @@ Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScri
 - `templates/modulo.html` y `templates/presentacion.html`: plantillas con marcadores, no páginas finales.
 
 Estado conservador: no se borra ningún archivo en fases 0–3. Todos los borradores se excluyen del sitio generado.
-
-## Validación del build Jekyll sin Ruby
-
-El runtime público sigue siendo HTML, CSS y JavaScript nativo, con Liquid/YAML procesado por GitHub Pages. Por indicación del propietario no se incorpora Ruby, Bundler, `Gemfile` ni una instalación local de Jekyll.
-
-Estado conservador: GitHub Actions ejecuta inventario, enlaces de fuente, coherencia YAML, accesibilidad estructural y sintaxis JavaScript usando scripts nativos de Node.js sin dependencias. `scripts/validate-build.mjs` queda preparado para validar `_site`, pero no se marca como ejecutado mientras no exista un sitio generado.
-
-Decisión requerida: confirmar si se autoriza el constructor oficial de GitHub Pages en CI —sin añadir código Ruby al repositorio— para poder demostrar el build Jekyll, las rutas con `baseurl` y la ausencia de Liquid sin procesar.

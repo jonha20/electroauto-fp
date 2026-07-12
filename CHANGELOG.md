@@ -10,6 +10,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Configuración base de GitHub Pages y página 404.
 - Inventario y validaciones reproducibles en JavaScript nativo.
 - Flujo de GitHub Actions para validar HTML, YAML y JavaScript sin dependencias del proyecto.
+- Build de validación con el entorno oficial de GitHub Pages, sin despliegue ni Ruby en el repositorio.
 - Layout piloto para páginas de módulo.
 - Registro de decisiones curriculares y técnicas pendientes.
 
@@ -22,6 +23,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Metadatos anunciados del módulo 01.
 - Menús principales y quiz del módulo 04 para uso por teclado y tecnologías de apoyo.
 - Favicon compartido en todas las rutas publicadas para evitar errores de consola.
+- Presentación piloto del módulo 03 con controles semánticos, foco gestionado, progreso ARIA y resultados de quiz textuales.
 
 ### Seguridad de publicación
 
