@@ -5,7 +5,7 @@
   descripcion: "Magnitudes eléctricas, ley de Ohm, potencia y energía eléctrica aplicada al vehículo."
   disponible: true
   publicar: true
-  plantilla: "legacy"
+  plantilla: "modulo"
   ruta_publica: "/curso/modulo-01/"
   presentacion: true
   presentacion_tipo: "diapositivas"
