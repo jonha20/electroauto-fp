@@ -1,78 +1,241 @@
 - num: "01"
+  orden: 1
   slug: "modulo-01"
   nombre: "Fundamentos de electricidad"
+  descripcion: "Magnitudes eléctricas, ley de Ohm, potencia y energía eléctrica aplicada al vehículo."
   disponible: true
-  diapositivas: 15
+  publicar: true
+  ruta_publica: "/curso/modulo-01/"
+  presentacion: true
+  presentacion_tipo: "diapositivas"
+  diapositivas: 16
+  presentacion_secciones: 0
+  presentacion_partes: 1
+  presentacion_rutas: ["presentacion.html"]
+  presentacion_diapositivas: [16]
   material_extra: true
+  material_extra_ruta: "material-extra.html"
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "02"
+  orden: 2
   slug: "modulo-02"
   nombre: "Generación de electricidad"
+  descripcion: "Generación termoeléctrica, piezoeléctrica, fotoeléctrica, electroquímica y electromagnética."
   disponible: true
-  diapositivas: 14
-  material_extra: true
+  publicar: true
+  ruta_publica: "/curso/modulo-02/"
+  presentacion: true
+  presentacion_tipo: "diapositivas"
+  diapositivas: 44
+  presentacion_secciones: 0
   presentacion_partes: 2
+  presentacion_rutas: ["presentacion.html", "presentacion-2.html"]
+  presentacion_diapositivas: [22, 22]
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "03"
+  orden: 3
   slug: "modulo-03"
   nombre: "Componentes eléctricos"
+  descripcion: "Resistencias, condensadores, bobinas, diodos y transistores aplicados al automóvil."
   disponible: true
+  publicar: true
+  ruta_publica: "/curso/modulo-03/"
+  presentacion: true
+  presentacion_tipo: "diapositivas"
   diapositivas: 12
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 1
+  presentacion_rutas: ["presentacion.html"]
+  presentacion_diapositivas: [12]
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "04"
+  orden: 4
   slug: "modulo-04"
   nombre: "Electrónica digital"
+  descripcion: "Sistemas digitales, puertas lógicas, señales PWM y electrónica de control del automóvil."
   disponible: true
+  publicar: true
+  ruta_publica: "/curso/modulo-04/"
+  presentacion: true
+  presentacion_tipo: "diapositivas"
   diapositivas: 11
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 1
+  presentacion_rutas: ["presentacion.html"]
+  presentacion_diapositivas: [11]
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: true
+  cuestionario_ruta: "quizz.html"
+  simulador: false
+  simulador_ruta: null
 
 - num: "05"
+  orden: 5
   slug: "modulo-05"
   nombre: "Introducción a Circuitos eléctricos en automoción"
+  descripcion: "Circuitos serie, paralelo y mixtos; análisis y cálculo aplicado a instalaciones del vehículo."
   disponible: true
+  publicar: true
+  ruta_publica: "/curso/modulo-05/"
+  presentacion: true
+  presentacion_tipo: "documento"
   diapositivas: 0
-  material_extra: true
+  presentacion_secciones: 9
+  presentacion_partes: 1
+  presentacion_rutas: ["presentacion.html"]
+  presentacion_diapositivas: [0]
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "06"
+  orden: 6
   slug: "modulo-06"
-  nombre: "Batería"
+  nombre: "Baterías de arranque y tracción"
+  descripcion: "Tecnologías de plomo-ácido, AGM, gel y alta tensión; mantenimiento, diagnosis y seguridad."
   disponible: false
+  publicar: true
+  ruta_publica: "/curso/modulo-06/"
+  presentacion: false
+  presentacion_tipo: null
   diapositivas: 0
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 0
+  presentacion_rutas: []
+  presentacion_diapositivas: []
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "07"
+  orden: 7
   slug: "modulo-07"
   nombre: "Sistema de arranque"
+  descripcion: "Motor de arranque, circuito de mando y comprobaciones prácticas de sus componentes."
   disponible: true
+  publicar: true
+  ruta_publica: "/curso/modulo-07/"
+  presentacion: true
+  presentacion_tipo: "diapositivas"
   diapositivas: 33
-  material_extra: true
+  presentacion_secciones: 0
   presentacion_partes: 2
+  presentacion_rutas: ["presentacion.html", "presentacion-2.html"]
+  presentacion_diapositivas: [17, 16]
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "08"
+  orden: 8
   slug: "modulo-08"
-  nombre: "Sistema de carga"
-  disponible: true
+  nombre: "Esquemas eléctricos"
+  descripcion: "Lectura e interpretación de esquemas, simbología, trazado de señales y localización de averías."
+  disponible: false
+  publicar: true
+  ruta_publica: "/curso/modulo-08/"
+  presentacion: false
+  presentacion_tipo: null
   diapositivas: 0
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 0
+  presentacion_rutas: []
+  presentacion_diapositivas: []
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "09"
+  orden: 9
   slug: "modulo-09"
   nombre: "Esquemas eléctricos"
+  descripcion: "Pendiente de validación curricular."
   disponible: false
-  diapositivas: 10
-  material_extra: true
+  publicar: false
+  ruta_publica: null
+  presentacion: false
+  presentacion_tipo: null
+  diapositivas: 0
+  presentacion_secciones: 0
+  presentacion_partes: 0
+  presentacion_rutas: []
+  presentacion_diapositivas: []
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "10"
+  orden: 10
   slug: "modulo-10"
   nombre: "Sistemas de iluminación"
+  descripcion: "Pendiente de validación curricular."
   disponible: false
+  publicar: false
+  ruta_publica: null
+  presentacion: false
+  presentacion_tipo: null
   diapositivas: 0
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 0
+  presentacion_rutas: []
+  presentacion_diapositivas: []
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
 
 - num: "11"
+  orden: 11
   slug: "modulo-11"
   nombre: "Sistemas auxiliares"
+  descripcion: "Pendiente de validación curricular."
   disponible: false
+  publicar: false
+  ruta_publica: null
+  presentacion: false
+  presentacion_tipo: null
   diapositivas: 0
-  material_extra: true
+  presentacion_secciones: 0
+  presentacion_partes: 0
+  presentacion_rutas: []
+  presentacion_diapositivas: []
+  material_extra: false
+  material_extra_ruta: null
+  cuestionario: false
+  cuestionario_ruta: null
+  simulador: false
+  simulador_ruta: null
