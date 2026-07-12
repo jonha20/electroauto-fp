@@ -10,7 +10,7 @@
 <meta property="og:title" content="Módulo {{ mod.num }} · {{ mod.nombre | escape }}">
 <meta property="og:description" content="{{ mod.descripcion | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<title>Módulo {{ mod.num }} · {{ mod.nombre }} · {{ site.title }}</title>
+<title>Módulo {{ mod.num }} · {{ mod.nombre | escape }} · {{ site.title | escape }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -31,15 +31,16 @@
 <span class="badge-num">MÓDULO {{ mod.num }}</span>
 <span class="badge-estado">{% if mod.disponible %}✓ Disponible{% else %}En revisión{% endif %}</span>
 </div>
-{% assign titulo_destacado = mod.nombre | split: ' ' | last %}
-{% assign titulo_base = mod.nombre | remove: titulo_destacado | strip %}
-<h1>{{ titulo_base }} <em>{{ titulo_destacado }}</em></h1>
-<p>{{ mod.descripcion }}</p>
+{% assign titulo_destacado = mod.titulo_destacado %}
+{% unless titulo_destacado %}{% assign titulo_destacado = mod.nombre | split: ' ' | last %}{% endunless %}
+{% assign titulo_partes = mod.nombre | split: titulo_destacado %}
+<h1>{{ titulo_partes | first | escape }}<em>{{ titulo_destacado | escape }}</em>{% if titulo_partes.size > 1 %}{{ titulo_partes | last | escape }}{% endif %}</h1>
+<p>{{ mod.descripcion | escape }}</p>
 <div class="header-meta">
 {% if mod.presentacion %}
 <div class="meta-item">📊 <strong>{% if mod.presentacion_tipo == 'documento' %}Documento formativo{% else %}{{ mod.diapositivas }} diapositivas{% if mod.presentacion_partes > 1 %} · {{ mod.presentacion_partes }} partes{% endif %}{% endif %}</strong></div>
 {% endif %}
-{% if page.duracion %}<div class="meta-item">⏱️ <strong>{{ page.duracion }}</strong></div>{% endif %}
+{% if page.duracion %}<div class="meta-item">⏱️ <strong>{{ page.duracion | escape }}</strong></div>{% endif %}
 {% unless mod.disponible %}<div class="meta-item">🛠️ <strong>Recursos en preparación</strong></div>{% endunless %}
 <div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
 </div>

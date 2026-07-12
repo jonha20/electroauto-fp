@@ -16,7 +16,7 @@
     {% assign prev = modulos[prev_idx] %}
     <a class="mod-nav-item" href="../{{ prev.slug }}/index.html">
       <span class="dir">← Módulo anterior</span>
-      <span class="nombre">{{ prev.nombre }}</span>
+      <span class="nombre">{{ prev.nombre | escape }}</span>
     </a>
   {% else %}
     <div class="mod-nav-item" style="opacity:0.3; cursor:default">
@@ -28,7 +28,7 @@
     {% assign next = modulos[next_idx] %}
     <a class="mod-nav-item next" href="../{{ next.slug }}/index.html">
       <span class="dir">Módulo siguiente →</span>
-      <span class="nombre">{{ next.nombre }}</span>
+      <span class="nombre">{{ next.nombre | escape }}</span>
     </a>
   {% else %}
     <div class="mod-nav-item next" style="opacity:0.3; cursor:default">

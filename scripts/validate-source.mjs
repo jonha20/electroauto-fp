@@ -87,6 +87,9 @@ function validateModule(module, indexes) {
   if (indexes.orders.has(module.orden)) addIssue(`${module.slug}: orden duplicado ${module.orden}`);
   indexes.orders.add(module.orden);
   if (module.disponible && !module.publicar) addIssue(`${module.slug}: disponible no puede tener publicar=false`);
+  if (module.titulo_destacado && !module.nombre.includes(module.titulo_destacado)) {
+    addIssue(`${module.slug}: titulo_destacado no forma parte del nombre canónico`);
+  }
 
   const modulePath = join(root, 'curso', module.slug);
   const indexPath = join(modulePath, 'index.html');

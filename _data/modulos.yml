@@ -94,6 +94,7 @@
   orden: 5
   slug: "modulo-05"
   nombre: "Introducción a Circuitos eléctricos en automoción"
+  titulo_destacado: "Circuitos eléctricos"
   descripcion: "Circuitos serie, paralelo y mixtos; análisis y cálculo aplicado a instalaciones del vehículo."
   disponible: true
   publicar: true
