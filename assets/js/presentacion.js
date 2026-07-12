@@ -85,6 +85,17 @@
         topTitle.textContent = title || fallback;
     }
 
+    function updateSequentialControls(slideIndex, total) {
+        const previousButton = document.querySelector('[data-slide-previous]');
+        const nextButton = document.querySelector('[data-slide-next]');
+        const currentPart = typeof CURRENT_PART === 'undefined' ? 1 : CURRENT_PART;
+        const partFiles = typeof PART_FILES === 'undefined' ? {} : PART_FILES;
+        const hasPrevious = slideIndex > 0 || Boolean(partFiles[currentPart - 1]);
+        const hasNext = slideIndex < total - 1 || Boolean(partFiles[currentPart + 1]);
+        if (previousButton) previousButton.disabled = !hasPrevious;
+        if (nextButton) nextButton.disabled = !hasNext;
+    }
+
     function focusSlide(slide) {
         const heading = slide.querySelector('h1, h2');
         const target = heading || slide;
@@ -111,6 +122,7 @@
         updateNavigation(nextSlide);
         updateProgress(nextSlide, total);
         updateTitle(nextSlide);
+        updateSequentialControls(nextSlide, total);
 
         if (window.innerWidth < 900) setSidebarOpen(false);
         if (settings.scroll) {
@@ -190,6 +202,31 @@
         if (target) window.location.href = target + '#slide-' + localSlideIndex;
     }
 
+    function goToPreviousSlide() {
+        const current = getCurrentSlide();
+        if (current > 0) {
+            goToSlide(current - 1);
+            return;
+        }
+        const currentPart = typeof CURRENT_PART === 'undefined' ? 1 : CURRENT_PART;
+        const targetPart = currentPart - 1;
+        const target = typeof PART_FILES === 'undefined' ? null : PART_FILES[targetPart];
+        const lastSlides = typeof PART_LAST_SLIDES === 'undefined' ? {} : PART_LAST_SLIDES;
+        if (target) window.location.href = target + '#slide-' + (lastSlides[targetPart] ?? 0);
+    }
+
+    function goToNextSlide() {
+        const current = getCurrentSlide();
+        const total = getTotalSlides();
+        if (current < total - 1) {
+            goToSlide(current + 1);
+            return;
+        }
+        const currentPart = typeof CURRENT_PART === 'undefined' ? 1 : CURRENT_PART;
+        const target = typeof PART_FILES === 'undefined' ? null : PART_FILES[currentPart + 1];
+        if (target) window.location.href = target + '#slide-0';
+    }
+
     function isInteractiveTarget(target) {
         return target instanceof Element && Boolean(target.closest('button, a, input, select, textarea, [contenteditable="true"], [role="button"]'));
     }
@@ -223,6 +260,15 @@
         }
         if (target.closest('[data-sidebar-close]')) {
             setSidebarOpen(false, { restoreFocus: true });
+            return;
+        }
+
+        if (target.closest('[data-slide-previous]')) {
+            goToPreviousSlide();
+            return;
+        }
+        if (target.closest('[data-slide-next]')) {
+            goToNextSlide();
             return;
         }
 
@@ -294,7 +340,8 @@
 
         const match = window.location.hash.match(/^#slide-(\d+)$/);
         const requestedSlide = match ? Number.parseInt(match[1], 10) : getCurrentSlide();
-        goToSlide(requestedSlide, { moveFocus: false, scroll: false });
+        const initialSlide = requestedSlide >= 0 && requestedSlide < total ? requestedSlide : 0;
+        goToSlide(initialSlide, { moveFocus: false, scroll: false });
         updateProgress(getCurrentSlide(), total);
     });
 

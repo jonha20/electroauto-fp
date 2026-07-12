@@ -63,6 +63,7 @@ function validateQuizRelationships(localPath, content) {
   'curso/modulo-03/presentacion.html',
   'curso/modulo-04/quizz.html',
   'curso/modulo-05/presentacion.html',
+  'curso/modulo-07/presentacion.html',
 ].forEach(validatePage);
 
 const nav = read('_includes/nav.html');
@@ -129,6 +130,18 @@ requirePattern(moduleTwoPartTwoPath, moduleTwoPartTwo, /<a\b[^>]*href=["']presen
 requirePattern(moduleTwoPartTwoPath, moduleTwoPartTwo, /<a\b[^>]*href=["']presentacion\.html#slide-21["'][^>]*>[\s\S]*?Anterior[\s\S]*?<\/a>/i, 'falta transición accesible desde la primera diapositiva');
 if (/\$\d+/.test(moduleTwoPartTwo)) issues.push(`${moduleTwoPartTwoPath}: conserva marcadores de sustitución`);
 
+const moduleSevenPartOnePath = 'curso/modulo-07/presentacion.html';
+const moduleSevenPartOne = read(moduleSevenPartOnePath);
+if (/\son[a-z]+\s*=/i.test(moduleSevenPartOne)) issues.push(`${moduleSevenPartOnePath}: conserva manejadores de eventos inline`);
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /class=["']menu-btn["'][^>]*aria-controls=["']sidebar["'][^>]*aria-expanded=["']false["']/i, 'el menú lateral no declara controles y estado');
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /<nav\b[^>]*id=["']sidebar["'][^>]*aria-hidden=["']true["'][^>]*\binert\b/i, 'el menú lateral cerrado permanece en el orden de tabulación');
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /role=["']progressbar["'][^>]*aria-valuemin=["']1["'][^>]*aria-valuemax=["']17["']/i, 'el progreso no tiene semántica accesible');
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /data-slide-previous/i, 'falta control anterior declarativo');
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /data-slide-next/i, 'falta control siguiente declarativo');
+if (/_origGoToSlide|function\s+bottom(?:Prev|Next)/.test(moduleSevenPartOne)) issues.push(`${moduleSevenPartOnePath}: conserva navegación inferior duplicada`);
+if (/<button\b[^>]*class=["'][^"']*\bindex-item\b[^"']*["'][^>]*>\s*<div/i.test(moduleSevenPartOne)) issues.push(`${moduleSevenPartOnePath}: el índice usa contenido no válido dentro de button`);
+requirePattern(moduleSevenPartOnePath, moduleSevenPartOne, /const\s+PART_LAST_SLIDES\s*=/i, 'faltan límites declarados para navegar entre partes');
+
 const documentPresentationPath = 'curso/modulo-05/presentacion.html';
 const documentPresentation = read(documentPresentationPath);
 if (/\son[a-z]+\s*=/i.test(documentPresentation)) issues.push(`${documentPresentationPath}: conserva manejadores de eventos inline`);
@@ -141,4 +154,4 @@ if (issues.length > 0) {
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (9 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (10 páginas y navegación compartida)');

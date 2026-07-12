@@ -6,29 +6,31 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Primera parte de la presentación del módulo 07 sobre el motor y el circuito de arranque del automóvil.">
 <title>Módulo 07 · El Motor de Arranque</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/presentacion.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar a la diapositiva</a>
 {% include presentacion-nav.html current="modulo-07" %}
 {% include presentacion-bg.html %}
 
 <header class="top-bar">
 <div class="left">
-<button class="menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+<button class="menu-btn" type="button" data-sidebar-toggle aria-label="Abrir menú de diapositivas" aria-controls="sidebar" aria-expanded="false">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
 </button>
-<h1 id="top-title">Módulo 07: Sistema de Arranque · Motor de Arranque</h1>
+<p id="top-title">Módulo 07: Sistema de Arranque · Motor de Arranque</p>
 </div>
 <div class="right">
 <span class="progress-text" id="progress-text">1 / 17</span>
-<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 5.9%"></div></div>
+<div class="progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="17" aria-valuenow="1"><div class="progress-fill" id="progress-fill" style="width: 5.9%"></div></div>
 </div>
 </header>
 
-<nav class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Diapositivas del módulo 07" aria-hidden="true" inert>
 <div class="sidebar-header">
 <h2>🔧 Módulo 07</h2>
 <p>Sistema de arranque</p>
@@ -36,71 +38,71 @@
 <div class="nav-section"><div class="nav-section-title">— Presentación 1 · Motor de Arranque —</div></div>
 <div class="nav-section">
 <div class="nav-section-title">Navegación</div>
-<div class="nav-item active" onclick="navItemClick(1,0)" data-part="1" data-slide="0"><span class="num">🏠</span><span>Portada</span></div>
-<div class="nav-item" onclick="navItemClick(1,1)" data-part="1" data-slide="1"><span class="num">1</span><span>Índice</span></div>
-<div class="nav-item" onclick="navItemClick(1,2)" data-part="1" data-slide="2"><span class="num">2</span><span>Objetivos</span></div>
+<button class="nav-item active" type="button" data-part="1" data-slide="0"><span class="num">🏠</span><span>Portada</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="1"><span class="num">1</span><span>Índice</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="2"><span class="num">2</span><span>Objetivos</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Contenidos</div>
-<div class="nav-item" onclick="navItemClick(1,3)" data-part="1" data-slide="3"><span class="num">3</span><span>1. Función del circuito de arranque</span></div>
-<div class="nav-item" onclick="navItemClick(1,4)" data-part="1" data-slide="4"><span class="num">4</span><span>2. El bombín de encendido</span></div>
-<div class="nav-item" onclick="navItemClick(1,5)" data-part="1" data-slide="5"><span class="num">5</span><span>3. Partes del motor de arranque</span></div>
-<div class="nav-item" onclick="navItemClick(1,6)" data-part="1" data-slide="6"><span class="num">6</span><span>4. El contactor / relé</span></div>
-<div class="nav-item" onclick="navItemClick(1,7)" data-part="1" data-slide="7"><span class="num">7</span><span>5. Funcionamiento del contactor</span></div>
-<div class="nav-item" onclick="navItemClick(1,8)" data-part="1" data-slide="8"><span class="num">8</span><span>6. El conjunto piñón</span></div>
-<div class="nav-item" onclick="navItemClick(1,9)" data-part="1" data-slide="9"><span class="num">9</span><span>7. Rueda libre</span></div>
-<div class="nav-item" onclick="navItemClick(1,10)" data-part="1" data-slide="10"><span class="num">10</span><span>8. El motor eléctrico (CC)</span></div>
-<div class="nav-item" onclick="navItemClick(1,11)" data-part="1" data-slide="11"><span class="num">11</span><span>9. Rotor y estator</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="3"><span class="num">3</span><span>1. Función del circuito de arranque</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="4"><span class="num">4</span><span>2. El bombín de encendido</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="5"><span class="num">5</span><span>3. Partes del motor de arranque</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="6"><span class="num">6</span><span>4. El contactor / relé</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="7"><span class="num">7</span><span>5. Funcionamiento del contactor</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="8"><span class="num">8</span><span>6. El conjunto piñón</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="9"><span class="num">9</span><span>7. Rueda libre</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="10"><span class="num">10</span><span>8. El motor eléctrico (CC)</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="11"><span class="num">11</span><span>9. Rotor y estator</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Tipos y sistemas</div>
-<div class="nav-item" onclick="navItemClick(1,12)" data-part="1" data-slide="12"><span class="num">12</span><span>10. Tipos de motores de arranque</span></div>
-<div class="nav-item" onclick="navItemClick(1,13)" data-part="1" data-slide="13"><span class="num">13</span><span>11. Motor con reductora</span></div>
-<div class="nav-item" onclick="navItemClick(1,14)" data-part="1" data-slide="14"><span class="num">14</span><span>12. Motor Bendix (inercia)</span></div>
-<div class="nav-item" onclick="navItemClick(1,15)" data-part="1" data-slide="15"><span class="num">15</span><span>13. Sistema START-STOP</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="12"><span class="num">12</span><span>10. Tipos de motores de arranque</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="13"><span class="num">13</span><span>11. Motor con reductora</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="14"><span class="num">14</span><span>12. Motor Bendix (inercia)</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="15"><span class="num">15</span><span>13. Sistema START-STOP</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Cierre</div>
-<div class="nav-item" onclick="navItemClick(1,16)" data-part="1" data-slide="16"><span class="num">16</span><span>Resumen</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="16"><span class="num">16</span><span>Resumen</span></button>
 </div>
 <div class="nav-section"><div class="nav-section-title">— Presentación 2 · Comprobaciones —</div></div>
 <div class="nav-section">
 <div class="nav-section-title">Navegación</div>
-<div class="nav-item" onclick="navItemClick(2,0)" data-part="2" data-slide="0"><span class="num">🏠</span><span>Portada</span></div>
-<div class="nav-item" onclick="navItemClick(2,1)" data-part="2" data-slide="1"><span class="num">1</span><span>Índice</span></div>
-<div class="nav-item" onclick="navItemClick(2,2)" data-part="2" data-slide="2"><span class="num">2</span><span>Objetivos</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="0"><span class="num">🏠</span><span>Portada</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="1"><span class="num">1</span><span>Índice</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="2"><span class="num">2</span><span>Objetivos</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Desmontaje</div>
-<div class="nav-item" onclick="navItemClick(2,3)" data-part="2" data-slide="3"><span class="num">3</span><span>1. Secuencia de desmontaje</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="3"><span class="num">3</span><span>1. Secuencia de desmontaje</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Análisis de componentes</div>
-<div class="nav-item" onclick="navItemClick(2,4)" data-part="2" data-slide="4"><span class="num">4</span><span>2. Tapa portaescobillas</span></div>
-<div class="nav-item" onclick="navItemClick(2,5)" data-part="2" data-slide="5"><span class="num">5</span><span>3. Escobillas: medición y aislamiento</span></div>
-<div class="nav-item" onclick="navItemClick(2,6)" data-part="2" data-slide="6"><span class="num">6</span><span>4. Estator (bobinas inductoras)</span></div>
-<div class="nav-item" onclick="navItemClick(2,7)" data-part="2" data-slide="7"><span class="num">7</span><span>5. Rotor / Inducido: colector</span></div>
-<div class="nav-item" onclick="navItemClick(2,8)" data-part="2" data-slide="8"><span class="num">8</span><span>6. Rotor / Inducido: bobinas + roncador</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="4"><span class="num">4</span><span>2. Tapa portaescobillas</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="5"><span class="num">5</span><span>3. Escobillas: medición y aislamiento</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="6"><span class="num">6</span><span>4. Estator (bobinas inductoras)</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="7"><span class="num">7</span><span>5. Rotor / Inducido: colector</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="8"><span class="num">8</span><span>6. Rotor / Inducido: bobinas + roncador</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Comprobación del relé</div>
-<div class="nav-item" onclick="navItemClick(2,9)" data-part="2" data-slide="9"><span class="num">9</span><span>7. Verificación contactos del relé</span></div>
-<div class="nav-item" onclick="navItemClick(2,10)" data-part="2" data-slide="10"><span class="num">10</span><span>8. Medición consumo bobinas del relé</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="9"><span class="num">9</span><span>7. Verificación contactos del relé</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="10"><span class="num">10</span><span>8. Medición consumo bobinas del relé</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Comprobaciones en vehículo</div>
-<div class="nav-item" onclick="navItemClick(2,11)" data-part="2" data-slide="11"><span class="num">11</span><span>9. Batería: comprobación</span></div>
-<div class="nav-item" onclick="navItemClick(2,12)" data-part="2" data-slide="12"><span class="num">12</span><span>10. Masas: batería y motor arranque</span></div>
-<div class="nav-item" onclick="navItemClick(2,13)" data-part="2" data-slide="13"><span class="num">13</span><span>11. Bombín de encendido</span></div>
-<div class="nav-item" onclick="navItemClick(2,14)" data-part="2" data-slide="14"><span class="num">14</span><span>12. Tensión en terminales 30 y 50</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="11"><span class="num">11</span><span>9. Batería: comprobación</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="12"><span class="num">12</span><span>10. Masas: batería y motor arranque</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="13"><span class="num">13</span><span>11. Bombín de encendido</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="14"><span class="num">14</span><span>12. Tensión en terminales 30 y 50</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Cierre</div>
-<div class="nav-item" onclick="navItemClick(2,15)" data-part="2" data-slide="15"><span class="num">15</span><span>Resumen y tabla de comprobaciones</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="15"><span class="num">15</span><span>Resumen y tabla de comprobaciones</span></button>
 </div>
 </nav>
 
-<main class="main-content has-bottombar" id="main-content">
+<main class="main-content has-bottombar" id="main-content" tabindex="-1">
 <div class="slide active" id="slide-0">
 <div class="slide-card">
 <div class="eyebrow">FP Electromecánica de Maquinaria y Vehículo Industrial</div>
@@ -188,38 +190,38 @@
 <h2 class="slide-h">Índice de contenidos</h2>
 <div class="sub">Motor de arranque · Circuito de arranque</div>
 <div class="index-grid">
-<div class="index-item" onclick="goToSlide(3)">
-<div class="index-num">1</div>
-<div class="index-text"><strong>Función del circuito de arranque</strong><span>Elementos que lo componen · Misión del sistema</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(4)">
-<div class="index-num">2</div>
-<div class="index-text"><strong>El bombín de encendido</strong><span>Función de interruptor · Tipos de conexión</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(5)">
-<div class="index-num">3</div>
-<div class="index-text"><strong>Partes del motor de arranque</strong><span>Motor eléctrico · Piñón · Contactor</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(6)">
-<div class="index-num">4</div>
-<div class="index-text"><strong>El contactor / relé</strong><span>Componentes · Bobinas de retención y activación</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(8)">
-<div class="index-num">5</div>
-<div class="index-text"><strong>El conjunto piñón</strong><span>Piñón · Rueda libre · Muelle coaxial</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(10)">
-<div class="index-num">6</div>
-<div class="index-text"><strong>El motor eléctrico de CC</strong><span>Principio · Rotor · Estator · Escobillas</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(12)">
-<div class="index-num">7</div>
-<div class="index-text"><strong>Tipos de motores de arranque</strong><span>Contactor+horquilla · Con reductora · Bendix</span></div>
-</div>
-<div class="index-item" onclick="goToSlide(15)">
-<div class="index-num">8</div>
-<div class="index-text"><strong>Sistema START-STOP</strong><span>Funcionamiento · Condiciones · Ventajas</span></div>
-</div>
+<button class="index-item" type="button" data-slide-target="3">
+<span class="index-num">1</span>
+<span class="index-text"><strong>Función del circuito de arranque</strong><span>Elementos que lo componen · Misión del sistema</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="4">
+<span class="index-num">2</span>
+<span class="index-text"><strong>El bombín de encendido</strong><span>Función de interruptor · Tipos de conexión</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="5">
+<span class="index-num">3</span>
+<span class="index-text"><strong>Partes del motor de arranque</strong><span>Motor eléctrico · Piñón · Contactor</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="6">
+<span class="index-num">4</span>
+<span class="index-text"><strong>El contactor / relé</strong><span>Componentes · Bobinas de retención y activación</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="8">
+<span class="index-num">5</span>
+<span class="index-text"><strong>El conjunto piñón</strong><span>Piñón · Rueda libre · Muelle coaxial</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="10">
+<span class="index-num">6</span>
+<span class="index-text"><strong>El motor eléctrico de CC</strong><span>Principio · Rotor · Estator · Escobillas</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="12">
+<span class="index-num">7</span>
+<span class="index-text"><strong>Tipos de motores de arranque</strong><span>Contactor+horquilla · Con reductora · Bendix</span></span>
+</button>
+<button class="index-item" type="button" data-slide-target="15">
+<span class="index-num">8</span>
+<span class="index-text"><strong>Sistema START-STOP</strong><span>Funcionamiento · Condiciones · Ventajas</span></span>
+</button>
 </div>
 </div>
 </div>
@@ -1124,8 +1126,8 @@
 </main>
 
 <div id="bottombar">
-<button class="nav-btn" id="prevBtn" onclick="bottomPrev()">← Anterior</button>
-<button class="nav-btn primary" id="nextBtn" onclick="bottomNext()">Siguiente →</button>
+<button class="nav-btn" type="button" id="prevBtn" data-slide-previous>← Anterior</button>
+<button class="nav-btn primary" type="button" id="nextBtn" data-slide-next>Siguiente →</button>
 </div>
 
 
@@ -1136,30 +1138,9 @@
     const slideTitles = ["Portada", "Índice", "Objetivos", "1. Función del circuito de arranque", "2. El bombín de encendido", "3. Partes del motor de arranque", "4. El contactor / relé", "5. Funcionamiento del contactor", "6. El conjunto piñón", "7. Rueda libre", "8. El motor eléctrico (CC)", "9. Rotor y estator", "10. Tipos de motores de arranque", "11. Motor con reductora", "12. Motor Bendix (inercia)", "13. Sistema START-STOP", "Resumen"];
     const CURRENT_PART = 1;
     const PART_FILES = { 1: "presentacion.html", 2: "presentacion-2.html" };
+    const PART_LAST_SLIDES = { 1: 16, 2: 15 };
 </script>
 <script src="../../assets/js/presentacion.js"></script>
-
-<script>
-    function updateBottomBar() {
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        prevBtn.disabled = (currentSlide === 0 && true);
-        nextBtn.disabled = (currentSlide === totalSlides - 1 && false);
-    }
-    function bottomPrev() {
-        if (currentSlide > 0) { goToSlide(currentSlide - 1); }
-        else { window.location.href = 'presentacion-2.html#slide-last'; }
-        updateBottomBar();
-    }
-    function bottomNext() {
-        if (currentSlide < totalSlides - 1) { goToSlide(currentSlide + 1); }
-        else { window.location.href = 'presentacion-2.html'; }
-        updateBottomBar();
-    }
-    const _origGoToSlide = goToSlide;
-    goToSlide = function(n) { _origGoToSlide(n); updateBottomBar(); };
-    document.addEventListener('DOMContentLoaded', updateBottomBar);
-</script>
 
 </body>
 </html>
