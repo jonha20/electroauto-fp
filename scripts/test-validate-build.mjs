@@ -75,10 +75,14 @@ runCase('legado publicado', (siteRoot) => {
   write(siteRoot, 'legacy/simuladores-alumbrado/simulador-alumbrado-3.html', 'No publicable');
 }, 1, 'archivo excluido publicado: legacy');
 
+runCase('front matter sin procesar', (siteRoot) => {
+  write(siteRoot, 'curso/modulo-01/index.html', '---\nlayout: modulo\nmodulo: modulo-01\n---\n<section></section>');
+}, 1, 'front matter visible');
+
 if (failures.length > 0) {
   console.error(`Pruebas validate-build: ${failures.length} fallo(s)`);
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exit(1);
 }
 
-console.log('Pruebas validate-build: OK (8 casos)');
+console.log('Pruebas validate-build: OK (9 casos)');
