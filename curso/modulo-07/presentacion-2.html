@@ -315,6 +315,7 @@
 <li><strong>Casquillo de bronce</strong> que guía y soporta el extremo del eje del rotor</li>
 </ul>
 <p style="font-size:.87rem;font-weight:600;color:#aab;margin:14px 0 8px;">Comprobaciones a realizar:</p>
+<div class="table-wrapper">
 <table class="data-table">
 <tr><th>Elemento</th><th>Verificación</th><th>Criterio</th></tr>
 <tr><td>Casquillo bronce</td><td>Lubricación + desgaste + excentricidad</td><td>Sin juego excesivo; bien engrasado</td></tr>
@@ -322,6 +323,7 @@
 <tr><td>Deslizamiento</td><td>Mover escobilla en portaescobillas</td><td>Desliza libremente, sin agarrotamiento</td></tr>
 <tr><td>Presión muelle</td><td>Dinamómetro</td><td>Valor según fabricante (N)</td></tr>
 </table>
+</div>
 </div>
 <div class="diagram">
 <svg height="320" viewbox="0 0 300 320" width="300">
@@ -751,6 +753,7 @@
 <div class="two-col">
 <div>
 <div class="info-box info-box success">Se mide la <strong>resistencia y consumo</strong> de los arrollamientos del relé para verificar que no hay cortocircuitos ni circuitos abiertos en las bobinas. Se usan batería y amperímetro o directamente el ohmímetro.</div>
+<div class="table-wrapper">
 <table class="data-table">
 <tr><th>Medición</th><th>Conexión</th><th>Herramienta</th><th>Resultado esperado</th></tr>
 <tr>
@@ -790,6 +793,7 @@
 <td>I_total = I_B + I_C</td>
 </tr>
 </table>
+</div>
 <div class="alert" style="margin-top:14px;">
 <strong>Criterio de fallo:</strong> si la resistencia medida es <strong>0 Ω</strong> → cortocircuito total entre espiras. Si la resistencia es <strong>∞</strong> → bobina cortada (circuito abierto). En ambos casos, sustituir el contactor.
             </div>
@@ -1047,11 +1051,13 @@
 <div class="two-col">
 <div>
 <div class="info-box info-box success">Para que el motor de arranque funcione, deben llegar <strong>dos tensiones distintas</strong> al contactor: la de potencia (terminal 30 desde batería) y la de mando (terminal 50 desde bombín).</div>
+<div class="table-wrapper">
 <table class="data-table" style="margin-bottom:16px;">
 <tr><th>Terminal</th><th>Origen</th><th>Cuándo debe haber tensión</th><th>Valor esperado</th></tr>
 <tr><td>30 (B+)</td><td>Batería (borne +)</td><td>Siempre (con llave en cualquier posición)</td><td>≈ 12 V</td></tr>
 <tr><td>50</td><td>Bombín (pos. START)</td><td>Solo con llave en posición III / START</td><td>≈ 12 V</td></tr>
 </table>
+</div>
 <div class="steps">
 <div class="step"><div class="step-n">1</div><div class="step-t"><strong>Comprobar terminal 30:</strong> <span class="badge badge-volt">Voltímetro</span> entre terminal 30 del contactor y masa. <span class="chip-ok">12 V permanente</span> → cable de potencia OK.<br/><span class="chip-nok">0 V</span> → fusible fundido o cable cortado.</div></div>
 <div class="step"><div class="step-n">2</div><div class="step-t"><strong>Comprobar terminal 50:</strong> <span class="badge badge-volt">Voltímetro</span> entre terminal 50 y masa. Girar llave a START. <span class="chip-ok">12 V</span> → señal de mando llega.<br/><span class="chip-nok">0 V</span> → fallo en bombín o cableado.</div></div>
@@ -1116,6 +1122,7 @@
 <div class="eyebrow">Cierre del tema</div>
 <h2 class="slide-h">Resumen y Tabla de Comprobaciones</h2>
 <div class="sub">Guía rápida de referencia para diagnóstico del circuito de arranque</div>
+<div class="table-wrapper">
 <table class="data-table" style="font-size:.78rem;">
 <tr>
 <th>Componente</th>
@@ -1216,6 +1223,7 @@
 <td class="td-nok">0 V → bombín / cableado</td>
 </tr>
 </table>
+</div>
 </div>
 </div>
 </main>
