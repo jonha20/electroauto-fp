@@ -53,6 +53,14 @@ function validateQuizRelationships(localPath, content) {
   }
 }
 
+function validateTableWrappers(localPath, content) {
+  const tableCount = (content.match(/<table\b[^>]*class=["'][^"']*\b(?:data-table|color-table)\b/gi) ?? []).length;
+  const wrappedCount = (content.match(/<div\b[^>]*class=["'][^"']*\btable-wrapper\b[^"']*["'][^>]*>\s*<table\b/gi) ?? []).length;
+  if (tableCount > 0 && wrappedCount !== tableCount) {
+    issues.push(`${localPath}: ${tableCount - wrappedCount} tabla(s) sin envoltorio desplazable (table-wrapper), riesgo de desbordamiento horizontal`);
+  }
+}
+
 [
   'index.html',
   'curso/index.html',
@@ -67,6 +75,15 @@ function validateQuizRelationships(localPath, content) {
   'curso/modulo-07/presentacion.html',
   'curso/modulo-07/presentacion-2.html',
 ].forEach(validatePage);
+
+[
+  'curso/modulo-01/presentacion.html',
+  'curso/modulo-02/presentacion.html',
+  'curso/modulo-02/presentacion-2.html',
+  'curso/modulo-03/presentacion.html',
+  'curso/modulo-07/presentacion.html',
+  'curso/modulo-07/presentacion-2.html',
+].forEach((localPath) => validateTableWrappers(localPath, read(localPath)));
 
 const nav = read('_includes/nav.html');
 requirePattern('_includes/nav.html', nav, /<button\b[^>]*aria-controls=["']navLinks["'][^>]*aria-expanded=["']false["']/i, 'el menú no declara controles y estado');
@@ -163,6 +180,9 @@ if (/\$\d+/.test(moduleSevenPartTwo)) issues.push(`${moduleSevenPartTwoPath}: co
 const presentationCssPath = 'assets/css/presentacion.css';
 const presentationCss = read(presentationCssPath);
 requirePattern(presentationCssPath, presentationCss, /\.diagram\s+svg\s*\{[^}]*max-width:\s*100%/i, 'los diagramas SVG no se adaptan al ancho móvil');
+requirePattern(presentationCssPath, presentationCss, /\*\s*\{[^}]*min-width:\s*0/i, 'los hijos de grid\/flex no pueden encogerse por debajo de su contenido en móvil');
+requirePattern(presentationCssPath, presentationCss, /\.table-wrapper\s*\{[^}]*overflow-x:\s*auto/i, 'falta el envoltorio desplazable para tablas anchas en móvil');
+requirePattern(presentationCssPath, presentationCss, /\.block-title\s*\{[^}]*overflow-wrap:\s*anywhere/i, 'los títulos de bloque largos pueden desbordar en móvil');
 
 const sharedPresentationScriptPath = 'assets/js/presentacion.js';
 const sharedPresentationScript = read(sharedPresentationScriptPath);
