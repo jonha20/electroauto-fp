@@ -30,7 +30,14 @@ templates/   borradores excluidos de publicación
 
 Se recomienda Codex App para la asistencia, VS Code para revisión manual y Git para el historial. No hace falta ejecutar `npm install`: las validaciones solo requieren una versión actual de Node.js y usan módulos estándar.
 
-Las páginas HTML autónomas pueden abrirse directamente en el navegador. Las páginas con Liquid deben revisarse sobre el resultado generado por GitHub Pages; abrir la fuente directamente no procesa includes, layouts ni `relative_url`.
+Las páginas HTML autónomas (sin `layout:` en el front matter) pueden abrirse directamente en el navegador.
+
+> ⚠️ **No uses Live Server, `http-server`, `python -m http.server`, ni ningún servidor estático, ni abras el archivo directamente desde disco, para páginas con front matter o Liquid** (`_layouts/`, `_includes/`, `{% %}`/`{{ }}`, cualquier archivo con `---` al inicio como `curso/modulo-*/index.html`). Ninguno de estos métodos ejecuta Jekyll: el front matter y las etiquetas Liquid se sirven tal cual, sin layout, sin navegación y sin CSS. Ese síntoma (front matter visible, página en blanco sin estilos) es señal de que estás previsualizando la fuente, no el sitio generado — no indica un fallo del proyecto.
+>
+> Para probar estas páginas de verdad:
+> 1. Genera `_site` con el procedimiento oficial (build aislado de GitHub Pages, ver «Validaciones» más abajo) y sirve esa carpeta, o
+> 2. Revisa la versión publicada en [jonha20.github.io/electroauto-fp](https://jonha20.github.io/electroauto-fp/), o
+> 3. Revisa el artefacto `_site` subido por el workflow «Validación» en la pestaña Actions de GitHub del commit correspondiente.
 
 Por decisión del propietario no se instala Ruby, Bundler ni Jekyll localmente. El repositorio no contiene `Gemfile` ni código Ruby. El build de CI usa la acción oficial y aislada de GitHub Pages, sin convertir Ruby en parte del stack del proyecto.
 
