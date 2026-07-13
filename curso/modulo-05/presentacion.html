@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación documental del módulo 05 sobre circuitos eléctricos, esquemas, conexiones y componentes del automóvil.">
     <title>Tema 5 - Introducción a Circuitos Eléctricos en Vehículos</title>
     <style>
         :root {
@@ -34,7 +35,23 @@
             color: var(--color-text);
             line-height: 1.7;
             font-size: 16px;
+            overflow-x: hidden;
         }
+
+        .skip-link {
+            position: fixed;
+            top: 0.5rem;
+            left: 0.5rem;
+            z-index: 200;
+            padding: 0.65rem 0.9rem;
+            background: #fff;
+            color: var(--color-primary);
+            font-weight: 700;
+            transform: translateY(-160%);
+        }
+
+        .skip-link:focus { transform: translateY(0); }
+        :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 
         /* Header */
         .main-header {
@@ -432,6 +449,11 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: 0.01ms !important; }
+        }
+
         /* Smooth scroll */
         html {
             scroll-behavior: smooth;
@@ -446,6 +468,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
     <!-- Header -->
     <header class="main-header">
@@ -457,8 +480,8 @@
     <!-- Navigation -->
     <nav class="nav-container">
         <div class="nav-inner">
-            <button class="nav-toggle" onclick="document.querySelector('.nav-menu').classList.toggle('active')">☰</button>
-            <ul class="nav-menu">
+            <button class="nav-toggle" type="button" aria-label="Abrir índice de la presentación" aria-controls="presentation-menu" aria-expanded="false">☰</button>
+            <ul class="nav-menu" id="presentation-menu">
                 <li><a href="#sec1">5.1 Fundamentos</a></li>
                 <li><a href="#sec2">5.2 Masa</a></li>
                 <li><a href="#sec3">5.3 Esquemas</a></li>
@@ -472,7 +495,7 @@
         </div>
     </nav>
 
-    <main class="container">
+    <main class="container" id="contenido-principal" tabindex="-1">
 
         <!-- SECCIÓN 5.1 -->
         <section class="section-card" id="sec1">
@@ -1145,26 +1168,57 @@
     </footer>
 
     <script>
-        // Highlight active section in navigation
+    (function () {
+        const menuToggle = document.querySelector('.nav-toggle');
+        const menu = document.querySelector('.nav-menu');
         const sections = document.querySelectorAll('.section-card');
         const navLinks = document.querySelectorAll('.nav-menu a');
 
+        function setMenuOpen(isOpen, restoreFocus = false) {
+            if (!menuToggle || !menu) return;
+            menu.classList.toggle('active', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar índice de la presentación' : 'Abrir índice de la presentación');
+            if (restoreFocus) menuToggle.focus();
+        }
+
+        menuToggle?.addEventListener('click', () => {
+            setMenuOpen(!menu.classList.contains('active'));
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                const target = document.querySelector(link.getAttribute('href'));
+                setMenuOpen(false);
+                if (!target) return;
+                target.setAttribute('tabindex', '-1');
+                window.requestAnimationFrame(() => target.focus({ preventScroll: true }));
+            });
+        });
+
         window.addEventListener('scroll', () => {
             let current = '';
-            sections.forEach(section => {
+            sections.forEach((section) => {
                 const sectionTop = section.offsetTop;
-                if (scrollY >= sectionTop - 200) {
+                if (window.scrollY >= sectionTop - 200) {
                     current = section.getAttribute('id');
                 }
             });
 
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
+            navLinks.forEach((link) => {
+                const isActive = link.getAttribute('href') === '#' + current;
+                link.classList.toggle('active', isActive);
+                if (isActive) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
             });
+        }, { passive: true });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menu?.classList.contains('active')) {
+                setMenuOpen(false, true);
+            }
         });
+    }());
     </script>
 
 </body>

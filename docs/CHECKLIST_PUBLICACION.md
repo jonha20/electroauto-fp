@@ -24,6 +24,8 @@
 - [ ] Probar portada, curso, módulos publicados, presentaciones y quiz.
 - [ ] Revisar a 360 px, 768 px y 1440 px.
 - [ ] Navegar solo con teclado, incluido Escape en los menús.
+- [ ] Comprobar anterior/siguiente y los saltos entre partes de presentaciones divididas.
+- [ ] Probar respuesta correcta e incorrecta, resumen, reinicio y foco de cada cuestionario.
 - [ ] Comprobar foco visible y mensajes que no dependan solo del color.
 - [ ] Revisar consola del navegador sin errores.
 - [ ] Confirmar que los títulos y recursos coinciden con `_data/modulos.yml`.

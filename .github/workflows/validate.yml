@@ -52,7 +52,7 @@ jobs:
         run: node scripts/validate-build.mjs _site
 
       - name: Conservar sitio para revisión
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
           retention-days: 1

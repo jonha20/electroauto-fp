@@ -51,6 +51,7 @@ expectedPages.forEach((localPath) => {
 listFiles(siteRoot).filter((filePath) => extname(filePath) === '.html').forEach((filePath) => {
   const content = readFileSync(filePath, 'utf8');
   if (/{[{%][\s\S]*?[}%]}/.test(content)) issues.push(`${relative(siteRoot, filePath)}: Liquid sin procesar`);
+  if (/^---\r?\n/.test(content)) issues.push(`${relative(siteRoot, filePath)}: front matter visible (Jekyll no lo procesó)`);
   for (const match of content.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
     const value = match[1].trim();
     if (/^javascript:/i.test(value)) {

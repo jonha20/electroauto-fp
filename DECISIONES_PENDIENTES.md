@@ -39,5 +39,6 @@ Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScri
 - `templates/quizz.html`: incompleto, contiene solo `e`.
 - `prompts/index.md` y `prompts/quizz.md`: vacíos.
 - `templates/modulo.html` y `templates/presentacion.html`: plantillas con marcadores, no páginas finales.
+- `_layouts/presentacion.html`: layout Jekyll completo (333 líneas) con JavaScript inline heredado (`onclick`, sin ARIA ni gestión de foco). Ninguna página del repositorio declara `layout: presentacion` en su front matter; no participa en el build activo. Su único include propio, `_includes/sidebar-slides.html`, queda huérfano por la misma razón (nadie más lo usa). Sustituido de facto por el patrón vigente (`presentacion-nav.html` + `presentacion-bg.html` + `assets/js/presentacion.js`) usado en M01, M02, M03 y M07.
 
-Estado conservador: no se borra ningún archivo en fases 0–3. Todos los borradores se excluyen del sitio generado.
+Estado conservador vigente: duplicados y borradores se conservan excluidos del sitio hasta una decisión expresa y una verificación de que no contienen contenido exclusivo.

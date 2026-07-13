@@ -6,111 +6,113 @@
 <meta charset="UTF-8">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Primera parte de la presentación del módulo 02 sobre generación de electricidad y electromagnetismo aplicado al automóvil.">
 <title>Módulo 02 · Generación de Electricidad (Parte 1)</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/presentacion.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar a la diapositiva</a>
 {% include presentacion-nav.html current="modulo-02" %}
 {% include presentacion-bg.html %}
 
 <header class="top-bar">
 <div class="left">
-<button class="menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+<button class="menu-btn" type="button" data-sidebar-toggle aria-label="Abrir menú de diapositivas" aria-controls="sidebar" aria-expanded="false">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
 </button>
-<h1 id="top-title">Módulo 02: Generación de Electricidad — Parte 1</h1>
+<p id="top-title">Módulo 02: Generación de Electricidad — Parte 1</p>
 </div>
 <div class="right">
 <span class="progress-text" id="progress-text">1 / 22</span>
-<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 4.5%"></div></div>
+<div class="progress-bar" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="1" aria-valuemax="22" aria-valuenow="1"><div class="progress-fill" id="progress-fill" style="width: 4.5%"></div></div>
 </div>
 </header>
 
-<nav class="sidebar" id="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Diapositivas del módulo 02" aria-hidden="true" inert>
 <div class="sidebar-header">
 <h2>📗 Módulo 02</h2>
 <p>Generación de electricidad en el automóvil</p>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Navegación</div>
-<div class="nav-item" onclick="navItemClick(1,0)" data-part="1" data-slide="0"><span class="num">🏠</span><span>Inicio</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="0"><span class="num">🏠</span><span>Inicio</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque I — Formas de Generación</div>
-<div class="nav-item" onclick="navItemClick(1,1)" data-part="1" data-slide="1"><span class="num">2</span><span>Generación termoeléctrica</span></div>
-<div class="nav-item" onclick="navItemClick(1,2)" data-part="1" data-slide="2"><span class="num">3</span><span>Generación piezoeléctrica</span></div>
-<div class="nav-item" onclick="navItemClick(1,3)" data-part="1" data-slide="3"><span class="num">4</span><span>Generación fotoeléctrica</span></div>
-<div class="nav-item" onclick="navItemClick(1,4)" data-part="1" data-slide="4"><span class="num">5</span><span>Generación electroquímica</span></div>
-<div class="nav-item" onclick="navItemClick(1,5)" data-part="1" data-slide="5"><span class="num">6</span><span>Generación electromagnética</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="1"><span class="num">2</span><span>Generación termoeléctrica</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="2"><span class="num">3</span><span>Generación piezoeléctrica</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="3"><span class="num">4</span><span>Generación fotoeléctrica</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="4"><span class="num">5</span><span>Generación electroquímica</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="5"><span class="num">6</span><span>Generación electromagnética</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque II — Magnetismo</div>
-<div class="nav-item" onclick="navItemClick(1,6)" data-part="1" data-slide="6"><span class="num">7</span><span>Conceptos básicos de magnetismo</span></div>
-<div class="nav-item" onclick="navItemClick(1,7)" data-part="1" data-slide="7"><span class="num">8</span><span>Campo magnético</span></div>
-<div class="nav-item" onclick="navItemClick(1,8)" data-part="1" data-slide="8"><span class="num">9</span><span>Clasificación de materiales</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="6"><span class="num">7</span><span>Conceptos básicos de magnetismo</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="7"><span class="num">8</span><span>Campo magnético</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="8"><span class="num">9</span><span>Clasificación de materiales</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque III — Electromagnetismo</div>
-<div class="nav-item" onclick="navItemClick(1,9)" data-part="1" data-slide="9"><span class="num">10</span><span>Inducción magnética</span></div>
-<div class="nav-item" onclick="navItemClick(1,10)" data-part="1" data-slide="10"><span class="num">11</span><span>Campo magnético por corriente</span></div>
-<div class="nav-item" onclick="navItemClick(1,11)" data-part="1" data-slide="11"><span class="num">12</span><span>Experimento de Oersted</span></div>
-<div class="nav-item" onclick="navItemClick(1,12)" data-part="1" data-slide="12"><span class="num">13</span><span>Espira</span></div>
-<div class="nav-item" onclick="navItemClick(1,13)" data-part="1" data-slide="13"><span class="num">14</span><span>Solenoide</span></div>
-<div class="nav-item" onclick="navItemClick(1,14)" data-part="1" data-slide="14"><span class="num">15</span><span>Electroimán</span></div>
-<div class="nav-item" onclick="navItemClick(1,15)" data-part="1" data-slide="15"><span class="num">16</span><span>Bobinas</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="9"><span class="num">10</span><span>Inducción magnética</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="10"><span class="num">11</span><span>Campo magnético por corriente</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="11"><span class="num">12</span><span>Experimento de Oersted</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="12"><span class="num">13</span><span>Espira</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="13"><span class="num">14</span><span>Solenoide</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="14"><span class="num">15</span><span>Electroimán</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="15"><span class="num">16</span><span>Bobinas</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque IV — Inducción Electromagnética</div>
-<div class="nav-item" onclick="navItemClick(1,16)" data-part="1" data-slide="16"><span class="num">17</span><span>Principio de inducción</span></div>
-<div class="nav-item" onclick="navItemClick(1,17)" data-part="1" data-slide="17"><span class="num">18</span><span>Condiciones para generar electricidad</span></div>
-<div class="nav-item" onclick="navItemClick(1,18)" data-part="1" data-slide="18"><span class="num">19</span><span>Sentido de la corriente inducida</span></div>
-<div class="nav-item" onclick="navItemClick(1,19)" data-part="1" data-slide="19"><span class="num">20</span><span>Fuerza electromotriz (f.e.m.)</span></div>
-<div class="nav-item" onclick="navItemClick(1,20)" data-part="1" data-slide="20"><span class="num">21</span><span>Corriente alterna</span></div>
-<div class="nav-item" onclick="navItemClick(1,21)" data-part="1" data-slide="21"><span class="num">22</span><span>Parámetros de señal alterna</span></div>
+<button class="nav-item" type="button" data-part="1" data-slide="16"><span class="num">17</span><span>Principio de inducción</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="17"><span class="num">18</span><span>Condiciones para generar electricidad</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="18"><span class="num">19</span><span>Sentido de la corriente inducida</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="19"><span class="num">20</span><span>Fuerza electromotriz (f.e.m.)</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="20"><span class="num">21</span><span>Corriente alterna</span></button>
+<button class="nav-item" type="button" data-part="1" data-slide="21"><span class="num">22</span><span>Parámetros de señal alterna</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque V — Máquinas Generadoras</div>
-<div class="nav-item" onclick="navItemClick(2,1)" data-part="2" data-slide="1"><span class="num">23</span><span>Dinamo</span></div>
-<div class="nav-item" onclick="navItemClick(2,2)" data-part="2" data-slide="2"><span class="num">24</span><span>Alternador</span></div>
-<div class="nav-item" onclick="navItemClick(2,3)" data-part="2" data-slide="3"><span class="num">25</span><span>Rectificación de corriente</span></div>
-<div class="nav-item" onclick="navItemClick(2,4)" data-part="2" data-slide="4"><span class="num">26</span><span>Ley de Faraday</span></div>
-<div class="nav-item" onclick="navItemClick(2,5)" data-part="2" data-slide="5"><span class="num">27</span><span>Corriente continua ideal</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="1"><span class="num">23</span><span>Dinamo</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="2"><span class="num">24</span><span>Alternador</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="3"><span class="num">25</span><span>Rectificación de corriente</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="4"><span class="num">26</span><span>Ley de Faraday</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="5"><span class="num">27</span><span>Corriente continua ideal</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque VI — Aplicaciones</div>
-<div class="nav-item" onclick="navItemClick(2,6)" data-part="2" data-slide="6"><span class="num">28</span><span>Relé electromagnético</span></div>
-<div class="nav-item" onclick="navItemClick(2,7)" data-part="2" data-slide="7"><span class="num">29</span><span>Válvula solenoide</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="6"><span class="num">28</span><span>Relé electromagnético</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="7"><span class="num">29</span><span>Válvula solenoide</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque VII — Sensores Inductivos</div>
-<div class="nav-item" onclick="navItemClick(2,8)" data-part="2" data-slide="8"><span class="num">30</span><span>Generador de impulsos inductivo</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="8"><span class="num">30</span><span>Generador de impulsos inductivo</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque VIII — Sensores de Efecto Hall</div>
-<div class="nav-item" onclick="navItemClick(2,9)" data-part="2" data-slide="9"><span class="num">31</span><span>Efecto Hall</span></div>
-<div class="nav-item" onclick="navItemClick(2,10)" data-part="2" data-slide="10"><span class="num">32</span><span>Funcionamiento del sensor Hall</span></div>
-<div class="nav-item" onclick="navItemClick(2,11)" data-part="2" data-slide="11"><span class="num">33</span><span>Materiales detectables</span></div>
-<div class="nav-item" onclick="navItemClick(2,12)" data-part="2" data-slide="12"><span class="num">34</span><span>Materiales no detectables</span></div>
-<div class="nav-item" onclick="navItemClick(2,13)" data-part="2" data-slide="13"><span class="num">35</span><span>Aplicaciones del sensor Hall</span></div>
-<div class="nav-item" onclick="navItemClick(2,14)" data-part="2" data-slide="14"><span class="num">36</span><span>Comparación inductivo vs Hall</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="9"><span class="num">31</span><span>Efecto Hall</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="10"><span class="num">32</span><span>Funcionamiento del sensor Hall</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="11"><span class="num">33</span><span>Materiales detectables</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="12"><span class="num">34</span><span>Materiales no detectables</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="13"><span class="num">35</span><span>Aplicaciones del sensor Hall</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="14"><span class="num">36</span><span>Comparación inductivo vs Hall</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque IX — Transformadores</div>
-<div class="nav-item" onclick="navItemClick(2,15)" data-part="2" data-slide="15"><span class="num">37</span><span>Transformador</span></div>
-<div class="nav-item" onclick="navItemClick(2,16)" data-part="2" data-slide="16"><span class="num">38</span><span>Relación de transformación</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="15"><span class="num">37</span><span>Transformador</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="16"><span class="num">38</span><span>Relación de transformación</span></button>
 </div>
 <div class="nav-section">
 <div class="nav-section-title">Bloque X — Integración</div>
-<div class="nav-item" onclick="navItemClick(2,17)" data-part="2" data-slide="17"><span class="num">39</span><span>Relación magnetismo-electricidad</span></div>
-<div class="nav-item" onclick="navItemClick(2,18)" data-part="2" data-slide="18"><span class="num">40</span><span>Aplicaciones en el automóvil</span></div>
-<div class="nav-item" onclick="navItemClick(2,19)" data-part="2" data-slide="19"><span class="num">41</span><span>Diagnóstico de averías</span></div>
-<div class="nav-item" onclick="navItemClick(2,20)" data-part="2" data-slide="20"><span class="num">42</span><span>Resumen final</span></div>
-<div class="nav-item" onclick="navItemClick(2,21)" data-part="2" data-slide="21"><span class="num">43</span><span>Actividades de consolidación</span></div>
+<button class="nav-item" type="button" data-part="2" data-slide="17"><span class="num">39</span><span>Relación magnetismo-electricidad</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="18"><span class="num">40</span><span>Aplicaciones en el automóvil</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="19"><span class="num">41</span><span>Diagnóstico de averías</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="20"><span class="num">42</span><span>Resumen final</span></button>
+<button class="nav-item" type="button" data-part="2" data-slide="21"><span class="num">43</span><span>Actividades de consolidación</span></button>
 </div>
 </nav>
 
-<main class="main-content" id="main-content">
+<main class="main-content" id="main-content" tabindex="-1">
 <div class="slide active" id="slide-0">
 <div class="hero-slide">
 <div class="hero-badge"><span>⚡</span> Módulo 02</div>
@@ -121,7 +123,7 @@
 <div class="stat"><div class="stat-value">43</div><div class="stat-label">Temas</div></div>
 <div class="stat"><div class="stat-value">5</div><div class="stat-label">Métodos de generación</div></div>
 </div>
-<button class="hero-btn" onclick="goToSlide(1)">Comenzar aprendizaje<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="hero-btn" type="button" data-slide-target="1">Comenzar aprendizaje<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-1">
@@ -186,8 +188,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(0)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(2)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="0"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="2">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-2">
@@ -235,8 +237,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(1)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(3)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="1"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="3">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-3">
@@ -287,8 +289,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(2)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(4)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="2"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="4">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-4">
@@ -342,8 +344,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(3)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(5)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="3"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="5">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-5">
@@ -384,8 +386,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(4)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(6)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="4"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="6">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-6">
@@ -431,8 +433,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(5)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(7)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="5"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="7">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-7">
@@ -492,8 +494,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(6)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(8)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="6"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="8">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-8">
@@ -505,6 +507,7 @@
 <div class="detail-content">
 <h2>Tipos de materiales según su comportamiento magnético</h2>
 <p class="subtitle">La respuesta de un material al campo magnético depende de la estructura atómica y de sus electrones desapareados</p>
+<div class="table-wrapper">
 <table class="data-table">
 <thead><tr><th>Tipo</th><th>Comportamiento</th><th>Ejemplos</th><th>Aplicación en automoción</th></tr></thead>
 <tbody>
@@ -528,14 +531,15 @@
 </tr>
 </tbody>
 </table>
+</div>
 <div class="info-box warning" style="margin-top:24px;">
 <h5>⚠️ Importancia en diagnóstico</h5>
 <p>Los sensores de efecto Hall detectan materiales ferromagnéticos (dientes de engranaje, imanes). Los sensores inductivos detectan cualquier material conductor que corte líneas de fuerza. Saber qué material estamos detectando es clave para elegir el sensor adecuado.</p>
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(7)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(9)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="7"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="9">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-9">
@@ -582,8 +586,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(8)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(10)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="8"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="10">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-10">
@@ -621,8 +625,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(9)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(11)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="9"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="11">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-11">
@@ -679,8 +683,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(10)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(12)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="10"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="12">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-12">
@@ -718,8 +722,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(11)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(13)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="11"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="13">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-13">
@@ -761,8 +765,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(12)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(14)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="12"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="14">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-14">
@@ -800,8 +804,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(13)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(15)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="13"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="15">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-15">
@@ -850,8 +854,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(14)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(16)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="14"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="16">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-16">
@@ -893,8 +897,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(15)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(17)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="15"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="17">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-17">
@@ -928,8 +932,8 @@
 <p>La inducción solo ocurre cuando hay <strong>movimiento relativo</strong> entre conductor y campo. Si ambos están quietos, no hay cambio de flujo y no se genera corriente. Esto explica por qué el alternador necesita que el motor esté en marcha: el rotor debe girar para cortar las líneas de fuerza del estator.</p>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(16)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(18)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="16"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="18">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-18">
@@ -974,8 +978,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(17)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(19)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="17"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="19">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-19">
@@ -1017,8 +1021,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(18)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(20)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="18"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="20">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-20">
@@ -1086,8 +1090,8 @@
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(19)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="goToSlide(21)">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="19"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<button class="nav-btn primary" type="button" data-slide-target="21">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
 </div>
 </div>
 <div class="slide" id="slide-21">
@@ -1099,6 +1103,7 @@
 <div class="detail-content">
 <h2>Magnitudes de la corriente alterna</h2>
 <p class="subtitle">Conceptos fundamentales para entender el alternador y cualquier generador de CA</p>
+<div class="table-wrapper">
 <table class="data-table">
 <thead><tr><th>Parámetro</th><th>Símbolo</th><th>Unidad</th><th>Definición</th><th>Ejemplo alternador coche</th></tr></thead>
 <tbody>
@@ -1132,14 +1137,15 @@
 </tr>
 </tbody>
 </table>
+</div>
 <div class="formula-box" style="margin-top:24px;">
 <div class="formula">f = 1 / T      Vef = Vmax / √2      Vmax = Vef × √2</div>
 <div class="desc">Relaciones fundamentales entre los parámetros de una señal alterna senoidal</div>
 </div>
 </div>
 <div class="nav-buttons">
-<button class="nav-btn" onclick="goToSlide(20)"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
-<button class="nav-btn primary" onclick="window.location.href='presentacion-2.html#slide-0'">Siguiente<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+<button class="nav-btn" type="button" data-slide-target="20"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="15 18 9 12 15 6"></polyline></svg>Anterior</button>
+<a class="nav-btn primary" href="presentacion-2.html#slide-0">Siguiente<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
 </div>
 </div>
 </main>

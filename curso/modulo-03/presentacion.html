@@ -66,7 +66,7 @@
 </div>
 </nav>
 
-<main class="main-content" id="main-content">
+<main class="main-content" id="main-content" tabindex="-1">
 
 <div class="slide active" id="slide-0">
 <div class="hero-slide">
@@ -113,6 +113,7 @@
 <div>
 <div class="detail-content" style="margin-bottom:16px">
 <h4 style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px">Tabla orientativa — 12V</h4>
+<div class="table-wrapper">
 <table class="data-table">
 <thead><tr><th>Sección (mm²)</th><th>Intensidad máx.</th><th>Uso típico</th></tr></thead>
 <tbody>
@@ -124,6 +125,7 @@
 <tr><td>16,0+</td><td>100+ A</td><td>Cable de batería</td></tr>
 </tbody>
 </table>
+</div>
 </div>
 <div class="info-box warning">
 <h5>⚠️ Regla de oro del diagnóstico</h5>
@@ -263,6 +265,7 @@
 </div>
 <div class="detail-content">
 <h2 style="font-size:1.1rem;margin-bottom:16px">Fusibles de lámina · Colores y calibres</h2>
+<div class="table-wrapper">
 <table class="color-table">
 <thead><tr><th>Color</th><th>Intensidad</th><th>Uso frecuente</th></tr></thead>
 <tbody>
@@ -277,6 +280,7 @@
 <tr><td><span class="color-dot" style="background:#cc44cc"></span>Violeta</td><td>50 A</td><td>Arranque, carga</td></tr>
 </tbody>
 </table>
+</div>
 </div>
 </div>
 <div class="nav-buttons">
@@ -683,6 +687,8 @@
 </div>
 <p class="quiz-feedback" id="quiz-feedback-5" role="status" aria-live="polite" aria-atomic="true"></p>
 </div>
+<p data-quiz-summary role="status" aria-live="polite" aria-atomic="true">Respondidas: 0 de 5. Aciertos: 0.</p>
+<button class="nav-btn" type="button" data-quiz-reset>Reiniciar cuestionario</button>
 </div>
 <div class="nav-buttons">
 <button class="nav-btn" type="button" data-slide-target="10">← Anterior</button>
