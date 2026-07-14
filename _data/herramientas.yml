@@ -8,5 +8,5 @@
 - id: "diagnostico_conversacional"
   nombre: "Diagnóstico conversacional"
   descripcion: "Simulador formativo de diagnóstico de averías eléctricas del automóvil mediante un GPT conversacional."
-  url: ""
-  disponible: false
+  url: "https://chatgpt.com/g/g-685176a61f748191b6906cba449fdd92-diagnosis-amh"
+  disponible: true

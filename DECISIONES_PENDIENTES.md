@@ -42,11 +42,3 @@ Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScri
 - `_layouts/presentacion.html`: layout Jekyll completo (333 líneas) con JavaScript inline heredado (`onclick`, sin ARIA ni gestión de foco). Ninguna página del repositorio declara `layout: presentacion` en su front matter; no participa en el build activo. Su único include propio, `_includes/sidebar-slides.html`, queda huérfano por la misma razón (nadie más lo usa). Sustituido de facto por el patrón vigente (`presentacion-nav.html` + `presentacion-bg.html` + `assets/js/presentacion.js`) usado en M01, M02, M03 y M07.
 
 Estado conservador vigente: duplicados y borradores se conservan excluidos del sitio hasta una decisión expresa y una verificación de que no contienen contenido exclusivo.
-
-## URL del GPT de diagnóstico conversacional
-
-`_data/herramientas.yml` define la entrada `diagnostico_conversacional` con `url: ""` y `disponible: false` porque la URL pública del GPT no estaba documentada en ningún archivo del repositorio en el momento de crear la página `/diagnostico-conversacional/`.
-
-Estado conservador aplicado: el botón externo se publica desactivado (`<button disabled>` nativo, sin `#` ni enlace roto) hasta que se configure una URL real.
-
-Decisión requerida: obtener la URL pública `https://` del GPT publicado, añadirla a `_data/herramientas.yml` y cambiar `disponible` a `true` siguiendo las instrucciones del `README.md`.
