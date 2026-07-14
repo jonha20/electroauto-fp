@@ -24,6 +24,7 @@ function createFixture() {
   write(siteRoot, '404.html', '<a href="/electroauto-fp/">Inicio</a>');
   write(siteRoot, 'curso/index.html', '<a href="/electroauto-fp/">Inicio</a>');
   write(siteRoot, 'diagnostico-conversacional/index.html', '<a href="/electroauto-fp/">Inicio</a>');
+  write(siteRoot, 'simuladores/alumbrado/index.html', '<a href="/electroauto-fp/">Inicio</a>');
   modules.filter((module) => module.publicar && module.ruta_publica).forEach((module) => {
     write(siteRoot, `curso/${module.slug}/index.html`, '<a href="/electroauto-fp/curso/">Curso</a>');
   });
