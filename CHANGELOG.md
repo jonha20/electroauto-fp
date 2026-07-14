@@ -17,6 +17,8 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Instrucciones maestras de Codex versionadas en `AGENTS.md`.
 - Inventario clasificado de cuestionarios, presentaciones, duplicados, borradores y bloqueos curriculares.
 - Contratos de accesibilidad ampliados de 5 a 12 páginas para relaciones pregunta-feedback, respuesta única, resumen, reinicio, navegación entre partes, conversor binario y reflow de diagramas.
+- Página pública `/diagnostico-conversacional/` con explicación del simulador formativo, modos, niveles, cursos y advertencia educativa, con acceso desde la portada y el índice del curso.
+- Configuración centralizada del GPT externo de diagnóstico en `_data/herramientas.yml`, con botón externo accesible (`target="_blank"`, `rel="noopener noreferrer"`) y estado desactivado nativo cuando no hay URL configurada.
 
 ### Corregido
 

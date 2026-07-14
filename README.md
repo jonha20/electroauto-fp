@@ -82,6 +82,21 @@ No se deben inventar nombres, orden curricular ni disponibilidad. Las contradicc
 - Las copias antiguas no se borran hasta demostrar que no contienen contenido exclusivo.
 - Los simuladores de alumbrado heredados se conservan en `legacy/simuladores-alumbrado/`, fuera del build y sin enlaces públicos.
 
+## Diagnóstico conversacional (GPT externo)
+
+`/diagnostico-conversacional/` es una página pública que explica un simulador formativo de diagnóstico eléctrico y electrónico del automóvil, ejecutado como un GPT externo de ChatGPT. No usa la API de OpenAI, no se incrusta en la web (sin `iframe`) y no añade backend, claves ni almacenamiento de conversaciones: únicamente enlaza a ChatGPT en una pestaña nueva.
+
+La disponibilidad y la URL del GPT se gestionan desde una única fuente: `_data/herramientas.yml`.
+
+Para activar el enlace externo cuando el GPT esté publicado:
+
+1. Edita `_data/herramientas.yml`.
+2. Sustituye `url: ""` por la URL pública del GPT (debe empezar por `https://`).
+3. Cambia `disponible: false` a `disponible: true`.
+4. Ejecuta `node scripts/validate-source.mjs` y confirma que no hay errores de coherencia entre `disponible` y `url`.
+
+Mientras `disponible` sea `false`, la página muestra el botón como "Enlace pendiente de configuración" (un `<button disabled>` nativo, sin enlace roto y sin `#`). No inventes ni publiques una URL de marcador de posición.
+
 ## Publicación
 
 El sitio público está disponible en [jonha20.github.io/electroauto-fp](https://jonha20.github.io/electroauto-fp/) bajo la base URL `/electroauto-fp`. La configuración está en `_config.yml`. Antes de desplegar una nueva versión debe completarse `docs/CHECKLIST_PUBLICACION.md`, revisar el resultado generado y obtener autorización expresa para merge y publicación.
