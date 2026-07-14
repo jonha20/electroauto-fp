@@ -271,6 +271,84 @@ function validatePublicationConfig(excludePaths) {
     });
 }
 
+function validateDiagnosticoConversacional() {
+  const dataPath = join(root, '_data', 'herramientas.yml');
+  if (!existsSync(dataPath)) {
+    addIssue('Falta _data/herramientas.yml');
+    return;
+  }
+
+  let tools = [];
+  try {
+    tools = loadFlatSequence(dataPath);
+  } catch (error) {
+    addIssue(`_data/herramientas.yml: ${error.message}`);
+    return;
+  }
+
+  const tool = tools.find((entry) => entry.id === 'diagnostico_conversacional');
+  if (!tool) {
+    addIssue('_data/herramientas.yml: falta entrada diagnostico_conversacional');
+    return;
+  }
+
+  ['nombre', 'url', 'disponible'].forEach((field) => {
+    if (!Object.hasOwn(tool, field)) addIssue(`_data/herramientas.yml: falta campo ${field}`);
+  });
+
+  if (tool.disponible) {
+    if (typeof tool.url !== 'string' || !/^https:\/\//.test(tool.url)) {
+      addIssue('_data/herramientas.yml: disponible=true requiere una url https:// válida');
+    }
+  } else if (tool.url) {
+    addIssue('_data/herramientas.yml: disponible=false requiere url vacía (sin URL inventada)');
+  }
+  if (tool.url === '#') addIssue('_data/herramientas.yml: url no puede ser "#"');
+
+  const pagePath = join(root, 'diagnostico-conversacional', 'index.html');
+  if (!existsSync(pagePath)) {
+    addIssue('Falta diagnostico-conversacional/index.html');
+    return;
+  }
+  const content = readFileSync(pagePath, 'utf8');
+
+  if (/<iframe\b/i.test(content)) addIssue('diagnostico-conversacional/index.html: contiene iframe');
+  if (/api\.openai\.com|OPENAI_API_KEY|sk-[A-Za-z0-9]{20,}/i.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: referencia a API o credencial de OpenAI');
+  }
+  if (!/aviso-educativo/.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: falta el aviso educativo');
+  }
+  if (!/target=["']_blank["']/.test(content) || !/rel=["']noopener noreferrer["']/.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: falta target="_blank" y rel="noopener noreferrer" en el enlace externo');
+  }
+  if (/href=["']#["']/.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: contiene un enlace roto "#"');
+  }
+  if (!/href=["']\{\{\s*herramienta\.url\s*\}\}["']/.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: el botón externo no referencia herramienta.url desde la configuración centralizada');
+  }
+  if (!/\bdisabled\b/.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: falta el estado desactivado del botón cuando no hay URL configurada');
+  }
+  if (/^---\r?\n[\s\S]*?^layout:\s*modulo\s*$/m.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: no debe usar el layout de módulo curricular');
+  }
+  if (/MÓDULO\s+\d+/i.test(content)) {
+    addIssue('diagnostico-conversacional/index.html: no debe presentarse con numeración de módulo curricular');
+  }
+
+  const homepage = readFileSync(join(root, 'index.html'), 'utf8');
+  if (!/href=["']diagnostico-conversacional\//.test(homepage)) {
+    addIssue('index.html: falta acceso al Diagnóstico conversacional');
+  }
+
+  const courseIndex = readFileSync(join(root, 'curso', 'index.html'), 'utf8');
+  if (!/href=["']\.\.\/diagnostico-conversacional\//.test(courseIndex)) {
+    addIssue('curso/index.html: falta acceso al Diagnóstico conversacional');
+  }
+}
+
 function validateLegacySimulators() {
   requiredLegacySimulators.forEach((expectedHash, localPath) => {
     const filePath = join(root, ...localPath.split('/'));
@@ -351,6 +429,7 @@ validateLandingPages(modules);
 validateLinks(excludePaths);
 validatePublicationConfig(excludePaths);
 validateLegacySimulators();
+validateDiagnosticoConversacional();
 
 if (issues.length > 0) {
   console.error(`Validación fuente: ${issues.length} fallo(s)`);

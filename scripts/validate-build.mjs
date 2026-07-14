@@ -40,6 +40,7 @@ const expectedPages = [
   'index.html',
   '404.html',
   join('curso', 'index.html'),
+  join('diagnostico-conversacional', 'index.html'),
   ...modules
     .filter((module) => module.publicar && module.ruta_publica)
     .map((module) => join('curso', module.slug, 'index.html')),

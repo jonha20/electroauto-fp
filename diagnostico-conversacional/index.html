@@ -1,0 +1,160 @@
+---
+title: "Diagnóstico conversacional"
+description: "Simulador formativo de diagnóstico de averías eléctricas y electrónicas del automóvil mediante un GPT conversacional, para alumnado de 1.º y 2.º de FP de Automoción."
+permalink: /diagnostico-conversacional/
+---
+{% assign herramienta = site.data.herramientas | where: "id", "diagnostico_conversacional" | first %}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'es' }}">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{ page.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title | escape }} · {{ site.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/curso.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/herramientas.css' | relative_url }}">
+</head>
+<body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+{% include nav.html %}
+
+<header class="page-header">
+<nav class="breadcrumb" aria-label="Migas de pan">
+<a href="{{ '/' | relative_url }}">Inicio</a><span aria-hidden="true">›</span>
+<span aria-current="page">Diagnóstico conversacional</span>
+</nav>
+<div class="header-badge">
+<span class="badge-num">HERRAMIENTA FORMATIVA</span>
+<span class="badge-estado">{% if herramienta.disponible %}✓ Disponible{% else %}Próximamente{% endif %}</span>
+</div>
+<h1>Diagnóstico <em>conversacional</em></h1>
+<p>Simulador formativo de diagnóstico de averías eléctricas y electrónicas del automóvil. Orientado a alumnado de 1.º y 2.º de FP de Automoción: tú diriges el diagnóstico, decides qué comprobar y hasta dónde llegar.</p>
+<div class="header-meta">
+<div class="meta-item">🧭 <strong>Tú diriges el diagnóstico</strong></div>
+<div class="meta-item">💬 <strong>Conversacional, por chat</strong></div>
+<div class="meta-item">📱 <strong>Funciona en cualquier dispositivo</strong></div>
+</div>
+</header>
+
+<main class="tool-content" id="contenido-principal" tabindex="-1">
+
+<section class="section-block reveal">
+<div class="block-label">Funcionamiento</div>
+<h2 class="block-title">¿Cómo funciona?</h2>
+<p class="block-body">El diagnóstico conversacional es un simulador de texto: no sustituye a un taller real, pero entrena el razonamiento de diagnóstico paso a paso.</p>
+<ol class="contenidos-lista">
+<li><span class="ico" aria-hidden="true">1</span><span class="tema">Seleccionas curso, nivel y modo antes de empezar.</span></li>
+<li><span class="ico" aria-hidden="true">2</span><span class="tema">El simulador genera una avería aleatoria del vehículo.</span></li>
+<li><span class="ico" aria-hidden="true">3</span><span class="tema">Propones preguntas, inspecciones y mediciones.</span></li>
+<li><span class="ico" aria-hidden="true">4</span><span class="tema">El agente devuelve solo el resultado de las pruebas bien planteadas.</span></li>
+<li><span class="ico" aria-hidden="true">5</span><span class="tema">Debes llegar a un diagnóstico final razonado.</span></li>
+<li><span class="ico" aria-hidden="true">6</span><span class="tema">Al terminar recibes una evaluación técnica del proceso.</span></li>
+</ol>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Modos</div>
+<h2 class="block-title">Elige cómo practicar</h2>
+<div class="conceptos-grid">
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">🎓</span><h3>Entrenamiento</h3><p>Corrige procedimientos incorrectos y permite aprender durante el propio caso.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">📝</span><h3>Examen</h3><p>No ofrece correcciones durante el proceso; evalúa únicamente al finalizar.</p></div>
+</div>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Niveles</div>
+<h2 class="block-title">Elige tu nivel</h2>
+<div class="conceptos-grid">
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">●</span><h3>Nivel medio</h3><p>Exige indicar qué se comprueba, con qué herramienta y en qué estado del circuito.</p></div>
+<div class="concepto"><span class="concepto-sym" aria-hidden="true">●●</span><h3>Nivel avanzado</h3><p>Exige conexiones exactas, función, escala y puntos de medición. No da pistas.</p></div>
+</div>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Cursos</div>
+<h2 class="block-title">Contenido por curso</h2>
+<h3 class="block-subtitle">1.º de FP</h3>
+<ul class="contenidos-lista">
+<li><span class="ico" aria-hidden="true">🔋</span><span class="tema">Batería</span></li>
+<li><span class="ico" aria-hidden="true">🔑</span><span class="tema">Arranque</span></li>
+<li><span class="ico" aria-hidden="true">⚡</span><span class="tema">Carga</span></li>
+<li><span class="ico" aria-hidden="true">💡</span><span class="tema">Alumbrado</span></li>
+<li><span class="ico" aria-hidden="true">🧯</span><span class="tema">Fusibles</span></li>
+<li><span class="ico" aria-hidden="true">🔌</span><span class="tema">Relés</span></li>
+<li><span class="ico" aria-hidden="true">⏚</span><span class="tema">Masas</span></li>
+<li><span class="ico" aria-hidden="true">🧵</span><span class="tema">Cableado</span></li>
+<li><span class="ico" aria-hidden="true">📟</span><span class="tema">Uso del multímetro</span></li>
+</ul>
+<h3 class="block-subtitle block-subtitle--spaced">2.º de FP</h3>
+<ul class="contenidos-lista">
+<li><span class="ico" aria-hidden="true">📡</span><span class="tema">Sensores</span></li>
+<li><span class="ico" aria-hidden="true">⚙️</span><span class="tema">Actuadores</span></li>
+<li><span class="ico" aria-hidden="true">🚨</span><span class="tema">Códigos DTC</span></li>
+<li><span class="ico" aria-hidden="true">📊</span><span class="tema">Datos en vivo</span></li>
+<li><span class="ico" aria-hidden="true">🖥️</span><span class="tema">Osciloscopio</span></li>
+<li><span class="ico" aria-hidden="true">🔋</span><span class="tema">Consumos parásitos</span></li>
+<li><span class="ico" aria-hidden="true">🔌</span><span class="tema">Carga inteligente</span></li>
+<li><span class="ico" aria-hidden="true">🛜</span><span class="tema">Redes CAN</span></li>
+<li><span class="ico" aria-hidden="true">🔀</span><span class="tema">Averías intermitentes</span></li>
+</ul>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Advertencia</div>
+<h2 class="block-title">Advertencia educativa</h2>
+<aside class="aviso-educativo">
+<h3>Antes de continuar, ten en cuenta</h3>
+<ul>
+<li>El simulador tiene finalidad exclusivamente formativa.</li>
+<li>No sustituye la documentación técnica oficial del vehículo.</li>
+<li>No debe utilizarse como única base para intervenir sobre un vehículo real.</li>
+<li>Las operaciones eléctricas deben realizarse siguiendo siempre las normas de seguridad del taller.</li>
+<li>No incluye sistemas de alta tensión, salvo que la actividad lo indique expresamente.</li>
+</ul>
+</aside>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Acceso</div>
+<h2 class="block-title">Requisitos de acceso</h2>
+<ul class="contenidos-lista">
+<li><span class="ico" aria-hidden="true">↗</span><span class="tema">Se abrirá ChatGPT en una nueva pestaña del navegador.</span></li>
+<li><span class="ico" aria-hidden="true">🔐</span><span class="tema">Puede ser necesario iniciar sesión con una cuenta de OpenAI.</span></li>
+<li><span class="ico" aria-hidden="true">⏳</span><span class="tema">El uso está sujeto a los límites disponibles en la cuenta del alumnado.</span></li>
+<li><span class="ico" aria-hidden="true">🌐</span><span class="tema">La actividad se desarrolla fuera de ElectroAuto FP.</span></li>
+</ul>
+</section>
+
+<section class="section-block reveal">
+<div class="block-label">Empezar</div>
+<h2 class="block-title">Acceder al simulador</h2>
+<div class="cta-final">
+{% if herramienta.disponible and herramienta.url contains "https://" %}
+<a class="btn-presentacion" href="{{ herramienta.url }}" target="_blank" rel="noopener noreferrer">
+<span class="icon" aria-hidden="true">↗</span>
+<span class="text">Abrir simulador de diagnóstico<small>Se abre en una pestaña nueva</small></span>
+</a>
+{% else %}
+<button type="button" class="btn-presentacion" disabled>
+<span class="icon" aria-hidden="true">⏳</span>
+<span class="text">Enlace pendiente de configuración<small>Todavía no se ha publicado el simulador</small></span>
+</button>
+<p class="cta-hint">Esta herramienta se activará en cuanto el equipo docente publique el enlace del GPT en <code>_data/herramientas.yml</code>.</p>
+{% endif %}
+</div>
+</section>
+
+</main>
+
+{% include footer.html %}
+<script src="{{ '/assets/js/curso.js' | relative_url }}"></script>
+</body>
+</html>

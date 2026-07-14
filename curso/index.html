@@ -257,6 +257,34 @@
     .leyenda-dot.v { background: var(--voltaje); }
     .leyenda-dot.g { background: var(--gris); opacity: 0.4; }
 
+    /* ── HERRAMIENTA FORMATIVA ── */
+    .herramienta-card {
+      margin-top: 2rem;
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-left: 3px solid var(--voltaje);
+      padding: 1.5rem 1.75rem;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .herramienta-card .tag { margin-bottom: 0.5rem; }
+    .herramienta-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .herramienta-card p {
+      font-size: 0.82rem; color: var(--gris);
+      line-height: 1.5; max-width: 480px;
+    }
+    .herramienta-card .btn-link {
+      color: var(--voltaje); text-decoration: none;
+      font-family: 'Rajdhani', sans-serif; font-weight: 700;
+      font-size: 0.9rem; white-space: nowrap;
+    }
+    .herramienta-card .btn-link:hover { text-decoration: underline; }
+
     /* ── FOOTER ── */
     footer {
       background: var(--antracita);
@@ -487,6 +515,16 @@
       <div class="leyenda-dot g"></div>
       En desarrollo — disponible próximamente
     </div>
+  </div>
+
+  <!-- HERRAMIENTA FORMATIVA -->
+  <div class="herramienta-card">
+    <div>
+      <span class="tag tag-disponible">Herramienta formativa</span>
+      <h3>Diagnóstico conversacional</h3>
+      <p>Simulador de diagnóstico de averías eléctricas mediante un GPT conversacional externo. Tú diriges el caso: preguntas, mediciones y diagnóstico final.</p>
+    </div>
+    <a href="../diagnostico-conversacional/" class="btn-link">Conocer el simulador →</a>
   </div>
 </div>
 

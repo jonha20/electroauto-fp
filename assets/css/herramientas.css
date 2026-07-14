@@ -1,0 +1,54 @@
+.tool-content {
+max-width: 900px;
+margin: 0 auto;
+padding: 3rem 2rem 5rem;
+}
+.block-subtitle {
+font-family: 'Rajdhani', sans-serif;
+font-size: 1rem; font-weight: 700;
+color: var(--voltaje); margin-top: 1rem;
+}
+.block-subtitle--spaced { margin-top: 2rem; }
+.aviso-educativo {
+background: var(--panel);
+border: 1px solid var(--borde);
+border-left: 3px solid var(--rojo);
+padding: 1.5rem;
+margin-top: 1rem;
+}
+.aviso-educativo h3 {
+font-family: 'Rajdhani', sans-serif;
+font-size: 1rem; font-weight: 700;
+color: var(--rojo); margin-bottom: 0.75rem;
+}
+.aviso-educativo ul {
+list-style: none;
+display: flex; flex-direction: column; gap: 0.6rem;
+}
+.aviso-educativo li {
+font-size: 0.88rem; color: rgba(240,240,240,0.85); line-height: 1.6;
+padding-left: 1.25rem; position: relative;
+}
+.aviso-educativo li::before {
+content: '⚠'; position: absolute; left: 0; color: var(--rojo);
+}
+.cta-final {
+background: var(--antracita);
+border: 1px solid var(--borde);
+padding: 2rem;
+text-align: center;
+margin-top: 1rem;
+}
+.cta-final .btn-presentacion {
+max-width: 420px;
+margin: 0 auto;
+justify-content: center;
+}
+.cta-hint {
+margin-top: 0.85rem;
+font-size: 0.8rem;
+color: var(--gris);
+}
+@media (max-width: 768px) {
+.tool-content { padding: 2rem 1.25rem 4rem; }
+}

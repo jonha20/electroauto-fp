@@ -1,0 +1,12 @@
+# Catalogo centralizado de herramientas formativas externas de ElectroAuto FP.
+#
+# Para activar "Diagnostico conversacional" cuando el GPT este publicado:
+#   1. Sustituye el valor de "url" por el enlace publico del GPT (debe empezar por "https://").
+#   2. Cambia "disponible" a true.
+# Mientras "disponible" sea false no se genera ningun enlace externo activo:
+# la pagina muestra el boton como no disponible y "url" debe permanecer vacio ("").
+- id: "diagnostico_conversacional"
+  nombre: "Diagnóstico conversacional"
+  descripcion: "Simulador formativo de diagnóstico de averías eléctricas del automóvil mediante un GPT conversacional."
+  url: "https://chatgpt.com/g/g-685176a61f748191b6906cba449fdd92-diagnosis-amh"
+  disponible: true
