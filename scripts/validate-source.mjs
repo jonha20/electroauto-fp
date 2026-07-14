@@ -359,6 +359,22 @@ function validateLegacySimulators() {
     const actualHash = createHash('sha256').update(readFileSync(filePath)).digest('hex');
     if (actualHash !== expectedHash) addIssue(`${localPath}: contenido legado modificado`);
   });
+
+  const publishedPath = join(root, 'simuladores', 'alumbrado', 'index.html');
+  const expectedPublishedHash = requiredLegacySimulators.get('legacy/simuladores-alumbrado/simulador-alumbrado-3.html');
+  if (!existsSync(publishedPath)) {
+    addIssue('Falta la copia pública del simulador de alumbrado: simuladores/alumbrado/index.html');
+  } else {
+    const publishedHash = createHash('sha256').update(readFileSync(publishedPath)).digest('hex');
+    if (publishedHash !== expectedPublishedHash) {
+      addIssue('simuladores/alumbrado/index.html: difiere de la versión legada autorizada (simulador-alumbrado-3.html)');
+    }
+  }
+
+  const homepage = readFileSync(join(root, 'index.html'), 'utf8');
+  if (!/href=["']simuladores\/alumbrado\//.test(homepage)) {
+    addIssue('index.html: falta el enlace al simulador de alumbrado publicado');
+  }
 }
 
 function extractModuleCards(content, markerPattern) {
