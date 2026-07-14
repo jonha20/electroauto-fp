@@ -8,7 +8,7 @@ El proyecto se mantiene como sitio estático compatible con GitHub Pages. El run
 
 La base está en estabilización. `_data/modulos.yml` es la fuente canónica para decidir qué módulos y recursos se publican. Los recursos incompletos, duplicados o con contradicciones curriculares permanecen ocultos y se explican en `DECISIONES_PENDIENTES.md`.
 
-No se usan React, Vue, Angular, Vite, Tailwind, Bootstrap, API, base de datos ni CMS. Los dos simuladores React heredados están preservados pero excluidos del sitio.
+No se usan React, Vue, Angular, Vite, Tailwind, Bootstrap, API, base de datos ni CMS en el sitio. Excepción documentada: el simulador de alumbrado (`/simuladores/alumbrado/`) es un recurso legado ya construido con React embebido y autocontenido (sin llamadas externas), publicado por autorización expresa — ver `DECISIONES_PENDIENTES.md`. Su versión original sin comprimir permanece archivada y excluida en `legacy/simuladores-alumbrado/`.
 
 Las páginas públicas cargan las tipografías Rajdhani, Inter y JetBrains Mono desde Google Fonts. Esto realiza una petición a un servicio externo; el proyecto no incorpora analítica, cookies ni almacenamiento de seguimiento.
 
@@ -80,7 +80,7 @@ No se deben inventar nombres, orden curricular ni disponibilidad. Las contradicc
 - Un material extra o cuestionario solo se anuncia cuando su archivo existe y corresponde al módulo.
 - Un simulador debe funcionar con HTML, CSS y JavaScript nativo, tener una ruta pública estable y haber sido validado antes de marcar `simulador: true`.
 - Las copias antiguas no se borran hasta demostrar que no contienen contenido exclusivo.
-- Los simuladores de alumbrado heredados se conservan en `legacy/simuladores-alumbrado/`, fuera del build y sin enlaces públicos.
+- El simulador de alumbrado se publica en `/simuladores/alumbrado/` como excepción autorizada de legado (React embebido); su original sin comprimir se conserva en `legacy/simuladores-alumbrado/`, fuera del build y sin enlaces públicos.
 
 ## Diagnóstico conversacional (GPT externo)
 

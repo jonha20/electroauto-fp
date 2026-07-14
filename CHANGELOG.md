@@ -19,6 +19,7 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 - Contratos de accesibilidad ampliados de 5 a 12 páginas para relaciones pregunta-feedback, respuesta única, resumen, reinicio, navegación entre partes, conversor binario y reflow de diagramas.
 - Página pública `/diagnostico-conversacional/` con explicación del simulador formativo, modos, niveles, cursos y advertencia educativa, con acceso desde la portada y el índice del curso.
 - Configuración centralizada del GPT externo de diagnóstico en `_data/herramientas.yml`, con botón externo accesible (`target="_blank"`, `rel="noopener noreferrer"`) y estado desactivado nativo cuando no hay URL configurada.
+- Simulador eléctrico del vehículo (alumbrado y cierre centralizado) publicado en `/simuladores/alumbrado/`, enlazado desde la portada; excepción autorizada al stack JavaScript nativo (ver `DECISIONES_PENDIENTES.md`).
 
 ### Corregido
 
@@ -39,5 +40,4 @@ Los cambios relevantes del proyecto se documentan aquí. El historial detallado 
 ### Seguridad de publicación
 
 - Borradores, plantillas, duplicados y simuladores no validados quedan excluidos del sitio.
-- Los simuladores React heredados se conservan sin publicar hasta decidir su conversión a JavaScript nativo.
-- Las dos versiones del simulador de alumbrado se archivan en `legacy/simuladores-alumbrado/`, excluida íntegramente del build.
+- El simulador de alumbrado se publica como excepción autorizada de legado (React embebido y autocontenido, sin llamadas externas); su copia original (`simulador-alumbrado-3.original.html`) permanece archivada en `legacy/simuladores-alumbrado/`, excluida íntegramente del build.

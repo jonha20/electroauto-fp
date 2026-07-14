@@ -28,9 +28,11 @@ Decisión requerida: sustituirlo por material propio de Generación de electrici
 
 `legacy/simuladores-alumbrado/simulador-alumbrado-3.html` y `legacy/simuladores-alumbrado/simulador-alumbrado-3.original.html` son dos versiones del mismo simulador autónomo. Ambas incluyen React y ReactDOM embebidos; la versión compacta añade mejoras accesibles y reduce tamaño.
 
-Estado conservador: archivos versionados en la carpeta `legacy/simuladores-alumbrado/`, excluida íntegramente del build de Jekyll y sin enlaces públicos. Su contenido interno no se modifica en esta fase. Publicarlos incumpliría el stack JavaScript nativo mientras no se apruebe una excepción o conversión.
+Estado conservador previo: archivos versionados en la carpeta `legacy/simuladores-alumbrado/`, excluida íntegramente del build de Jekyll y sin enlaces públicos, en espera de autorización.
 
-Decisión requerida: autorizar uso como legado, solicitar conversión a JavaScript nativo o mantenerlos archivados.
+**Resuelto**: el propietario autorizó expresamente el uso como legado. La versión compacta y accesible (`simulador-alumbrado-3.html`) se publicó tal cual, sin modificar su contenido interno, en `simuladores/alumbrado/index.html` (ruta pública `/simuladores/alumbrado/`), enlazada desde la portada. `legacy/simuladores-alumbrado/` se conserva intacta como archivo histórico (incluida `simulador-alumbrado-3.original.html`, que no se publica). Excepción documentada al stack JavaScript nativo: este recurso concreto incluye React/ReactDOM embebidos de forma autocontenida (sin llamadas a CDN externas), autorizada específicamente para este simulador ya construido; no aplica al resto del proyecto.
+
+Excepción de accesibilidad estática: al ser una SPA de React montada en `<div id="root">`, el HTML fuente no contiene `<main>` ni `<h1>` (se generan en tiempo de ejecución en el navegador); el bundle sí incluye 31 atributos `aria-*` en su lógica. Por esta razón no se incorporó a la lista estática de `scripts/validate-accessibility.mjs` (que analiza HTML fuente, no DOM renderizado) — habría sido un falso negativo permanente. Queda pendiente una verificación manual de accesibilidad en navegador (lector de pantalla, teclado) como recurso legado, no como página estabilizada.
 
 ## Duplicados y borradores
 
