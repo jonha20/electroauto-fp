@@ -74,6 +74,7 @@ function validateTableWrappers(localPath, content) {
   'curso/modulo-05/presentacion.html',
   'curso/modulo-07/presentacion.html',
   'curso/modulo-07/presentacion-2.html',
+  'diagnostico-conversacional/index.html',
 ].forEach(validatePage);
 
 [
@@ -217,10 +218,20 @@ requirePattern(moduleFourScriptPath, moduleFourScript, /aria-pressed/i, 'el conv
 requirePattern(moduleFourScriptPath, moduleFourScript, /isInteractiveTarget\(event\.target\)/i, 'el teclado global no protege controles interactivos');
 requirePattern(moduleFourPresentationPath, moduleFourPresentation, /id=["']binResult["'][^>]*role=["']status["'][^>]*aria-live=["']polite["']/i, 'el resultado binario no se anuncia');
 
+const diagnosticoPath = 'diagnostico-conversacional/index.html';
+const diagnostico = read(diagnosticoPath);
+if (/\son[a-z]+\s*=/i.test(diagnostico)) issues.push(`${diagnosticoPath}: conserva manejadores de eventos inline`);
+if (/<iframe\b/i.test(diagnostico)) issues.push(`${diagnosticoPath}: incrusta un iframe`);
+if (/aria-disabled/i.test(diagnostico)) issues.push(`${diagnosticoPath}: usa aria-disabled junto al atributo nativo disabled (ARIA redundante)`);
+requirePattern(diagnosticoPath, diagnostico, /class=["'][^"']*\baviso-educativo\b/i, 'falta el aviso educativo accesible');
+requirePattern(diagnosticoPath, diagnostico, /<a\b[^>]*href=["']\{\{\s*herramienta\.url\s*\}\}["'][^>]*target=["']_blank["'][^>]*rel=["']noopener noreferrer["']/i, 'el enlace externo no declara target="_blank" y rel="noopener noreferrer"');
+requirePattern(diagnosticoPath, diagnostico, /Se abre en una pestaña nueva/i, 'falta indicación textual de apertura en pestaña nueva');
+requirePattern(diagnosticoPath, diagnostico, /<button\b[^>]*type=["']button["'][^>]*disabled/i, 'el estado desactivado no usa un botón nativo deshabilitado');
+
 if (issues.length > 0) {
   console.error(`Accesibilidad fuente: ${issues.length} fallo(s)`);
   issues.forEach((issue) => console.error(`- ${issue}`));
   process.exit(1);
 }
 
-console.log('Accesibilidad fuente: OK (12 páginas y navegación compartida)');
+console.log('Accesibilidad fuente: OK (13 páginas y navegación compartida)');
